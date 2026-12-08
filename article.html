@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Italian Job Visa — Work in Italy</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Titillium Web",Arial,Helvetica,sans-serif;color:#1a1a1a;line-height:1.5;font-size:16px;background:#fff}
+a{color:#0066cc;text-decoration:none}
+a:hover{text-decoration:underline}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+/* ---- header: identical to index.html ---- */
+.gov-head{background:#1a75d2;color:#fff}
+.gov-head .wrap{display:flex;align-items:center;gap:26px;padding-top:18px;padding-bottom:18px;min-height:145px}
+.wrap.wide{max-width:1180px}
+.menu-btn{background:none;border:none;color:#fff;display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 6px;flex:0 0 auto}
+.menu-btn .bars{display:flex;flex-direction:column;gap:5px}
+.menu-btn .bars span{display:block;width:30px;height:3px;background:#fff}
+.menu-btn .menu-label{font-size:12px;font-weight:700;letter-spacing:1px}
+.logo-mark{width:84px;height:84px;flex:0 0 84px;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:26px;letter-spacing:1px;background:#003366;position:relative;overflow:hidden}
+.logo-mark::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:linear-gradient(90deg,#009246 0 33%,#fff 33% 66%,#ce2b37 66% 100%)}
+.gov-brand{display:flex;align-items:center;gap:16px;min-width:0;flex:1}
+.gov-brand h1{font-size:32px;line-height:1.05;color:#fff;font-weight:700}
+.gov-brand p{font-size:18px;line-height:1.25;color:#dbe9f5}
+.gov-right{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:0 0 auto}
+.gov-search{display:flex}
+.gov-search input{border:none;border-radius:2px 0 0 2px;padding:9px 12px;font-size:14px;width:300px;max-width:40vw}
+.gov-search button{background:#0b4f9c;color:#fff;border:none;border-radius:0 2px 2px 0;width:48px;display:flex;align-items:center;justify-content:center}
+.gov-search button:hover{background:#083d7a}
+.admin-head-btn{background:#fff;color:#1a75d2;border:none;border-radius:2px;padding:5px 14px;font-size:13px;font-weight:700}
+.admin-head-btn:hover{background:#e8f0f8}
+.lang{display:flex;gap:4px}
+.lang button{background:#fff;color:#1a75d2;border:2px solid #fff;border-radius:2px;padding:3px 11px;font-size:13px;font-weight:700}
+.lang button.active{background:#0b4f9c;color:#fff}
+/* tricolour line */
+.tricolour{height:7px;display:flex}
+.tricolour span{flex:1}
+.tricolour .g{background:#009246}.tricolour .w{background:#fff;border-top:1px solid #e5e5e5;border-bottom:1px solid #e5e5e5}.tricolour .r{background:#ce2b37}
+/* second blue bar: three centred links */
+.subnav{background:#1a75d2}
+.subnav .wrap{display:flex;justify-content:center;gap:70px;padding-top:8px;padding-bottom:8px}
+.subnav button{background:none;border:none;color:#fff;font-size:16px;padding:2px 6px}
+.subnav button:hover{text-decoration:underline}
+/* slide-in menu drawer (governo-style accordion) */
+.drawer-overlay{position:fixed;inset:0;background:rgba(0,20,40,.55);z-index:140;display:none}
+.drawer-overlay.open{display:block}
+.drawer{position:fixed;top:0;left:0;bottom:0;width:420px;max-width:90vw;background:#fff;z-index:150;transform:translateX(-105%);transition:transform .25s ease;box-shadow:0 0 30px rgba(0,0,0,.35);display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.drawer-head{background:#fff;color:#003366;display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid #e3e3e3;flex:0 0 auto}
+.drawer-head h2{font-size:18px;color:#003366}
+.drawer-head button{background:none;border:none;color:#003366;font-size:26px;line-height:1;padding:0 4px}
+.drawer nav{display:flex;flex-direction:column;overflow-y:auto}
+.drawer nav .d-row{background:#fff;border:none;border-bottom:1px solid #e3e3e3;text-align:left;font-size:17px;line-height:1.35;color:#0b4f6c;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%}
+.drawer nav .d-row:hover{background:#eef4f9}
+.drawer nav .d-row .chev{flex:0 0 auto;width:11px;height:11px;border-right:2px solid #0b4f6c;border-bottom:2px solid #0b4f6c;transform:rotate(45deg);margin-top:-4px;transition:transform .2s ease}
+.drawer nav .acc.open .d-row{border-top:2px solid #f5820b;border-bottom:2px solid #f5820b}
+.drawer nav .acc.open .d-row span:first-child{text-decoration:underline}
+.drawer nav .acc.open .d-row .chev{transform:rotate(225deg);margin-top:4px}
+.drawer nav .acc-sub{display:none}
+.drawer nav .acc.open .acc-sub{display:block}
+.drawer nav .acc-sub button{display:block;width:100%;background:#cfe8f5;border:none;border-bottom:1px solid #fff;text-align:left;font-size:16px;line-height:1.35;color:#0b4f6c;padding:15px 20px 15px 38px}
+.drawer nav .acc-sub button:hover{background:#bcdcf0}
+.drawer .drawer-admin{margin:14px 16px}
+footer{background:#333a41;color:#dbe9f5;margin-top:40px}
+footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:24px;padding-top:28px;padding-bottom:20px}
+footer h4{color:#fff;font-size:16px;margin-bottom:10px}
+.foot-brand h4{font-size:26px;line-height:1.15}
+.foot-logo{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+footer .logo-mark{width:64px;height:64px;flex-basis:64px;font-size:20px}
+footer p,footer li{font-size:14px;line-height:1.6}
+footer ul{list-style:none}
+footer button{background:none;border:none;color:#dbe9f5;font-size:14px;padding:3px 0;text-align:left}
+footer button:hover{text-decoration:underline;color:#fff}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.25);padding:12px 0;font-size:13px;color:#bcd2e6}
+.foot-bottom .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+/* ---- article layout: governo article style ---- */
+.crumb{font-size:13px;color:#666;padding:16px 0 0}
+.crumb a{color:#0066cc}
+.article-grid{display:grid;grid-template-columns:1fr 300px;gap:30px;padding:18px 0 10px;align-items:start}
+.article h1{font-size:clamp(24px,3vw,33px);line-height:1.2;color:#003366;margin:10px 0 8px}
+.article .cat{font-size:12px;font-weight:700;color:#0066cc;text-transform:uppercase;letter-spacing:.5px}
+.article .meta-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.article .adate{font-size:14px;color:#666}
+.lang-switch{display:flex;gap:6px;align-items:center}
+.lang-switch button{border:1px solid #999;background:#f0f0f0;color:#333;border-radius:3px;padding:5px 12px;font-size:13px;font-weight:700}
+.lang-switch button.active{background:#0b7a7a;border-color:#0b7a7a;color:#fff}
+.share-btn{background:#f0f0f0;color:#333;border:1px solid #999;border-radius:3px;padding:6px 14px;font-size:13px;font-weight:700}
+.share-btn:hover{background:#e0e0e0}
+.article-photo{height:320px;border-radius:3px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:14px;color:#fff;font-size:13px;font-weight:700;letter-spacing:2px;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.ph-featured{background:linear-gradient(160deg,#0b5e7a 0%,#1a7a5c 55%,#c98a2b 100%)}
+.ph-seasonal{background:linear-gradient(140deg,#009246,#7cc4a0)}
+.ph-fees{background:linear-gradient(140deg,#c98a2b,#e8c07a)}
+.ph-regions{background:linear-gradient(140deg,#0b5e7a,#5fb3c9)}
+.ph-study{background:linear-gradient(140deg,#5b2d8e,#a583cc)}
+.ph-labour{background:linear-gradient(140deg,#1a7a5c,#0066cc)}
+.ph-snapshot{background:linear-gradient(140deg,#0066cc,#7fb3e0)}
+.ph-careers{background:linear-gradient(140deg,#5b2d8e,#a583cc)}
+.ph-travel{background:linear-gradient(140deg,#ce2b37,#e88a90)}
+.ph-regions2{background:linear-gradient(140deg,#333,#888)}
+.caption{font-size:13px;color:#666;margin:8px 0 18px}
+.article .body p{font-size:16.5px;color:#333;margin-bottom:16px;max-width:68ch}
+.article .body p.lead{font-size:18px;color:#1a1a1a}
+.share-row{display:flex;gap:10px;flex-wrap:wrap;border-top:1px solid #e5e5e5;border-bottom:1px solid #e5e5e5;padding:14px 0;margin:22px 0}
+.share-row button{background:#f0f0f0;color:#333;border:1px solid #999;border-radius:3px;padding:7px 14px;font-size:14px;font-weight:700}
+.share-row button:hover{background:#e0e0e0}
+.notice{display:none;background:#e8f0f8;border:1px solid #0066cc;color:#003366;border-radius:3px;padding:12px 14px;font-size:14px;margin:12px 0}
+.notice.show{display:block}
+/* sidebar */
+.sidebar h2{font-size:19px;color:#003366;border-bottom:2px solid #0066cc;padding-bottom:8px;margin-bottom:6px}
+.sidebar ul{list-style:none}
+.sidebar li{padding:12px 0;border-bottom:1px solid #e5e5e5}
+.sidebar li a{color:#0066cc;font-size:15px;line-height:1.35;display:block}
+.sidebar li a .tag{font-size:12px;font-weight:700;color:#666}
+.sidebar .side-note{font-size:13px;color:#666;margin-top:10px}
+.related{margin-top:26px}
+.related h2{font-size:20px;color:#003366;border-bottom:3px solid #0066cc;padding-bottom:8px;margin-bottom:12px}
+.related ul{list-style:none}
+.related li{padding:9px 0;border-bottom:1px solid #eee}
+.related a{color:#003366;font-size:15px}
+.related .rdate{font-size:12.5px;color:#0066cc;font-weight:700}
+/* back to top */
+#to-top{position:fixed;right:18px;bottom:18px;z-index:90;width:44px;height:44px;border-radius:50%;background:#0066cc;color:#fff;border:1px solid #0066cc;font-size:20px;display:none;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+#to-top.show{display:block}
+/* admin login modal: ONLY a login box (same as homepage) */
+.modal{position:fixed;inset:0;z-index:150;background:rgba(0,20,40,.62);display:none;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.login-box{background:#fff;border-radius:4px;width:380px;max-width:100%;padding:24px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.login-box h2{color:#003366;font-size:21px;margin-bottom:4px}
+.login-box p{font-size:14px;color:#555;margin-bottom:16px}
+.login-box .field{margin-bottom:12px}
+.field label{display:block;font-size:13px;font-weight:700;color:#003366;margin-bottom:4px}
+.field input{width:100%;border:1px solid #999;border-radius:3px;padding:9px 10px;font-size:14px;background:#fff}
+.login-box .row{display:flex;gap:10px;margin-top:16px}
+.btn-primary{background:#0066cc;color:#fff;border:1px solid #0066cc;border-radius:3px;padding:10px 20px;font-size:15px;font-weight:700}
+.btn-primary:hover{background:#0052a3}
+.btn-ghost{background:#fff;color:#003366;border:1px solid #003366;border-radius:3px;padding:9px 16px;font-size:14px;font-weight:700}
+.login-msg{font-size:14px;color:#ce2b37;margin-top:10px;display:none}
+@media (max-width:900px){
+  .article-grid{grid-template-columns:1fr}
+  .subnav .wrap{gap:20px;flex-wrap:wrap}
+  footer .wrap{grid-template-columns:1fr 1fr}
+  .article-photo{height:220px}
+}
+@media (max-width:700px){
+  .gov-brand h1{font-size:22px}
+  .gov-head .wrap{min-height:0;padding-top:14px;padding-bottom:14px}
+}
+@media (max-width:560px){
+  .gov-brand h1{font-size:21px}
+  .gov-search input{width:130px}
+  .gov-head .wrap{flex-wrap:wrap;gap:14px}
+  .gov-brand{flex:1 1 100%}
+  .subnav .wrap{gap:14px}
+  .subnav button{padding:6px 8px;font-size:14px}
+  footer .wrap{grid-template-columns:1fr}
+  .article-photo{height:170px}
+}
+</style>
+</head>
+<body>
+  <!-- bright blue header: MENU left, brand centre-left, search / IT-EN right -->
+  <header class="gov-head"><div class="wrap wide">
+    <button type="button" class="menu-btn" id="gov-menu-btn" aria-label="Open menu"><span class="bars" aria-hidden="true"><span></span><span></span><span></span></span><span class="menu-label">MENU</span></button>
+    <div class="gov-brand">
+      <div class="logo-mark" aria-hidden="true">IJV</div>
+      <div><h1>Italian Job Visa</h1><p>Work in Italy — visa information and support</p></div>
+    </div>
+    <div class="gov-right">
+      <div class="gov-search">
+        <input type="text" id="top-search" placeholder="Search..." aria-label="Search">
+        <button type="button" id="top-search-btn" aria-label="Search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.5" y1="15.5" x2="21" y2="21"/></svg></button>
+      </div>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" id="head-lang-it">IT</button>
+        <button type="button" id="head-lang-en" class="active">EN</button>
+      </div>
+    </div>
+  </div></header>
+  <div class="tricolour" aria-hidden="true"><span class="g"></span><span class="w"></span><span class="r"></span></div>
+  <!-- second blue bar: three centred links -->
+  <nav class="subnav" aria-label="Main sections"><div class="wrap wide">
+    <button type="button" data-goto="index.html#focus">Focus</button>
+    <button type="button" data-goto="index.html#latest">Latest News</button>
+    <button type="button" data-goto="index.html#galleries">Video and Photo Galleries</button>
+  </div></nav>
+  <!-- menu drawer -->
+  <div class="drawer-overlay" id="gov-drawer-overlay"></div>
+  <aside class="drawer" id="gov-drawer" aria-label="Menu">
+    <div class="drawer-head"><h2>Menu</h2><button type="button" id="gov-drawer-close" aria-label="Close menu">&times;</button></div>
+    <nav>
+      <button type="button" class="d-row" data-goto="index.html">Home page</button>
+      <div class="acc">
+        <button type="button" class="d-row acc-row" aria-expanded="false"><span>Work in Italy</span><span class="chev" aria-hidden="true"></span></button>
+        <div class="acc-sub">
+          <button type="button" data-goto="article.html?id=featured">Home page of Work in Italy</button>
+          <button type="button" data-goto="article.html?id=regions-hiring">Jobs in Italy</button>
+          <button type="button" data-goto="article.html?id=regions-hiring">Regions hiring</button>
+          <button type="button" data-goto="article.html?id=seasonal">Seasonal work</button>
+          <button type="button" data-goto="article.html?id=featured">How to apply</button>
+        </div>
+      </div>
+      <div class="acc">
+        <button type="button" class="d-row acc-row" aria-expanded="false"><span>Visa Types</span><span class="chev" aria-hidden="true"></span></button>
+        <div class="acc-sub">
+          <button type="button" data-goto="article.html?id=featured">Home page of Visa Types</button>
+          <button type="button" data-goto="article.html?id=seasonal">Seasonal Work Visa</button>
+          <button type="button" data-goto="article.html?id=featured">Work Visa</button>
+          <button type="button" data-goto="article.html?id=study">Study Visa</button>
+          <button type="button" data-goto="article.html?id=featured">Family Visa</button>
+          <button type="button" data-goto="article.html?id=fees">Visa fees 2026</button>
+        </div>
+      </div>
+      <button type="button" class="d-row" data-goto="index.html#latest">News and Press Releases</button>
+      <button type="button" class="d-row" data-goto="index.html#galleries">Video and Photo Galleries</button>
+      <button type="button" class="d-row" data-goto="article.html?id=seasonal">Seasonal Work Visa</button>
+    </nav>
+    <button type="button" class="btn-primary drawer-admin" id="drawer-admin-btn">Admin Panel</button>
+  </aside>
+
+  <div class="wrap">
+    <p class="crumb"><a href="index.html">Home</a> / <a href="index.html#latest">Latest news</a> / <span id="crumb-title">Article</span></p>
+    <div class="article-grid">
+      <article class="article">
+        <p class="cat" id="art-cat">Featured</p>
+        <h1 id="art-title">Italy work-visa places for 2026: what applicants need to prepare</h1>
+        <div class="meta-row">
+          <span class="adate" id="art-date">6 December 2026</span>
+          <span class="lang-switch">
+            <button type="button" class="active" id="lang-en">English</button>
+            <button type="button" id="lang-it">Italiano</button>
+          </span>
+          <button type="button" class="share-btn" id="share-top-btn">&#x2197; Share</button>
+        </div>
+        <div class="article-photo ph-featured" id="art-photo"><span id="art-photo-label">ROME &bull; ITALY</span></div>
+        <p class="caption">Illustration — a colour panel, not a photograph of a real place or event.</p>
+        <div class="body" id="art-body"></div>
+        <p class="notice" id="share-notice"></p>
+        <div class="share-row">
+          <button type="button" data-share="Facebook">Share on Facebook</button>
+          <button type="button" data-share="X">Share on X</button>
+          <button type="button" data-share="LinkedIn">Share on LinkedIn</button>
+          <button type="button" data-share="link">Copy link</button>
+        </div>
+        <div class="related">
+          <h2>More from Latest news</h2>
+          <ul id="related-list"></ul>
+        </div>
+      </article>
+      <aside class="sidebar" aria-label="Video and Photo Galleries">
+        <h2>Video and Photo Galleries</h2>
+        <ul>
+          <li><a href="#" id="gal-photo"><span id="gal-photo-title">Italy work-visa places for 2026</span> <span class="tag">[PHOTO]</span></a></li>
+          <li><a href="#" id="gal-video"><span id="gal-video-title">Italy work-visa places for 2026</span> <span class="tag">[VIDEO]</span></a></li>
+        </ul>
+        <p class="notice" id="gal-notice"></p>
+        <p class="side-note">Galleries for this article only. No real photos or videos are stored in this preview.</p>
+      </aside>
+    </div>
+  </div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-brand">
+      <div class="foot-logo"><div class="logo-mark" aria-hidden="true">IJV</div><h4>Italian Job Visa</h4></div>
+      <p>Work in Italy — visa information and support. Private visa consultancy. Not affiliated with the Government of Italy.</p>
+    </div>
+    <div><h4>Quick Links</h4><ul>
+      <li><button type="button" data-goto="index.html">Home</button></li>
+      <li><button type="button" data-goto="index.html#latest">Latest News</button></li>
+    </ul></div>
+    <div><h4>Visa Services</h4><ul>
+      <li><button type="button" data-goto="article.html?id=seasonal">Seasonal Work Visa</button></li>
+      <li><button type="button" data-goto="article.html?id=featured">Work Visa</button></li>
+      <li><button type="button" data-goto="article.html?id=study">Study Visa</button></li>
+      <li><button type="button" data-goto="article.html?id=regions-hiring">Jobs</button></li>
+    </ul></div>
+    <div><h4>Contact</h4><p>Phone, email and address are to be added by the admin. No contact details are shown here yet.</p></div>
+  </div>
+  <div class="foot-bottom"><div class="wrap">
+    <span>&copy; 2026 Italian Job Visa. All rights reserved.</span>
+    <span>Private visa consultancy. Not affiliated with the Government of Italy.</span>
+  </div></div>
+</footer>
+
+<button type="button" id="to-top" aria-label="Back to top">&uarr;</button>
+
+<!-- Admin login: ONLY a login box -->
+<div class="modal" id="admin-modal" role="dialog" aria-label="Admin login">
+  <div class="login-box">
+    <h2>Admin Panel</h2>
+    <p>Sign in to open the admin panel. Login: username <b>admin</b>, password <b>admin@123</b>. After signing in you go to the homepage, where the Admin Panel opens.</p>
+    <div class="field"><label for="admin-user">Username</label><input type="text" id="admin-user" placeholder="Username" autocomplete="username"></div>
+    <div class="field"><label for="admin-pass">Password</label><input type="password" id="admin-pass" placeholder="Password" autocomplete="current-password"></div>
+    <p class="login-msg" id="login-msg">Enter a username and a password.</p>
+    <div class="row">
+      <button type="button" class="btn-primary" id="admin-login-btn" style="flex:1">Log in</button>
+      <button type="button" class="btn-ghost" id="admin-cancel-btn">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var ARTICLES = {
+    "featured": {cat:"Featured", date:"6 December 2026", photo:"ph-featured", label:"ROME \u2022 ITALY",
+      title:"Italy work-visa places for 2026: what applicants need to prepare",
+      body:[
+        "Before you apply for work in Italy, gather the documents employers usually ask for: a valid passport, a written job offer or contract, and proof of where you will stay. Keep a copy of every document you send, and keep the originals safe.",
+        "Read the contract before you sign it. A real contract names the job, the pay, the working hours, the place of work and the length of the job. If any of these are missing, ask the employer to add them in writing before you go further.",
+        "Accommodation is checked as part of many applications. Have the address and the name of the person or place providing it ready, and keep any written confirmation with your papers.",
+        "Apply in the order the application asks for. Do the steps one by one, and do not pay anyone who promises a faster result for an extra fee. This page never asks for payment, and no fee is taken here.",
+        "If something is unclear, ask before you submit. A short delay to check a document is better than a refusal because a paper was missing or wrong."
+      ]},
+    "seasonal": {cat:"Seasonal Work", date:"5 December 2026", photo:"ph-seasonal", label:"SEASONAL WORK \u2022 ITALY",
+      title:"Seasonal work: the documents to prepare before you apply",
+      body:[
+        "Seasonal work in Italy is usually farm work in harvest time, or hotel and restaurant work in the tourist season. The job lasts for one season, and the contract should say when it starts and when it ends.",
+        "Prepare your passport first, and check that it stays valid for the whole season. Then get the written contract from the employer, with the job, the pay, the hours and the place of work written in it.",
+        "You will also need proof of accommodation for your stay. Ask the employer or the place you will stay for written confirmation, and keep it with your application papers.",
+        "Keep copies of everything you submit. If a paper is lost or a question comes up later, a copy is the fastest way to answer it.",
+        "Do not travel before your papers are ready. Waiting for a missing document is slower and more costly than preparing it at home."
+      ]},
+    "fees": {cat:"Visa Fees", date:"4 December 2026", photo:"ph-fees", label:"VISA FEES \u2022 2026",
+      title:"Visa fees 2026: charges and payment steps, explained",
+      body:[
+        "A work-visa application has official charges. The amount can change, so check the current fee list before you pay anything, and pay only through the official payment step named in the application.",
+        "Keep the payment receipt with your papers. It is your proof that the charge was paid, and you may be asked to show it later.",
+        "No one on this page asks you to pay. If someone asks for an extra fee to speed up your application, or asks you to pay to a personal account, stop and check before you send any money.",
+        "Fees are separate from travel and living costs. Plan for the ticket, the first weeks of stay and the documents themselves, so a small cost does not stop your application halfway.",
+        "If a fee changes after you applied, the change is shown in the official fee list. Do not rely on an old amount quoted by someone else."
+      ]},
+    "regions-hiring": {cat:"Regions", date:"3 December 2026", photo:"ph-regions", label:"REGIONS \u2022 ITALY",
+      title:"Work in Italy: regions hiring in agriculture and hospitality",
+      body:[
+        "Farm work is spread across the country, and the season depends on the crop. Harvest work comes in waves through the year, so the right time to apply depends on the region and the crop.",
+        "Hotels and restaurants hire most before the tourist season. Seaside and city hotels, restaurants and cafes look for staff ahead of the busy months, not during them.",
+        "The north, the centre and the south of Italy hire for different work. The north has more factory and logistics work, the centre has tourism and care work, and the south has more farm work in season.",
+        "Choose the region by the job, not by the name. A real offer with a written contract matters more than a popular place with no job behind it.",
+        "Before you choose, check the travel and the place to stay. A job far from affordable accommodation costs more than it pays."
+      ]},
+    "study": {cat:"Study", date:"2 December 2026", photo:"ph-study", label:"STUDY \u2022 ITALY",
+      title:"Study and work: how a study stay can lead to work in Italy",
+      body:[
+        "A study stay in Italy lets you study first and work within the limits set for students. The limits cover how much you may work while you study, so read them before you take a job.",
+        "Choose a course that fits the work you want later. A course with a clear skill — in care, hospitality, agriculture or a trade — is easier to turn into a job than a course with no link to work.",
+        "Keep your study papers in order while you study. Attendance, results and the place you live can all be asked about when you later apply for work.",
+        "After graduation there is a step to move from study to work. It needs a job offer and the same kind of papers as a work application, so start preparing before the course ends.",
+        "Do not stop studying to work full time. Losing the study stay can close the path to work, and it is hard to open again."
+      ]},
+    "labour": {cat:"Labour Mobility", date:"1 December 2026", photo:"ph-labour", label:"CONTRACT \u2022 ITALY",
+      title:"Labour mobility: what a valid work contract must contain",
+      body:[
+        "A valid work contract names the worker and the employer, the job, the place of work, the pay, the working hours and the length of the job. If any of these are missing, the contract is not complete.",
+        "Pay must be written as a clear amount, with how often it is paid. Hours must be written as a number per week or per day. Vague promises such as good pay or long hours are not a contract.",
+        "Accommodation, if the employer provides it, must be written in the contract or in a separate written note. The address and the cost, if any, should be clear before you travel.",
+        "Keep a signed copy of the contract. Do not give away your only copy, and do not sign a blank paper or a paper you cannot read.",
+        "If the job on arrival is different from the contract, keep the contract and ask for the change in writing. A written contract is your record of what was agreed."
+      ]},
+    "snapshot": {cat:"Snapshot", date:"5 December 2026", photo:"ph-snapshot", label:"ITALY \u2022 AT A GLANCE",
+      title:"Italy at a glance: work, regions and seasons",
+      body:[
+        "Work in Italy follows the seasons. Farm work comes with the harvest, hotel and restaurant work comes with the tourist season, and factory and logistics work runs through the year.",
+        "The regions hire for different work. The north has more industry and logistics, the centre has tourism and care, and the south has more farm work in season. The best region is the one with a real job offer.",
+        "Apply before the season starts, not during it. Employers choose staff ahead of the busy months, and late applications miss the places that were already filled.",
+        "A short stay can lead to a longer one, but only with a new contract and the right papers. Plan each stay on its own, and keep every document from the last one.",
+        "Start with the job, then the papers, then the travel. A place to work, a written contract and a place to stay come before the ticket."
+      ]},
+    "careers": {cat:"Careers", date:"4 December 2026", photo:"ph-careers", label:"CAREERS \u2022 ITALY",
+      title:"Careers in Italy: agriculture, hospitality and care",
+      body:[
+        "Agriculture is the largest seasonal employer in Italy. Harvest and farm work need fit workers, and the season is short, so employers hire in groups and early.",
+        "Hospitality covers hotels, restaurants and tourism. These jobs need people who can work with guests, and a second language helps, but the contract matters more than the language.",
+        "Care work is home care and support work. It needs patience and trust, and the family or agency should give a written agreement with the hours, the pay and the duties.",
+        "Each area asks for different skills, but all three ask for the same papers: a passport, a written contract and proof of where you will stay.",
+        "Choose the area you can do well, not the one that sounds best. A steady job in one area is better than a short job in another."
+      ]},
+    "travel": {cat:"Travel Advice", date:"3 December 2026", photo:"ph-travel", label:"TRAVEL \u2022 ITALY",
+      title:"Travel advice: before you fly to Italy",
+      body:[
+        "Before you fly, check the documents you must carry: your passport, your visa or permit, the contract, the accommodation confirmation and the ticket. Keep them together in your hand luggage, not in a checked bag.",
+        "At arrival you may be asked about the reason for your visit, the place you will stay and the job. Answer with the papers in your hand, not from memory.",
+        "The first week is for settling in: register where you live if asked, meet the employer, and check the place of work and the hours against the contract.",
+        "Keep copies of your papers in a second place, away from the originals. A phone copy is useful, but a paper copy works even when the phone does not.",
+        "If a paper is lost, report it at once and use your copies to replace it. Waiting makes every step slower."
+      ]},
+    "regions": {cat:"Regions", date:"2 December 2026", photo:"ph-regions2", label:"REGIONS \u2022 ITALY",
+      title:"Regions of Italy: where the work is",
+      body:[
+        "The north of Italy has the most factory, warehouse and logistics work. Jobs there run through the year, and the pay and hours are set by written contracts.",
+        "The centre has tourism, hotels and care work. Rome and Florence draw visitors all year, and the care sector needs steady workers in towns and cities.",
+        "The south has the most farm work in season. Harvest work is short and intense, and employers hire ahead of the season, so apply early.",
+        "Each region has its own seasons and costs. A higher wage in one place can be cancelled by higher rent, so compare the whole picture before you choose.",
+        "Wherever you go, the papers are the same: a passport, a written contract and proof of where you will stay."
+      ]}
+  };
+  var ORDER = ["featured","seasonal","fees","regions-hiring","study","labour","snapshot","careers","travel","regions"];
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+  function getId(){
+    var m = /[?&]id=([^&]+)/.exec(window.location.search || "");
+    var id = m ? decodeURIComponent(m[1]) : "featured";
+    return ARTICLES[id] ? id : "featured";
+  }
+  function render(){
+    var id = getId();
+    var a = ARTICLES[id];
+    document.title = a.title + " — Italian Job Visa";
+    $("art-cat").textContent = a.cat;
+    $("art-title").textContent = a.title;
+    $("crumb-title").textContent = a.title;
+    $("art-date").textContent = a.date;
+    $("art-photo").className = "article-photo " + a.photo;
+    $("art-photo-label").textContent = a.label;
+    var body = $("art-body"); body.innerHTML = "";
+    for (var i=0;i<a.body.length;i++){
+      var p = document.createElement("p");
+      if (i===0){ p.className = "lead"; }
+      p.textContent = a.body[i];
+      body.appendChild(p);
+    }
+    $("gal-photo-title").textContent = a.title;
+    $("gal-video-title").textContent = a.title;
+    var rel = $("related-list"); rel.innerHTML = "";
+    var shown = 0;
+    for (var j=0;j<ORDER.length && shown<3;j++){
+      var k = ORDER[j];
+      if (k===id){ continue; }
+      shown++;
+      var li = document.createElement("li");
+      var link = document.createElement("a");
+      link.href = "article.html?id=" + k;
+      link.innerHTML = "<span class=\"rdate\">" + esc(ARTICLES[k].date) + "</span><br>" + esc(ARTICLES[k].title);
+      li.appendChild(link);
+      rel.appendChild(li);
+    }
+  }
+  render();
+
+  /* menu drawer + accordion (governo-style: one section open at a time) */
+  function openDrawer(){ $("gov-drawer").classList.add("open"); $("gov-drawer-overlay").classList.add("open"); }
+  function closeDrawer(){
+    $("gov-drawer").classList.remove("open"); $("gov-drawer-overlay").classList.remove("open");
+    document.querySelectorAll("#gov-drawer .acc").forEach(function(a){
+      a.classList.remove("open"); a.querySelector(".acc-row").setAttribute("aria-expanded","false");
+    });
+  }
+  $("gov-menu-btn").addEventListener("click", openDrawer);
+  $("gov-drawer-close").addEventListener("click", closeDrawer);
+  $("gov-drawer-overlay").addEventListener("click", closeDrawer);
+  document.querySelectorAll("#gov-drawer .acc-row").forEach(function(row){
+    row.addEventListener("click", function(){
+      var acc = this.parentElement;
+      var wasOpen = acc.classList.contains("open");
+      document.querySelectorAll("#gov-drawer .acc").forEach(function(a){
+        a.classList.remove("open"); a.querySelector(".acc-row").setAttribute("aria-expanded","false");
+      });
+      if (!wasOpen){ acc.classList.add("open"); this.setAttribute("aria-expanded","true"); }
+    });
+  });
+  document.querySelectorAll("#gov-drawer nav button:not(.acc-row)").forEach(function(b){
+    b.addEventListener("click", closeDrawer);
+  });
+  document.querySelectorAll("#gov-drawer .acc-admin").forEach(function(b){
+    b.addEventListener("click", function(){ openLogin(); });
+  });
+  $("drawer-admin-btn").addEventListener("click", function(){ closeDrawer(); openLogin(); });
+
+  /* header language switcher (visual only — content is in English) */
+  $("head-lang-it").addEventListener("click", function(){
+    $("head-lang-it").classList.add("active"); $("head-lang-en").classList.remove("active");
+  });
+  $("head-lang-en").addEventListener("click", function(){
+    $("head-lang-en").classList.add("active"); $("head-lang-it").classList.remove("active");
+  });
+
+  /* menu + footer buttons: go to the homepage section */
+  var gotoBtns = document.querySelectorAll("[data-goto]");
+  for (var i=0;i<gotoBtns.length;i++){
+    gotoBtns[i].addEventListener("click", function(){
+      window.location.href = this.getAttribute("data-goto");
+    });
+  }
+
+  /* search: go to the homepage news section */
+  function doSearch(){
+    window.location.href = "index.html#latest";
+  }
+  $("top-search-btn").addEventListener("click", doSearch);
+  $("top-search").addEventListener("keydown", function(ev){ if (ev.key === "Enter"){ ev.preventDefault(); doSearch(); } });
+
+  /* language switcher: visual only in this preview */
+  $("lang-it").addEventListener("click", function(){
+    $("lang-en").classList.remove("active");
+    $("lang-it").classList.add("active");
+    var n = $("share-notice");
+    n.textContent = "The Italian version is not included in this preview. This article is shown in English.";
+    n.classList.add("show");
+  });
+  $("lang-en").addEventListener("click", function(){
+    $("lang-it").classList.remove("active");
+    $("lang-en").classList.add("active");
+    $("share-notice").classList.remove("show");
+  });
+
+  /* share: nothing is posted */
+  function shareNotice(name){
+    var n = $("share-notice");
+    if (name === "link"){
+      n.textContent = "Link for this article: article.html?id=" + getId() + " (nothing was posted or copied).";
+    } else {
+      n.textContent = "Sharing to " + name + " is not connected yet — nothing was posted.";
+    }
+    n.classList.add("show");
+  }
+  $("share-top-btn").addEventListener("click", function(){ shareNotice("link"); });
+  var shareBtns = document.querySelectorAll("[data-share]");
+  for (var s=0;s<shareBtns.length;s++){
+    shareBtns[s].addEventListener("click", function(){ shareNotice(this.getAttribute("data-share")); });
+  }
+
+  /* sidebar galleries: no real media yet */
+  function galNotice(kind){
+    var n = $("gal-notice");
+    n.textContent = kind + " gallery for this article — no real photos or videos are stored here yet.";
+    n.classList.add("show");
+  }
+  $("gal-photo").addEventListener("click", function(ev){ ev.preventDefault(); galNotice("Photo"); });
+  $("gal-video").addEventListener("click", function(ev){ ev.preventDefault(); galNotice("Video"); });
+
+  /* back to top */
+  var toTop = $("to-top");
+  window.addEventListener("scroll", function(){
+    if (window.scrollY > 300){ toTop.classList.add("show"); } else { toTop.classList.remove("show"); }
+  });
+  toTop.addEventListener("click", function(){ window.scrollTo({top:0, behavior:"smooth"}); });
+
+  /* Admin Panel: login box ONLY; sign-in takes you to the homepage panel */
+  function openLogin(){
+    $("admin-user").value=""; $("admin-pass").value="";
+    $("login-msg").style.display="none";
+    $("admin-modal").classList.add("open");
+    $("admin-user").focus();
+  }
+  function closeLogin(){ $("admin-modal").classList.remove("open"); }
+  $("admin-cancel-btn").addEventListener("click", closeLogin);
+  $("admin-modal").addEventListener("click", function(ev){ if (ev.target === $("admin-modal")){ closeLogin(); } });
+  $("admin-login-btn").addEventListener("click", function(){
+    var u = $("admin-user").value.trim(), p = $("admin-pass").value;
+    if (u !== "admin" || p !== "admin@123"){ $("login-msg").textContent = "Wrong username or password."; $("login-msg").style.display="block"; return; }
+    window.location.href = "index.html";
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Italian Job Visa — Work in Italy</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Titillium Web",Arial,Helvetica,sans-serif;color:#1a1a1a;line-height:1.5;font-size:16px;background:#fff}
+a{color:#0066cc;text-decoration:none}
+a:hover{text-decoration:underline}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+/* ---- first screen: exactly one viewport ---- */
+.first{min-height:100svh;display:flex;flex-direction:column}
+/* governo-style bright blue header — the FIRST thing on the page (no bar above it) */
+.gov-head{background:#1a75d2;color:#fff}
+.gov-head .wrap{display:flex;align-items:center;gap:26px;padding-top:18px;padding-bottom:18px;min-height:145px}
+.wrap.wide{max-width:1180px}
+.menu-btn{background:none;border:none;color:#fff;display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 6px;flex:0 0 auto}
+.menu-btn .bars{display:flex;flex-direction:column;gap:5px}
+.menu-btn .bars span{display:block;width:30px;height:3px;background:#fff}
+.menu-btn .menu-label{font-size:12px;font-weight:700;letter-spacing:1px}
+.logo-mark{width:84px;height:84px;flex:0 0 84px;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:26px;letter-spacing:1px;background:#003366;position:relative;overflow:hidden}
+.logo-mark::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:linear-gradient(90deg,#009246 0 33%,#fff 33% 66%,#ce2b37 66% 100%)}
+.gov-brand{display:flex;align-items:center;gap:16px;min-width:0;flex:1}
+.gov-brand h1{font-size:32px;line-height:1.05;color:#fff;font-weight:700}
+.gov-brand p{font-size:18px;line-height:1.25;color:#dbe9f5}
+.gov-right{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:0 0 auto}
+.follow{display:flex;align-items:center;gap:7px;font-size:14px;color:#fff}
+.soc{width:28px;height:28px;border-radius:50%;background:#fff;color:#1a75d2;border:none;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center;line-height:1}
+.soc:hover{background:#e8f0f8}
+.gov-search{display:flex}
+.gov-search input{border:none;border-radius:2px 0 0 2px;padding:9px 12px;font-size:14px;width:300px;max-width:40vw}
+.gov-search button{background:#0b4f9c;color:#fff;border:none;border-radius:0 2px 2px 0;width:48px;display:flex;align-items:center;justify-content:center}
+.gov-search button:hover{background:#083d7a}
+.admin-head-btn{background:#fff;color:#1a75d2;border:none;border-radius:2px;padding:5px 14px;font-size:13px;font-weight:700}
+.admin-head-btn:hover{background:#e8f0f8}
+.lang{display:flex;gap:4px}
+.lang button{background:#fff;color:#1a75d2;border:2px solid #fff;border-radius:2px;padding:3px 11px;font-size:13px;font-weight:700}
+.lang button.active{background:#0b4f9c;color:#fff}
+/* tricolour line */
+.tricolour{height:7px;display:flex}
+.tricolour span{flex:1}
+.tricolour .g{background:#009246}.tricolour .w{background:#fff;border-top:1px solid #e5e5e5;border-bottom:1px solid #e5e5e5}.tricolour .r{background:#ce2b37}
+/* second blue bar: three centred links */
+.subnav{background:#1a75d2}
+.subnav .wrap{display:flex;justify-content:center;gap:70px;padding-top:8px;padding-bottom:8px}
+.subnav button{background:none;border:none;color:#fff;font-size:16px;padding:2px 6px}
+.subnav button:hover{text-decoration:underline}
+/* slide-in menu drawer (governo-style accordion) */
+.drawer-overlay{position:fixed;inset:0;background:rgba(0,20,40,.55);z-index:140;display:none}
+.drawer-overlay.open{display:block}
+.drawer{position:fixed;top:0;left:0;bottom:0;width:420px;max-width:90vw;background:#fff;z-index:150;transform:translateX(-105%);transition:transform .25s ease;box-shadow:0 0 30px rgba(0,0,0,.35);display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.drawer-head{background:#fff;color:#003366;display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid #e3e3e3;flex:0 0 auto}
+.drawer-head h2{font-size:18px;color:#003366}
+.drawer-head button{background:none;border:none;color:#003366;font-size:26px;line-height:1;padding:0 4px}
+.drawer nav{display:flex;flex-direction:column;overflow-y:auto}
+.drawer nav .d-row{background:#fff;border:none;border-bottom:1px solid #e3e3e3;text-align:left;font-size:17px;line-height:1.35;color:#0b4f6c;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%}
+.drawer nav .d-row:hover{background:#eef4f9}
+.drawer nav .d-row .chev{flex:0 0 auto;width:11px;height:11px;border-right:2px solid #0b4f6c;border-bottom:2px solid #0b4f6c;transform:rotate(45deg);margin-top:-4px;transition:transform .2s ease}
+.drawer nav .acc.open .d-row{border-top:2px solid #f5820b;border-bottom:2px solid #f5820b}
+.drawer nav .acc.open .d-row span:first-child{text-decoration:underline}
+.drawer nav .acc.open .d-row .chev{transform:rotate(225deg);margin-top:4px}
+.drawer nav .acc-sub{display:none}
+.drawer nav .acc.open .acc-sub{display:block}
+.drawer nav .acc-sub button{display:block;width:100%;background:#cfe8f5;border:none;border-bottom:1px solid #fff;text-align:left;font-size:16px;line-height:1.35;color:#0b4f6c;padding:15px 20px 15px 38px}
+.drawer nav .acc-sub button:hover{background:#bcdcf0}
+.drawer .drawer-admin{margin:14px 16px}
+/* ---- hero: left headline list + right grey featured panel ---- */
+.hero{background:#fff;flex:1;display:flex;min-height:0;padding:10px 0 12px}
+.hero-grid{flex:1;display:grid;grid-template-columns:330px 1fr;gap:0;align-items:stretch;min-height:0}
+.hero-list{list-style:none;display:flex;flex-direction:column}
+.hero-list li{flex:1;display:flex}
+.hero-list button{flex:1;background:#fff;border:none;border-left:7px solid #9a9a9a;text-align:left;font-size:19px;line-height:1.3;color:#0066cc;padding:14px 18px}
+.hero-list button:hover{background:#e8f0f8}
+.hero-list li.active button{border-left-color:#0066cc;background:#ececec}
+.hero-panel{background:#e9e9e9;border:1px solid #c6c6c6;display:grid;grid-template-columns:0.78fr 48px 1.28fr;gap:18px;padding:22px 24px;min-height:430px}
+.hp-text{display:flex;flex-direction:column;min-width:0}
+.hp-date{font-size:15px;font-weight:700;color:#333;margin-bottom:10px}
+.hp-text p{font-size:17px;color:#444;line-height:1.5}
+.hp-arrow{align-self:center;justify-self:center;width:40px;height:40px;border-radius:50%;background:#0066cc;color:#fff;border:none;font-size:20px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.hp-arrow:hover{background:#0052a3}
+.hp-media{display:flex;gap:16px;margin-top:auto;padding-top:14px;color:#0066cc}
+.hp-media svg{width:26px;height:26px}
+.hp-photo{border-radius:2px;min-height:340px;background:linear-gradient(160deg,#7fb3d9 0%,#5b8fb8 35%,#c98a2b 75%,#8a5a2b 100%);position:relative;overflow:hidden}
+.hp-photo::after{content:"ROME  \2022  ITALY  \2014  ILLUSTRATION";position:absolute;left:14px;bottom:12px;color:#fff;font-size:12px;letter-spacing:2px;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+/* ---- sections below the fold ---- */
+section.block{padding:34px 0 8px}
+.sec-head{font-size:24px;color:#003366;border-bottom:3px solid #0066cc;padding-bottom:8px;margin-bottom:18px}
+.sec-head span{color:#0066cc}
+.lead{color:#444;max-width:78ch;margin-bottom:16px}
+/* Focus: dark slate band, 3 banners + 1 centred (reference screenshot 1) */
+.focus-sec{background:#3a4550;padding:42px 0 40px}
+.focus-sec h2{color:#fff;font-size:26px;margin-bottom:22px}
+.focus-row{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.focus-row2{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:22px}
+.focus-row2 .focus-item{grid-column:2}
+.focus-item{background:none;border:none;padding:0;text-align:left;display:block;width:100%}
+.focus-banner{display:flex;align-items:center;justify-content:center;text-align:center;height:110px;color:#fff;font-size:24px;font-weight:700;line-height:1.25;padding:10px}
+.fb-a{background:linear-gradient(140deg,#1a75d2,#0b4f9c)}
+.fb-b{background:linear-gradient(140deg,#0b7a5e,#1a75d2)}
+.fb-c{background:linear-gradient(140deg,#5b2d8e,#1a75d2)}
+.fb-d{background:linear-gradient(140deg,#0b5e7a,#c98a2b)}
+.focus-cap{display:block;color:#fff;font-size:15px;font-weight:700;text-align:center;margin-top:10px}
+/* Latest: light-grey band, 3 cards + See all (reference screenshot 2) */
+.latest-sec{background:#f5f5f5;padding:40px 0 36px}
+.sec-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.sec-row h2{font-size:26px;color:#111}
+.see-all{background:none;border:none;color:#0066cc;font-size:20px;font-weight:700;text-decoration:underline;padding:0}
+.see-all:hover{color:#0052a3}
+.latest-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:22px}
+.latest-extra{display:none}
+.latest-extra.show{display:grid}
+.latest-card{background:#fff;border:1px solid #ddd;border-radius:4px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.latest-photo{height:240px}
+.lp1{background:linear-gradient(140deg,#c98a2b,#e8c07a)}
+.lp2{background:linear-gradient(140deg,#009246,#7cc4a0)}
+.lp3{background:linear-gradient(140deg,#0b5e7a,#5fb3c9)}
+.lp4{background:linear-gradient(140deg,#0066cc,#7fb3e0)}
+.lp5{background:linear-gradient(140deg,#5b2d8e,#a583cc)}
+.lp6{background:linear-gradient(140deg,#0b5e7a,#5fb3c9)}
+.lp7{background:linear-gradient(140deg,#ce2b37,#e88a90)}
+.lp8{background:linear-gradient(140deg,#1a7a5c,#7cc4a0)}
+.latest-body{padding:18px 20px 22px}
+.latest-cat{font-size:13px;font-weight:700;color:#666}
+.latest-card h3{font-size:20px;line-height:1.35;color:#111;margin:14px 0 12px}
+.latest-card h3 a{color:#111}
+.latest-ex{font-size:15px;color:#555;line-height:1.6}
+/* Check + CV history */
+.panel-box{border:1px solid #d0d7de;border-radius:3px;background:#f7f9fb;padding:18px}
+.form-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.field label{display:block;font-size:13px;font-weight:700;color:#003366;margin-bottom:4px}
+.field input,.field select{width:100%;border:1px solid #999;border-radius:3px;padding:9px 10px;font-size:14px;background:#fff}
+.btn-primary{background:#0066cc;color:#fff;border:1px solid #0066cc;border-radius:3px;padding:10px 20px;font-size:15px;font-weight:700}
+.btn-primary:hover{background:#0052a3}
+.btn-ghost{background:#fff;color:#003366;border:1px solid #003366;border-radius:3px;padding:9px 16px;font-size:14px;font-weight:700}
+.check-result{margin-top:14px;padding:12px 14px;border-radius:3px;font-size:15px;display:none}
+.check-result.ok{display:block;background:#e6f4ea;border:1px solid #009246;color:#14532d}
+.check-result.no{display:block;background:#fdecea;border:1px solid #ce2b37;color:#7a1f2b}
+.hint{font-size:13px;color:#666;margin-top:10px}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:14px;margin-top:12px}
+th,td{border:1px solid #d0d7de;padding:8px 10px;text-align:left}
+th{background:#e8f0f8;color:#003366}
+.sample-tag{background:#fff3cd;border:1px solid #c98a2b;color:#7a5b00;font-size:12px;font-weight:700;padding:2px 7px;border-radius:2px}
+/* Jobs / Visa types lists */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.list-box{border:1px solid #d0d7de;border-radius:3px;background:#fff;padding:16px 18px}
+.list-box h3{color:#003366;font-size:18px;margin-bottom:10px}
+.list-box ul{list-style:none}
+.list-box li{padding:8px 0;border-bottom:1px solid #eee;font-size:15px}
+.list-box li:last-child{border-bottom:none}
+.list-box li b{color:#003366}
+/* Video and Photo Galleries: dark blue band (reference screenshot 3) */
+.gal-sec{background:#0b4ea2;padding:40px 0 36px;color:#fff}
+.gal-sec .sec-row h2{color:#fff}
+.gal-sec .see-all{color:#fff}
+.gal-wrap{display:grid;grid-template-columns:1fr 48px;align-items:center;gap:12px;margin-top:22px}
+.gal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.gal-item{background:none;border:none;padding:0;text-align:left;display:block;width:100%}
+.gal-photo{display:block;height:210px;border-radius:2px}
+.gp1{background:linear-gradient(140deg,#8a5a2b,#c98a2b)}
+.gp2{background:linear-gradient(140deg,#0b5e7a,#5fb3c9)}
+.gp3{background:linear-gradient(140deg,#333,#777)}
+.gal-cap{display:flex;gap:10px;align-items:flex-start;color:#fff;font-size:15px;font-weight:700;margin-top:12px;line-height:1.4}
+.gal-cap svg{flex:0 0 26px;width:26px;height:26px}
+.gal-arrow{background:none;border:none;color:#fff;font-size:28px;line-height:1;padding:6px}
+.gal-arrow:hover{color:#cfe3f5}
+.gal-msg{color:#cfe3f5;font-size:14px;margin-top:14px;min-height:20px}
+/* footer */
+footer{background:#333a41;color:#dbe9f5;margin-top:40px}
+footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:24px;padding-top:28px;padding-bottom:20px}
+footer h4{color:#fff;font-size:16px;margin-bottom:10px}
+.foot-brand h4{font-size:26px;line-height:1.15}
+.foot-logo{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+footer .logo-mark{width:64px;height:64px;flex-basis:64px;font-size:20px}
+footer p,footer li{font-size:14px;line-height:1.6}
+footer ul{list-style:none}
+footer button{background:none;border:none;color:#dbe9f5;font-size:14px;padding:3px 0;text-align:left}
+footer button:hover{text-decoration:underline;color:#fff}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.25);padding:12px 0;font-size:13px;color:#bcd2e6}
+.foot-bottom .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+/* ---- admin login modal: ONLY a login box ---- */
+.modal{position:fixed;inset:0;z-index:150;background:rgba(0,20,40,.62);display:none;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.login-box{background:#fff;border-radius:4px;width:380px;max-width:100%;padding:24px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.login-box h2{color:#003366;font-size:21px;margin-bottom:4px}
+.login-box p{font-size:14px;color:#555;margin-bottom:16px}
+.login-box .field{margin-bottom:12px}
+.login-box .row{display:flex;gap:10px;margin-top:16px}
+.login-msg{font-size:14px;color:#ce2b37;margin-top:10px;display:none}
+/* ---- admin panel: SEPARATE fixed overlay view ---- */
+.admin-view{position:fixed;inset:0;z-index:200;background:#f4f6f8;display:none;overflow:auto}
+.admin-view.open{display:block}
+.admin-view .admin-head{background:#003366;color:#fff}
+.admin-view .admin-head .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:12px;padding-bottom:12px}
+.admin-view .admin-head h2{font-size:20px}
+.admin-view .admin-head p{font-size:13px;color:#cfe3f5}
+.counters{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}
+.counter{background:#fff;border:1px solid #d0d7de;border-radius:3px;padding:14px;text-align:center}
+.counter b{display:block;font-size:26px;color:#0066cc}
+.counter span{font-size:13px;color:#555}
+.admin-view h3{color:#003366;font-size:18px;margin:18px 0 10px}
+.admin-view .panel-box{background:#fff}
+.mini-btn{background:#fff;color:#0066cc;border:1px solid #0066cc;border-radius:3px;padding:5px 10px;font-size:13px;font-weight:700;margin-right:6px}
+.mini-btn.danger{color:#ce2b37;border-color:#ce2b37}
+@media (max-width:700px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-panel{grid-template-columns:1fr;min-height:0}
+  .hp-arrow{display:none}
+  .hp-photo{min-height:180px}
+  .gov-brand h1{font-size:22px}
+  .gov-head .wrap{min-height:0;padding-top:14px;padding-bottom:14px}
+}
+@media (max-width:900px){
+  .focus-row,.focus-row2,.latest-grid,.gal-grid{grid-template-columns:1fr}
+  .focus-row2 .focus-item{grid-column:auto}
+  .gal-wrap{grid-template-columns:1fr}
+  .gal-arrow{display:none}
+  .subnav .wrap{gap:20px;flex-wrap:wrap}
+  .gov-right .follow{display:none}
+  .hero{padding-top:10px;padding-bottom:14px}
+  .form-grid{grid-template-columns:repeat(2,1fr)}
+  .two-col{grid-template-columns:1fr}
+  footer .wrap{grid-template-columns:1fr 1fr}
+  .counters{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:560px){
+  .gov-brand h1{font-size:21px}
+  .gov-search input{width:130px}
+  .gov-right .follow{display:none}
+  .focus-row,.focus-row2,.latest-grid,.gal-grid,.form-grid{grid-template-columns:1fr}
+  footer .wrap{grid-template-columns:1fr}
+  .gov-head .wrap{flex-wrap:wrap;gap:14px}
+  .gov-brand{flex:1 1 100%}
+  .subnav .wrap{gap:14px}
+  .subnav button{padding:6px 8px;font-size:14px}
+  .hp-photo{min-height:160px}
+  .hero{padding-top:10px;padding-bottom:14px}
+}
+</style>
+</head>
+<body>
+<div class="first">
+  <!-- bright blue header: MENU left, brand centre-left, search / IT-EN right -->
+  <header class="gov-head"><div class="wrap wide">
+    <button type="button" class="menu-btn" id="gov-menu-btn" aria-label="Open menu"><span class="bars" aria-hidden="true"><span></span><span></span><span></span></span><span class="menu-label">MENU</span></button>
+    <div class="gov-brand">
+      <div class="logo-mark" aria-hidden="true">IJV</div>
+      <div><h1>Italian Job Visa</h1><p>Work in Italy — visa information and support</p></div>
+    </div>
+    <div class="gov-right">
+      <div class="gov-search">
+        <input type="text" id="top-search" placeholder="Search..." aria-label="Search">
+        <button type="button" id="top-search-btn" aria-label="Search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.5" y1="15.5" x2="21" y2="21"/></svg></button>
+      </div>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" id="lang-it">IT</button>
+        <button type="button" id="lang-en" class="active">EN</button>
+      </div>
+    </div>
+  </div></header>
+  <div class="tricolour" aria-hidden="true"><span class="g"></span><span class="w"></span><span class="r"></span></div>
+  <nav class="subnav" aria-label="Sections"><div class="wrap">
+    <button type="button" data-goto="focus">Focus</button>
+    <button type="button" data-goto="latest">Latest News</button>
+    <button type="button" data-goto="galleries">Video and Photo Galleries</button>
+  </div></nav>
+  <!-- menu drawer -->
+  <div class="drawer-overlay" id="gov-drawer-overlay"></div>
+  <aside class="drawer" id="gov-drawer" aria-label="Menu">
+    <div class="drawer-head"><h2>Menu</h2><button type="button" id="gov-drawer-close" aria-label="Close menu">&times;</button></div>
+    <nav>
+      <button type="button" class="d-row" data-goto="top">Home page</button>
+      <div class="acc">
+        <button type="button" class="d-row acc-row" aria-expanded="false"><span>Work in Italy</span><span class="chev" aria-hidden="true"></span></button>
+        <div class="acc-sub">
+          <button type="button" data-article="featured">Home page of Work in Italy</button>
+          <button type="button" data-article="regions-hiring">Jobs in Italy</button>
+          <button type="button" data-article="regions-hiring">Regions hiring</button>
+          <button type="button" data-article="seasonal">Seasonal work</button>
+          <button type="button" data-article="featured">How to apply</button>
+        </div>
+      </div>
+      <div class="acc">
+        <button type="button" class="d-row acc-row" aria-expanded="false"><span>Visa Types</span><span class="chev" aria-hidden="true"></span></button>
+        <div class="acc-sub">
+          <button type="button" data-article="featured">Home page of Visa Types</button>
+          <button type="button" data-article="seasonal">Seasonal Work Visa</button>
+          <button type="button" data-article="featured">Work Visa</button>
+          <button type="button" data-article="study">Study Visa</button>
+          <button type="button" data-article="featured">Family Visa</button>
+          <button type="button" data-article="fees">Visa fees 2026</button>
+        </div>
+      </div>
+      <button type="button" class="d-row" data-goto="latest">News and Press Releases</button>
+      <button type="button" class="d-row" data-goto="galleries">Video and Photo Galleries</button>
+      <button type="button" class="d-row" data-article="seasonal">Seasonal Work Visa</button>
+    </nav>
+    <button type="button" class="btn-primary drawer-admin" id="drawer-admin-btn">Admin Panel</button>
+  </aside>
+  <!-- hero: headline list left, grey featured panel right -->
+  <div class="hero"><div class="wrap wide hero-grid">
+    <ul class="hero-list" aria-label="Latest headlines">
+      <li class="active"><button type="button" data-story="featured">Italy work-visa places for 2026: what applicants need to prepare</button></li>
+      <li><button type="button" data-story="seasonal">Seasonal work: the documents to prepare before you apply</button></li>
+      <li><button type="button" data-story="fees">Visa fees 2026: charges and payment steps, explained</button></li>
+      <li><button type="button" data-story="regions-hiring">Work in Italy: regions hiring in agriculture and hospitality</button></li>
+    </ul>
+    <article class="hero-panel" aria-label="Featured story">
+      <div class="hp-text">
+        <p class="hp-date" id="hp-date">6 December 2026</p>
+        <p id="hp-text">Before you apply, check the documents employers ask for, the contract and accommodation checks, and the steps of the application itself. This page brings the main work-visa information together in one place — in plain language, with no fee taken here.</p>
+        <div class="hp-media" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#0066cc" stroke-width="1.8"><rect x="2" y="7" width="14" height="11" rx="1"/><circle cx="9" cy="12.5" r="3.2"/><path d="M16 10.5l6-2.5v8l-6-2.5"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#0066cc" stroke-width="1.8"><rect x="2" y="6" width="20" height="13" rx="1"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8.5 6l1.5-2h4l1.5 2"/></svg>
+        </div>
+      </div>
+      <button type="button" class="hp-arrow" id="feature-readmore" aria-label="Read more">&#8594;</button>
+      <div class="hp-photo" role="img" aria-label="Rome, Italy — illustration"></div>
+    </article>
+  </div></div>
+</div>
+
+<main>
+  <!-- Focus: dark slate, 3 banners + 1 centred (reference screenshot 1) -->
+  <section class="focus-sec" id="focus"><div class="wrap">
+    <h2>Focus</h2>
+    <div class="focus-row">
+      <button type="button" class="focus-item" data-article="seasonal"><span class="focus-banner fb-a">Seasonal<br>Work Visa</span><span class="focus-cap">Seasonal Work Visa</span></button>
+      <button type="button" class="focus-item" data-article="fees"><span class="focus-banner fb-b">Work Visa<br>2026</span><span class="focus-cap">Work Visa 2026</span></button>
+      <button type="button" class="focus-item" data-article="study"><span class="focus-banner fb-c">Study<br>and Work</span><span class="focus-cap">Study and Work</span></button>
+    </div>
+  </div></section>
+
+  <!-- Latest: 3 cards + See all (reference screenshot 2) -->
+  <section class="latest-sec" id="latest"><div class="wrap">
+    <div class="sec-row"><h2>Latest from Italian Job Visa</h2><button type="button" class="see-all" id="latest-see-all">See all</button></div>
+    <div class="latest-grid" id="news-grid">
+      <article class="latest-card"><a href="article.html?id=fees"><div class="latest-photo lp1"></div></a><div class="latest-body"><p class="latest-cat">News</p><h3><a href="article.html?id=fees">Visa fees 2026: charges and payment steps, explained</a></h3><p class="latest-ex">Official charges and the payment steps — in one place, with no extra fee here.</p></div></article>
+      <article class="latest-card"><a href="article.html?id=seasonal"><div class="latest-photo lp2"></div></a><div class="latest-body"><p class="latest-cat">News</p><h3><a href="article.html?id=seasonal">Seasonal work: the documents to prepare before you apply</a></h3><p class="latest-ex">Passport, contract, accommodation and the checks employers ask for.</p></div></article>
+      <article class="latest-card"><a href="article.html?id=regions-hiring"><div class="latest-photo lp3"></div></a><div class="latest-body"><p class="latest-cat">News</p><h3><a href="article.html?id=regions-hiring">Work in Italy: regions hiring in agriculture and hospitality</a></h3><p class="latest-ex">Where work is seasonal, which regions hire most, and when to apply.</p></div></article>
+    </div>
+    <div class="latest-grid latest-extra" id="latest-extra">
+      <article class="latest-card"><a href="article.html?id=snapshot"><div class="latest-photo lp4"></div></a><div class="latest-body"><p class="latest-cat">News</p><h3><a href="article.html?id=snapshot">Italy at a glance: work, regions and seasons</a></h3><p class="latest-ex">Where work is seasonal, which regions hire most, and when to apply.</p></div></article>
+      <article class="latest-card"><a href="article.html?id=careers"><div class="latest-photo lp5"></div></a><div class="latest-body"><p class="latest-cat">News</p><h3><a href="article.html?id=careers">Careers in Italy: agriculture, hospitality and care</a></h3><p class="latest-ex">The main job areas for applicants, and the skills employers look for.</p></div></article>
+      <article class="latest-card"><a href="article.html?id=study"><div class="latest-photo lp6"></div></a><div class="latest-body"><p class="latest-cat">News</p><h3><a href="article.html?id=study">Study and work: how a study stay can lead to work</a></h3><p class="latest-ex">Study routes, work limits during study, and the step after graduation.</p></div></article>
+      <article class="latest-card"><a href="article.html?id=travel"><div class="latest-photo lp7"></div></a><div class="latest-body"><p class="latest-cat">News</p><h3><a href="article.html?id=travel">Travel advice: before you fly to Italy</a></h3><p class="latest-ex">Documents to carry, arrival checks, and the first week after landing.</p></div></article>
+      <article class="latest-card"><a href="article.html?id=labour"><div class="latest-photo lp8"></div></a><div class="latest-body"><p class="latest-cat">News</p><h3><a href="article.html?id=labour">Labour mobility: what a valid work contract must contain</a></h3><p class="latest-ex">Pay, hours, accommodation and the terms a real contract must show.</p></div></article>
+    </div>
+    <p class="hint" id="news-count"></p>
+  </div></section>
+
+  <!-- Video and Photo Galleries: dark blue band (reference screenshot 3) -->
+  <section class="gal-sec" id="galleries"><div class="wrap">
+    <div class="sec-row"><h2>Video and Photo Galleries</h2><button type="button" class="see-all" id="gal-see-all">See all</button></div>
+    <div class="gal-wrap">
+      <div class="gal-grid">
+        <button type="button" class="gal-item"><span class="gal-photo gp1"></span><span class="gal-cap"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="1"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8.5 6l1.5-2h4l1.5 2"/></svg><span>Work in Italy [PHOTO]</span></span></button>
+        <button type="button" class="gal-item"><span class="gal-photo gp2"></span><span class="gal-cap"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="1"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8.5 6l1.5-2h4l1.5 2"/></svg><span>Rome and Italian regions [PHOTO]</span></span></button>
+        <button type="button" class="gal-item"><span class="gal-photo gp3"></span><span class="gal-cap"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><rect x="2" y="7" width="14" height="11" rx="1"/><circle cx="9" cy="12.5" r="3.2"/><path d="M16 10.5l6-2.5v8l-6-2.5"/></svg><span>Visa application steps [VIDEO]</span></span></button>
+      </div>
+      <button type="button" class="gal-arrow" id="gal-next" aria-label="More galleries">&#8594;</button>
+    </div>
+    <p class="gal-msg" id="gal-msg" role="status"></p>
+  </div></section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-brand">
+      <div class="foot-logo"><div class="logo-mark" aria-hidden="true">IJV</div><h4>Italian Job Visa</h4></div>
+      <p>Work in Italy — visa information and support. Private visa consultancy. Not affiliated with the Government of Italy.</p>
+    </div>
+    <div><h4>Contacts</h4><ul>
+      <li>Phone: to be added by the admin</li>
+      <li>Email: to be added by the admin</li>
+      <li>Address: to be added by the admin</li>
+    </ul></div>
+    <div><h4>Quick Links</h4><ul>
+      <li><button type="button" data-goto="top">Home</button></li>
+      <li><button type="button" data-goto="latest">Latest News</button></li>
+    </ul></div>
+    <div><h4>Visa Services</h4><ul>
+      <li><button type="button" data-article="seasonal">Seasonal Work Visa</button></li>
+      <li><button type="button" data-article="featured">Work Visa</button></li>
+      <li><button type="button" data-article="study">Study Visa</button></li>
+      <li><button type="button" data-article="regions-hiring">Jobs</button></li>
+    </ul></div>
+  </div>
+  <div class="foot-bottom"><div class="wrap">
+    <span>© 2026 Italian Job Visa. All rights reserved.</span>
+    <span>Private visa consultancy. Not affiliated with the Government of Italy.</span>
+  </div></div>
+</footer>
+
+<!-- Admin login: ONLY a login box -->
+<div class="modal" id="admin-modal" role="dialog" aria-label="Admin login">
+  <div class="login-box">
+    <h2>Admin Panel</h2>
+    <p>Sign in to open the admin panel. Login: username <b>admin</b>, password <b>admin@123</b>.</p>
+    <div class="field"><label for="admin-user">Username</label><input type="text" id="admin-user" placeholder="Username" autocomplete="username"></div>
+    <div class="field"><label for="admin-pass">Password</label><input type="password" id="admin-pass" placeholder="Password" autocomplete="current-password"></div>
+    <p class="login-msg" id="login-msg">Enter a username and a password.</p>
+    <div class="row">
+      <button type="button" class="btn-primary" id="admin-login-btn" style="flex:1">Log in</button>
+      <button type="button" class="btn-ghost" id="admin-cancel-btn">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Admin panel: SEPARATE fixed overlay view -->
+<div class="admin-view" id="admin-view" role="dialog" aria-label="Admin panel">
+  <div class="admin-head"><div class="wrap">
+    <div><h2>Admin Panel</h2><p>Italian Job Visa — records, CVs and news</p></div>
+    <button type="button" class="btn-ghost" id="admin-back-btn" style="background:#fff">← Back to homepage</button>
+  </div></div>
+  <div class="wrap">
+    <div class="counters">
+      <div class="counter"><b id="count-records">0</b><span>Total records</span></div>
+      <div class="counter"><b id="count-cv">0</b><span>CV records</span></div>
+      <div class="counter"><b>8</b><span>News items</span></div>
+      <div class="counter"><b>4</b><span>Focus items</span></div>
+    </div>
+    <h3>Add / edit record</h3>
+    <div class="panel-box">
+      <div class="form-grid">
+        <div class="field"><label for="rec-name">Full name</label><input type="text" id="rec-name" placeholder="Full name"></div>
+        <div class="field"><label for="rec-passport">Passport / ID number</label><input type="text" id="rec-passport" placeholder="Passport / ID number"></div>
+        <div class="field"><label for="rec-dob">Date of birth</label><input type="date" id="rec-dob"></div>
+        <div class="field"><label for="rec-ref">Application / Reference number</label><input type="text" id="rec-ref" placeholder="Reference number"></div>
+      </div>
+      <div class="form-grid" style="margin-top:12px">
+        <div class="field"><label for="rec-status">Status</label><select id="rec-status"><option>Received</option><option>Under review</option><option>Approved</option><option>Rejected</option></select></div>
+        <div class="field"><label for="rec-photo">Photo</label><input type="file" id="rec-photo" accept="image/*"></div>
+        <div class="field"><label for="rec-cv">CV file</label><input type="file" id="rec-cv" accept=".pdf,.doc,.docx"></div>
+        <div class="field"><label>&nbsp;</label><button type="button" class="btn-primary" id="rec-save-btn" style="width:100%">Save record</button></div>
+      </div>
+      <p class="hint" id="rec-msg">Records are kept in this page only and are not sent anywhere. Photo and CV files are not uploaded.</p>
+    </div>
+    <h3>Records</h3>
+    <div class="panel-box">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <input type="text" id="rec-filter" placeholder="Filter by name or reference" aria-label="Filter records" style="flex:1;min-width:220px;border:1px solid #999;border-radius:3px;padding:9px 10px;font-size:14px">
+        <button type="button" class="btn-ghost" id="rec-filter-btn">Filter</button>
+        <button type="button" class="btn-ghost" id="rec-show-all-btn">Show all</button>
+      </div>
+      <table>
+        <thead><tr><th>Name</th><th>Passport / ID</th><th>Date of birth</th><th>Reference</th><th>Status</th><th>Files</th><th>Actions</th></tr></thead>
+        <tbody id="rec-body"></tbody>
+      </table>
+    </div>
+    <p class="hint" style="margin:18px 0 30px">Admin panel.</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  var records = [
+    {name:"Sample Applicant", passport:"SAMPLE001", dob:"1990-01-01", ref:"IJV-SAMPLE-001", status:"Under review", date:"5 December 2026", sample:true, files:"—"}
+  ];
+  var editIndex = -1;
+  function $(id){ return document.getElementById(id); }
+  function norm(s){ return (s||"").trim().toLowerCase(); }
+  function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+  /* today's date (used for the hero date and new records) */
+  var todayStr = "";
+  try {
+    var d = new Date();
+    var months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+    todayStr = d.getDate() + " " + months[d.getMonth()] + " " + d.getFullYear();
+    $("hp-date").textContent = todayStr;
+  } catch(e){}
+
+  /* menu + footer + headline + focus buttons: scroll to a section */
+  var gotoBtns = document.querySelectorAll("[data-goto], [data-article]");
+  for (var i=0;i<gotoBtns.length;i++){
+    gotoBtns[i].addEventListener("click", function(){
+      var art = this.getAttribute("data-article");
+      if (art){ window.location.href = "article.html?id=" + art; return; }
+      var t = this.getAttribute("data-goto");
+      if (!t){ return; }
+      if (t === "top"){ window.scrollTo({top:0, behavior:"smooth"}); return; }
+      var el = document.getElementById(t);
+      if (el){ el.scrollIntoView({behavior:"smooth"}); }
+    });
+  }
+
+  /* hero: left list selects the featured story; arrow opens its article */
+  var heroStories = {
+    featured: {date: null, text: "Before you apply, check the documents employers ask for, the contract and accommodation checks, and the steps of the application itself. This page brings the main work-visa information together in one place — in plain language, with no fee taken here."},
+    seasonal: {date: "5 December 2026", text: "Seasonal work: the documents to prepare before you apply. Passport, contract, accommodation and the checks employers ask for — in one place, in plain language."},
+    fees: {date: "4 December 2026", text: "Visa fees 2026: charges and payment steps, explained. Official charges and the payment steps — in one place, with no extra fee here."},
+    "regions-hiring": {date: "3 December 2026", text: "Work in Italy: regions hiring in agriculture and hospitality. Where work is seasonal, which regions hire most, and when to apply."},
+    study: {date: "2 December 2026", text: "Study and work: how a study stay can lead to work in Italy. Study routes, work limits during study, and the step after graduation."},
+    labour: {date: "1 December 2026", text: "Labour mobility: what a valid work contract must contain. Pay, hours, accommodation and the terms a real contract must show."}
+  };
+  var currentStory = "featured";
+  var heroBtns = document.querySelectorAll(".hero-list button");
+  for (var hi=0; hi<heroBtns.length; hi++){
+    heroBtns[hi].addEventListener("click", function(){
+      var id = this.getAttribute("data-story");
+      var st = heroStories[id]; if (!st){ return; }
+      currentStory = id;
+      for (var j=0;j<heroBtns.length;j++){ heroBtns[j].parentElement.classList.remove("active"); }
+      this.parentElement.classList.add("active");
+      $("hp-date").textContent = st.date || todayStr;
+      $("hp-text").textContent = st.text;
+    });
+  }
+  $("feature-readmore").addEventListener("click", function(){
+    window.location.href = "article.html?id=" + currentStory;
+  });
+
+  /* menu drawer + accordion (governo-style: one section open at a time) */
+  function openDrawer(){ $("gov-drawer").classList.add("open"); $("gov-drawer-overlay").classList.add("open"); }
+  function closeDrawer(){
+    $("gov-drawer").classList.remove("open"); $("gov-drawer-overlay").classList.remove("open");
+    document.querySelectorAll("#gov-drawer .acc").forEach(function(a){
+      a.classList.remove("open"); a.querySelector(".acc-row").setAttribute("aria-expanded","false");
+    });
+  }
+  $("gov-menu-btn").addEventListener("click", openDrawer);
+  $("gov-drawer-close").addEventListener("click", closeDrawer);
+  $("gov-drawer-overlay").addEventListener("click", closeDrawer);
+  document.querySelectorAll("#gov-drawer .acc-row").forEach(function(row){
+    row.addEventListener("click", function(){
+      var acc = this.parentElement;
+      var wasOpen = acc.classList.contains("open");
+      document.querySelectorAll("#gov-drawer .acc").forEach(function(a){
+        a.classList.remove("open"); a.querySelector(".acc-row").setAttribute("aria-expanded","false");
+      });
+      if (!wasOpen){ acc.classList.add("open"); this.setAttribute("aria-expanded","true"); }
+    });
+  });
+  document.querySelectorAll("#gov-drawer nav button:not(.acc-row)").forEach(function(b){
+    b.addEventListener("click", closeDrawer);
+  });
+  document.querySelectorAll("#gov-drawer .acc-admin").forEach(function(b){
+    b.addEventListener("click", function(){ openLogin(); });
+  });
+  $("drawer-admin-btn").addEventListener("click", function(){ closeDrawer(); openLogin(); });
+
+  /* language switcher (visual only — content is in English) */
+  $("lang-it").addEventListener("click", function(){
+    $("lang-it").classList.add("active"); $("lang-en").classList.remove("active");
+  });
+  $("lang-en").addEventListener("click", function(){
+    $("lang-en").classList.add("active"); $("lang-it").classList.remove("active");
+  });
+
+  /* top search: filter news cards (3 shown + 5 behind See all) */
+  var seeAllOpen = false;
+  function doSearch(){
+    var q = norm($("top-search").value);
+    var cards = document.querySelectorAll("#latest .latest-card");
+    var shown = 0;
+    for (var i=0;i<cards.length;i++){
+      var hit = !q || norm(cards[i].textContent).indexOf(q) !== -1;
+      cards[i].style.display = hit ? "" : "none";
+      if (hit){ shown++; }
+    }
+    if (q){ $("latest-extra").classList.add("show"); }
+    else if (!seeAllOpen){ $("latest-extra").classList.remove("show"); }
+    $("news-count").textContent = q ? (shown + " of " + cards.length + " news items match “" + $("top-search").value.trim() + "”.") : "";
+    var el = document.getElementById("latest"); if (el){ el.scrollIntoView({behavior:"smooth"}); }
+  }
+  /* Latest See all: reveal the other 5 stories */
+  $("latest-see-all").addEventListener("click", function(){
+    seeAllOpen = !seeAllOpen;
+    $("latest-extra").classList.toggle("show", seeAllOpen);
+    this.textContent = seeAllOpen ? "See less" : "See all";
+  });
+  /* Galleries: no real photos or videos are stored here yet */
+  function galNotice(){
+    $("gal-msg").textContent = "No photos or videos are stored here yet.";
+  }
+  document.querySelectorAll(".gal-item").forEach(function(b){ b.addEventListener("click", galNotice); });
+  $("gal-next").addEventListener("click", galNotice);
+  $("gal-see-all").addEventListener("click", galNotice);
+  $("top-search-btn").addEventListener("click", doSearch);
+  $("top-search").addEventListener("keydown", function(ev){ if (ev.key === "Enter"){ ev.preventDefault(); doSearch(); } });
+
+  /* Admin Panel: login box ONLY, then a separate overlay view */
+  function openLogin(){
+    $("admin-user").value=""; $("admin-pass").value="";
+    $("login-msg").style.display="none";
+    $("admin-modal").classList.add("open");
+    $("admin-user").focus();
+  }
+  function closeLogin(){ $("admin-modal").classList.remove("open"); }
+  $("admin-cancel-btn").addEventListener("click", closeLogin);
+  $("admin-modal").addEventListener("click", function(ev){ if (ev.target === $("admin-modal")){ closeLogin(); } });
+  $("admin-login-btn").addEventListener("click", function(){
+    var u = $("admin-user").value.trim(), p = $("admin-pass").value;
+    if (u !== "admin" || p !== "admin@123"){ $("login-msg").textContent = "Wrong username or password."; $("login-msg").style.display="block"; return; }
+    closeLogin();
+    renderRecords("");
+    updateCounters();
+    $("admin-view").classList.add("open");
+    window.scrollTo(0,0);
+  });
+  $("admin-back-btn").addEventListener("click", function(){
+    $("admin-view").classList.remove("open");
+    window.scrollTo(0,0);
+  });
+
+  function updateCounters(){
+    $("count-records").textContent = records.length;
+    $("count-cv").textContent = records.length;
+  }
+  function fileNames(){
+    var parts = [];
+    var ph = $("rec-photo").files && $("rec-photo").files[0] ? $("rec-photo").files[0].name : "";
+    var cv = $("rec-cv").files && $("rec-cv").files[0] ? $("rec-cv").files[0].name : "";
+    if (ph){ parts.push("Photo: " + ph); }
+    if (cv){ parts.push("CV: " + cv); }
+    return parts.length ? parts.join(" / ") : "—";
+  }
+  function renderRecords(filter){
+    var q = norm(filter||"");
+    var body = $("rec-body"); body.innerHTML = "";
+    for (var i=0;i<records.length;i++){
+      (function(r, idx){
+        if (q && norm(r.name).indexOf(q)===-1 && norm(r.ref).indexOf(q)===-1){ return; }
+        var tr = document.createElement("tr");
+        var td1 = document.createElement("td"); td1.innerHTML = esc(r.name) + (r.sample ? ' <span class="sample-tag">SAMPLE</span>' : "");
+        var td2 = document.createElement("td"); td2.textContent = r.passport;
+        var td3 = document.createElement("td"); td3.textContent = r.dob;
+        var td4 = document.createElement("td"); td4.textContent = r.ref;
+        var td5 = document.createElement("td"); td5.textContent = r.status;
+        var td6 = document.createElement("td"); td6.textContent = r.files || "—";
+        var td7 = document.createElement("td");
+        var eb = document.createElement("button"); eb.type="button"; eb.className="mini-btn"; eb.textContent="Edit";
+        eb.addEventListener("click", function(){
+          editIndex = idx;
+          $("rec-name").value=r.name; $("rec-passport").value=r.passport; $("rec-dob").value=r.dob; $("rec-ref").value=r.ref; $("rec-status").value=r.status;
+          $("rec-msg").textContent = "Editing: " + r.name + ". Change the fields and press Save record.";
+          window.scrollTo({top:0, behavior:"smooth"});
+        });
+        var db = document.createElement("button"); db.type="button"; db.className="mini-btn danger"; db.textContent="Delete";
+        db.addEventListener("click", function(){
+          records.splice(idx,1); editIndex=-1;
+          renderRecords($("rec-filter").value); updateCounters();
+          $("rec-msg").textContent = "Record deleted.";
+        });
+        td7.appendChild(eb); td7.appendChild(db);
+        tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3); tr.appendChild(td4); tr.appendChild(td5); tr.appendChild(td6); tr.appendChild(td7);
+        body.appendChild(tr);
+      })(records[i], i);
+    }
+  }
+  $("rec-filter-btn").addEventListener("click", function(){ renderRecords($("rec-filter").value); });
+  $("rec-show-all-btn").addEventListener("click", function(){ $("rec-filter").value=""; renderRecords(""); });
+  $("rec-save-btn").addEventListener("click", function(){
+    var name=$("rec-name").value.trim(), pass=$("rec-passport").value.trim(), dob=$("rec-dob").value, ref=$("rec-ref").value.trim();
+    if (!name || !pass || !dob || !ref){ $("rec-msg").textContent = "Fill in name, passport / ID, date of birth and reference number first."; return; }
+    var rec = {name:name, passport:pass, dob:dob, ref:ref, status:$("rec-status").value, date: todayStr, sample:false, files:fileNames()};
+    if (editIndex >= 0 && records[editIndex]){
+      rec.date = records[editIndex].date || rec.date; rec.sample = records[editIndex].sample || false;
+      records[editIndex] = rec; $("rec-msg").textContent = "Record updated: " + name + ".";
+      editIndex = -1;
+    } else {
+      records.push(rec); $("rec-msg").textContent = "Record added: " + name + ".";
+    }
+    $("rec-name").value=""; $("rec-passport").value=""; $("rec-dob").value=""; $("rec-ref").value="";
+    renderRecords(""); updateCounters();
+  });
+
+  updateCounters();
+})();
+</script>
+</body>
+</html>

@@ -14,7 +14,7 @@ button{font-family:inherit;cursor:pointer}
 .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
 /* ---- header: identical to index.html ---- */
 .gov-head{background:#1a75d2;color:#fff}
-.gov-head .wrap{display:flex;align-items:center;gap:26px;padding-top:18px;padding-bottom:18px;min-height:145px}
+.gov-head .wrap{display:flex;align-items:center;gap:26px;padding-top:8px;padding-bottom:8px;min-height:92px}
 .wrap.wide{max-width:1180px}
 .menu-btn{background:none;border:none;color:#fff;display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 6px;flex:0 0 auto}
 .menu-btn .bars{display:flex;flex-direction:column;gap:5px}
@@ -23,7 +23,7 @@ button{font-family:inherit;cursor:pointer}
 .logo-mark{width:84px;height:84px;flex:0 0 84px;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:26px;letter-spacing:1px;background:#003366;position:relative;overflow:hidden}
 .logo-mark::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:linear-gradient(90deg,#009246 0 33%,#fff 33% 66%,#ce2b37 66% 100%)}
 .gov-brand{display:flex;align-items:center;gap:16px;min-width:0;flex:1}
-.gov-brand img.ijv-logo{height:84px;width:auto;max-width:100%;display:block}
+.gov-brand img.ijv-logo{height:56px;width:auto;max-width:100%;display:block}
 .gov-brand h1{font-size:32px;line-height:1.05;color:#fff;font-weight:700}
 .gov-brand p{font-size:18px;line-height:1.25;color:#dbe9f5}
 .gov-right{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:0 0 auto}
@@ -45,6 +45,26 @@ button{font-family:inherit;cursor:pointer}
 .subnav .wrap{display:flex;justify-content:center;gap:70px;padding-top:8px;padding-bottom:8px}
 .subnav button{background:none;border:none;color:#fff;font-size:16px;padding:2px 6px}
 .subnav button:hover{text-decoration:underline}
+
+/* top navigation strip above the header (white, governo-like) */
+.topnav{background:#fff;border-bottom:1px solid #dbe3ea;position:relative;z-index:120}
+.topnav .wrap{display:flex;align-items:stretch;gap:2px;overflow-x:auto;scrollbar-width:none}
+.topnav .wrap::-webkit-scrollbar{display:none}
+.topnav-item{position:relative;flex:0 0 auto;display:flex}
+.topnav-link{background:none;border:none;border-bottom:3px solid transparent;color:#003366;font-size:15px;font-weight:700;padding:11px 14px;display:flex;align-items:center;gap:7px;white-space:nowrap}
+.topnav-link:hover{color:#0066cc;background:#eef4f9}
+.topnav-item.open .topnav-link{border-bottom-color:#f5820b;color:#003366}
+.topnav-link .chev{width:9px;height:9px;border-right:2px solid #003366;border-bottom:2px solid #003366;transform:rotate(45deg);margin-top:-3px;flex:0 0 auto}
+.topnav-item.open .topnav-link .chev{transform:rotate(225deg);margin-top:3px}
+.topnav-drop{display:none;position:fixed;min-width:250px;background:#fff;border:1px solid #dbe3ea;border-top:2px solid #f5820b;box-shadow:0 8px 22px rgba(0,20,40,.18);z-index:200}
+.topnav-item.open .topnav-drop{display:block}
+.topnav-drop button{display:block;width:100%;background:#fff;border:none;border-bottom:1px solid #eef2f5;text-align:left;font-size:15px;line-height:1.35;color:#0b4f6c;padding:12px 16px}
+.topnav-drop button:last-child{border-bottom:none}
+.topnav-drop button:hover{background:#cfe8f5}
+@media (max-width:560px){
+  .topnav-link{padding:10px 11px;font-size:14px}
+  .topnav-drop{min-width:220px}
+}
 /* slide-in menu drawer (governo-style accordion) */
 .drawer-overlay{position:fixed;inset:0;background:rgba(0,20,40,.55);z-index:140;display:none}
 .drawer-overlay.open{display:block}
@@ -168,6 +188,33 @@ footer button:hover{text-decoration:underline;color:#fff}
 </style>
 </head>
 <body>
+  <!-- top navigation strip above the header -->
+  <nav class="topnav" aria-label="Main navigation"><div class="wrap wide">
+    <div class="topnav-item">
+      <button type="button" class="topnav-link" aria-expanded="false" aria-haspopup="true"><span>Work in Italy</span><span class="chev" aria-hidden="true"></span></button>
+      <div class="topnav-drop">
+        <button type="button" data-goto="article.html?id=work-in-italy">Home page of Work in Italy</button>
+        <button type="button" data-goto="article.html?id=regions-hiring">Jobs in Italy</button>
+        <button type="button" data-goto="article.html?id=regions-hiring">Regions hiring</button>
+        <button type="button" data-goto="article.html?id=seasonal">Seasonal work</button>
+        <button type="button" data-goto="article.html?id=featured">How to apply</button>
+      </div>
+    </div>
+    <div class="topnav-item">
+      <button type="button" class="topnav-link" aria-expanded="false" aria-haspopup="true"><span>Visa Types</span><span class="chev" aria-hidden="true"></span></button>
+      <div class="topnav-drop">
+        <button type="button" data-goto="article.html?id=visa-types">Home page of Visa Types</button>
+        <button type="button" data-goto="article.html?id=seasonal">Seasonal Work Visa</button>
+        <button type="button" data-goto="article.html?id=featured">Work Visa</button>
+        <button type="button" data-goto="article.html?id=study">Study Visa</button>
+        <button type="button" data-goto="article.html?id=featured">Family Visa</button>
+        <button type="button" data-goto="article.html?id=fees">Visa fees 2026</button>
+      </div>
+    </div>
+    <button type="button" class="topnav-link" data-goto="article.html?id=news">News and Press Releases</button>
+    <button type="button" class="topnav-link" data-goto="article.html?id=galleries">Video and Photo Galleries</button>
+    <button type="button" class="topnav-link" data-goto="article.html?id=seasonal">Seasonal Work Visa</button>
+  </div></nav>
   <!-- bright blue header: MENU left, brand centre-left, search / IT-EN right -->
   <header class="gov-head"><div class="wrap wide">
     <button type="button" class="menu-btn" id="gov-menu-btn" aria-label="Open menu"><span class="bars" aria-hidden="true"><span></span><span></span><span></span></span><span class="menu-label">MENU</span></button>
@@ -188,40 +235,16 @@ footer button:hover{text-decoration:underline;color:#fff}
   <div class="tricolour" aria-hidden="true"><span class="g"></span><span class="w"></span><span class="r"></span></div>
   <!-- second blue bar: three centred links -->
   <nav class="subnav" aria-label="Main sections"><div class="wrap wide">
-    <button type="button" data-goto="index.html#focus">Focus</button>
-    <button type="button" data-goto="index.html#latest">Latest News</button>
-    <button type="button" data-goto="index.html#galleries">Video and Photo Galleries</button>
+    <button type="button" data-goto="article.html?id=focus">Focus</button>
+    <button type="button" data-goto="article.html?id=news">Latest News</button>
+    <button type="button" data-goto="article.html?id=galleries">Video and Photo Galleries</button>
   </div></nav>
   <!-- menu drawer -->
   <div class="drawer-overlay" id="gov-drawer-overlay"></div>
   <aside class="drawer" id="gov-drawer" aria-label="Menu">
     <div class="drawer-head"><h2>Menu</h2><button type="button" id="gov-drawer-close" aria-label="Close menu">&times;</button></div>
     <nav>
-      <button type="button" class="d-row" data-goto="index.html">Home page</button>
-      <div class="acc">
-        <button type="button" class="d-row acc-row" aria-expanded="false"><span>Work in Italy</span><span class="chev" aria-hidden="true"></span></button>
-        <div class="acc-sub">
-          <button type="button" data-goto="article.html?id=featured">Home page of Work in Italy</button>
-          <button type="button" data-goto="article.html?id=regions-hiring">Jobs in Italy</button>
-          <button type="button" data-goto="article.html?id=regions-hiring">Regions hiring</button>
-          <button type="button" data-goto="article.html?id=seasonal">Seasonal work</button>
-          <button type="button" data-goto="article.html?id=featured">How to apply</button>
-        </div>
-      </div>
-      <div class="acc">
-        <button type="button" class="d-row acc-row" aria-expanded="false"><span>Visa Types</span><span class="chev" aria-hidden="true"></span></button>
-        <div class="acc-sub">
-          <button type="button" data-goto="article.html?id=featured">Home page of Visa Types</button>
-          <button type="button" data-goto="article.html?id=seasonal">Seasonal Work Visa</button>
-          <button type="button" data-goto="article.html?id=featured">Work Visa</button>
-          <button type="button" data-goto="article.html?id=study">Study Visa</button>
-          <button type="button" data-goto="article.html?id=featured">Family Visa</button>
-          <button type="button" data-goto="article.html?id=fees">Visa fees 2026</button>
-        </div>
-      </div>
-      <button type="button" class="d-row" data-goto="index.html#latest">News and Press Releases</button>
-      <button type="button" class="d-row" data-goto="index.html#galleries">Video and Photo Galleries</button>
-      <button type="button" class="d-row" data-goto="article.html?id=seasonal">Seasonal Work Visa</button>
+      <button type="button" class="d-row" data-goto="index.html">Menu</button>
     </nav>
     <button type="button" class="btn-primary drawer-admin" id="drawer-admin-btn">Admin Panel</button>
   </aside>
@@ -418,6 +441,51 @@ footer button:hover{text-decoration:underline;color:#fff}
         "We want everyone to be able to use this site. Text can be enlarged in your browser, and the site works with a keyboard alone.",
         "If you find a page hard to use, contact us and tell us what happened. We will help you and fix the page."
       ]},
+    "work-in-italy": {cat:"Work in Italy", date:"10 December 2026", photo:"ph-featured", label:"ROME \u2022 ITALY",
+      title:"Work in Italy: how to find a job and apply",
+      body:[
+        "Work in Italy starts with a real job offer. Employers in farming, hotels and restaurants, care work, factories and logistics hire workers from outside Italy, and the offer must come in writing before anything else moves.",
+        "The written contract is the centre of the application. It names the job, the pay, the hours, the place of work and the length of the job. Read it fully before you sign, and ask for anything missing to be added in writing.",
+        "Jobs are spread across the regions. The north has more factory and logistics work, the centre has tourism and care, and the south has more farm work in season. Choose by the job and the contract, not by the name of the place.",
+        "Apply before the season starts. Employers choose staff ahead of the busy months, and the places fill early. A late application often finds the jobs already taken.",
+        "Prepare the papers in the order the application asks for: passport, contract, proof of where you will stay. Keep a copy of every paper you send, and do not pay anyone who promises a faster result for an extra fee."
+      ]},
+    "visa-types": {cat:"Visa Types", date:"10 December 2026", photo:"ph-regions", label:"VISAS \u2022 ITALY",
+      title:"Visa types for Italy: seasonal, work, study and family",
+      body:[
+        "Italy has different visa types for different reasons to come. The main ones for workers are the seasonal work visa, the work visa, the study visa and the family visa. Each one asks for its own papers.",
+        "The seasonal work visa is for a job that lasts one season \u2014 farm work at harvest time, or hotel and restaurant work in the tourist season. The contract must say when the job starts and when it ends.",
+        "The work visa is for a longer job with a written contract. The employer offers the job first, and the application follows the offer. The contract must name the pay, the hours and the place of work.",
+        "The study visa is for a course in Italy. It lets you study and work within the limits set for students. A course with a clear skill is easier to turn into a job later.",
+        "The family visa is for joining a family member who already lives in Italy. It needs proof of the family link and of where you will stay. Check the current rules for each type before you apply, because requirements can change."
+      ]},
+    "news": {cat:"News and Press Releases", date:"10 December 2026", photo:"ph-snapshot", label:"NEWS \u2022 ITALY",
+      title:"News and Press Releases",
+      body:[
+        "This page brings together the latest news about work and visas for Italy: new places for 2026, seasonal work, fees, regions hiring, study and labour rules.",
+        "Italy work-visa places for 2026: what applicants need to prepare. Before you apply, check the documents employers ask for, the contract and accommodation checks, and the steps of the application itself.",
+        "Seasonal work: the documents to prepare before you apply. Passport, contract, accommodation and the checks employers ask for \u2014 in one place, in plain language.",
+        "Visa fees 2026: charges and payment steps, explained. Official charges and the payment steps, with no extra fee taken here.",
+        "Work in Italy: regions hiring in agriculture and hospitality. Where work is seasonal, which regions hire most, and when to apply. New items appear at the top of the Latest News section on the home page."
+      ]},
+    "galleries": {cat:"Galleries", date:"10 December 2026", photo:"ph-regions", label:"GALLERIES \u2022 ITALY",
+      title:"Video and Photo Galleries",
+      body:[
+        "This page holds the photos and videos of Italy that belong to this site: Rome and the Italian regions, workplaces, and the seasons of farm and hotel work.",
+        "The first photo is Rome, Italy \u2014 the city where applications are decided and where many workers arrive first. More photos will be added here as they are supplied.",
+        "Photos and videos on this page are for information only. They show places and work in Italy; they are not part of any application and no fee is charged to view them.",
+        "If you have a photo of your own workplace or region in Italy that you would like to share here, contact us and we will add it with your name.",
+        "New galleries appear on the home page under Video and Photo Galleries, and the newest items are listed first."
+      ]},
+    "focus": {cat:"Focus", date:"10 December 2026", photo:"ph-featured", label:"FOCUS \u2022 ITALY",
+      title:"Focus: the four things to get right before you apply",
+      body:[
+        "Four things decide most applications: a real job offer, a written contract, proof of where you will stay, and papers in the right order. This page gathers them in one place.",
+        "A real job offer comes from a named employer, in writing, with the job, the pay and the hours. An offer with no employer name and no written terms is not an offer.",
+        "The contract must name the job, the pay, the hours, the place of work and the length of the job. Read it before you sign, and keep a signed copy.",
+        "Proof of where you will stay is part of many applications. Have the address and written confirmation ready before you submit.",
+        "Do the steps in order, keep copies of everything, and do not pay anyone who promises a faster result for an extra fee. A short delay to check a document is better than a refusal for a missing paper."
+      ]},
     "regions": {cat:"Regions", date:"2 December 2026", photo:"ph-regions2", label:"REGIONS \u2022 ITALY",
       title:"Regions of Italy: where the work is",
       body:[
@@ -428,7 +496,7 @@ footer button:hover{text-decoration:underline;color:#fff}
         "Wherever you go, the papers are the same: a passport, a written contract and proof of where you will stay."
       ]}
   };
-  var ORDER = ["featured","seasonal","fees","regions-hiring","study","labour","snapshot","careers","travel","regions"];
+  var ORDER = ["featured","seasonal","fees","regions-hiring","study","labour","snapshot","careers","travel","regions","work-in-italy","visa-types","news","galleries","focus"];
 
   function $(id){ return document.getElementById(id); }
   function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
@@ -502,6 +570,44 @@ footer button:hover{text-decoration:underline;color:#fff}
     b.addEventListener("click", function(){ openLogin(); });
   });
   $("drawer-admin-btn").addEventListener("click", function(){ closeDrawer(); openLogin(); });
+  /* top navigation strip: dropdowns (one open at a time; click elsewhere closes) */
+  function closeTopDrops(){
+    document.querySelectorAll(".topnav-item.open").forEach(function(it){
+      it.classList.remove("open");
+      it.querySelector(".topnav-link").setAttribute("aria-expanded","false");
+    });
+  }
+  function positionDrop(item){
+    var btn = item.querySelector(".topnav-link");
+    var drop = item.querySelector(".topnav-drop");
+    var r = btn.getBoundingClientRect();
+    var w = drop.offsetWidth || 250;
+    var left = Math.min(r.left, window.innerWidth - w - 4);
+    if (left < 4){ left = 4; }
+    drop.style.left = left + "px";
+    drop.style.top = (r.bottom + 1) + "px";
+  }
+  document.querySelectorAll(".topnav-item > .topnav-link").forEach(function(btn){
+    btn.addEventListener("click", function(ev){
+      ev.stopPropagation();
+      var item = this.parentElement;
+      var wasOpen = item.classList.contains("open");
+      closeTopDrops();
+      if (!wasOpen){
+        item.classList.add("open");
+        this.setAttribute("aria-expanded","true");
+        positionDrop(item);
+      }
+    });
+  });
+  document.addEventListener("click", function(ev){
+    if (!ev.target.closest || !ev.target.closest(".topnav-item")){ closeTopDrops(); }
+  });
+  document.addEventListener("keydown", function(ev){ if (ev.key === "Escape"){ closeTopDrops(); } });
+  window.addEventListener("resize", closeTopDrops);
+  var topnavWrap = document.querySelector(".topnav .wrap");
+  if (topnavWrap){ topnavWrap.addEventListener("scroll", closeTopDrops, {passive:true}); }
+
 
   /* header language switcher (visual only — content is in English) */
   $("head-lang-it").addEventListener("click", function(){

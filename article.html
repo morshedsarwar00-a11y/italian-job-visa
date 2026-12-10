@@ -147,10 +147,23 @@ footer button:hover{text-decoration:underline;color:#fff}
 .related ul{list-style:none}
 .related li{padding:9px 0;border-bottom:1px solid #eee}
 .related a{color:#003366;font-size:15px}
-.art-links{list-style:none;margin:18px 0 0;padding:0}
-.art-links li{margin:8px 0}
-.art-links a{color:#0066cc;font-size:16px;font-weight:700;text-decoration:underline}
 .related .rdate{font-size:12.5px;color:#0066cc;font-weight:700}
+/* galleries page: 7-item photo grid (shown only on ?id=galleries) */
+.art-gallery{display:none;margin-top:26px}
+.art-gallery h2{font-size:20px;color:#003366;border-bottom:3px solid #0066cc;padding-bottom:8px;margin-bottom:14px}
+.art-gal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.art-gal-item{background:none;border:none;padding:0;text-align:left;display:block;width:100%}
+.art-gal-photo{display:block;height:180px;border-radius:2px}
+.art-gal-cap{display:flex;gap:10px;align-items:flex-start;color:#003366;font-size:14px;font-weight:700;margin-top:10px;line-height:1.4}
+.art-gal-cap svg{flex:0 0 24px;width:24px;height:24px}
+.gp1{background:linear-gradient(140deg,#8a5a2b,#c98a2b)}
+.gp2{background:var(--rome) center 68%/cover no-repeat}
+.gp3{background:linear-gradient(140deg,#333,#777)}
+.gp4{background:var(--rome) center 8%/cover no-repeat}
+.gp5{background:var(--rome) center 36%/cover no-repeat}
+.gp6{background:var(--rome) center 80%/cover no-repeat}
+.gp7{background:var(--rome) center 95%/cover no-repeat}
+@media (max-width:700px){.art-gal-grid{grid-template-columns:1fr}}
 /* back to top */
 #to-top{position:fixed;right:18px;bottom:18px;z-index:90;width:44px;height:44px;border-radius:50%;background:#0066cc;color:#fff;border:1px solid #0066cc;font-size:20px;display:none;box-shadow:0 4px 14px rgba(0,0,0,.3)}
 #to-top.show{display:block}
@@ -267,10 +280,21 @@ footer button:hover{text-decoration:underline;color:#fff}
         <p class="cat" id="art-cat">Featured</p>
         <h1 id="art-title">Italy work-visa places for 2026: what applicants need to prepare</h1>
         <p class="adate" id="art-date">6 December 2026</p>
-        <p class="crumb"><a href="index.html">Home</a> / <a href="article.html?id=news">Latest news</a> / <span id="crumb-title">Article</span></p>
+        <p class="crumb"><a href="index.html">Home</a> / <a href="index.html#latest">Latest news</a> / <span id="crumb-title">Article</span></p>
         <p class="caption" id="art-caption">Illustration — a colour panel, not a photograph of a real place or event.</p>
         <div class="body" id="art-body"></div>
-        <ul class="art-links" id="art-links"></ul>
+        <div class="art-gallery" id="art-gallery">
+          <h2>All galleries</h2>
+          <div class="art-gal-grid">
+          <button type="button" class="art-gal-item" data-article="work-in-italy"><span class="art-gal-photo gp1"></span><span class="art-gal-cap"><svg viewBox="0 0 24 24" fill="none" stroke="#003366" stroke-width="1.8" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="1"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8.5 6l1.5-2h4l1.5 2"/></svg><span>Work in Italy [PHOTO]</span></span></button>
+          <button type="button" class="art-gal-item" data-article="regions-hiring"><span class="art-gal-photo gp2"></span><span class="art-gal-cap"><svg viewBox="0 0 24 24" fill="none" stroke="#003366" stroke-width="1.8" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="1"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8.5 6l1.5-2h4l1.5 2"/></svg><span>Rome and Italian regions [PHOTO]</span></span></button>
+          <button type="button" class="art-gal-item" data-article="featured"><span class="art-gal-photo gp3"></span><span class="art-gal-cap"><svg viewBox="0 0 24 24" fill="none" stroke="#003366" stroke-width="1.8" aria-hidden="true"><rect x="2" y="7" width="14" height="11" rx="1"/><circle cx="9" cy="12.5" r="3.2"/><path d="M16 10.5l6-2.5v8l-6-2.5"/></svg><span>Visa application steps [VIDEO]</span></span></button>
+          <button type="button" class="art-gal-item" data-article="seasonal"><span class="art-gal-photo gp4"></span><span class="art-gal-cap"><svg viewBox="0 0 24 24" fill="none" stroke="#003366" stroke-width="1.8" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="1"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8.5 6l1.5-2h4l1.5 2"/></svg><span>Seasonal Work Visa [PHOTO]</span></span></button>
+          <button type="button" class="art-gal-item" data-article="study"><span class="art-gal-photo gp5"></span><span class="art-gal-cap"><svg viewBox="0 0 24 24" fill="none" stroke="#003366" stroke-width="1.8" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="1"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8.5 6l1.5-2h4l1.5 2"/></svg><span>Study in Italy [PHOTO]</span></span></button>
+          <button type="button" class="art-gal-item" data-article="featured"><span class="art-gal-photo gp6"></span><span class="art-gal-cap"><svg viewBox="0 0 24 24" fill="none" stroke="#003366" stroke-width="1.8" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="1"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8.5 6l1.5-2h4l1.5 2"/></svg><span>Work Visa 2026 [PHOTO]</span></span></button>
+          <button type="button" class="art-gal-item" data-article="fees"><span class="art-gal-photo gp7"></span><span class="art-gal-cap"><svg viewBox="0 0 24 24" fill="none" stroke="#003366" stroke-width="1.8" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="1"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8.5 6l1.5-2h4l1.5 2"/></svg><span>Visa fees 2026 [PHOTO]</span></span></button>
+          </div>
+        </div>
         <p class="notice" id="share-notice"></p>
         <div class="share-row">
           <button type="button" data-share="Facebook">Share on Facebook</button>
@@ -303,7 +327,7 @@ footer button:hover{text-decoration:underline;color:#fff}
     </div>
     <div><h4>Quick Links</h4><ul>
       <li><button type="button" data-goto="index.html">Home</button></li>
-      <li><button type="button" data-goto="article.html?id=news">Latest News</button></li>
+      <li><button type="button" data-goto="index.html#latest">Latest News</button></li>
     </ul></div>
     <div><h4>Visa Services</h4><ul>
       <li><button type="button" data-goto="article.html?id=seasonal">Seasonal Work Visa</button></li>
@@ -318,7 +342,7 @@ footer button:hover{text-decoration:underline;color:#fff}
     <span>Private visa consultancy. Not affiliated with the Government of Italy.</span>
   </div></div>
   <div class="foot-legal"><div class="wrap">
-    <button type="button" data-goto="article.html?id=news">Press room</button>
+    <button type="button" data-goto="index.html#latest">Press room</button>
     <button type="button" data-goto="article.html?id=privacy">Privacy and Cookies Policy</button>
     <button type="button" data-goto="article.html?id=legal">Legal notice</button>
     <button type="button" data-goto="article.html?id=accessibility">Accessibility statement</button>
@@ -466,27 +490,24 @@ footer button:hover{text-decoration:underline;color:#fff}
       ]},
     "news": {cat:"News and Press Releases", date:"10 December 2026", photo:"ph-snapshot", label:"NEWS \u2022 ITALY",
       title:"News and Press Releases",
-      links:[{id:"fees",text:"Visa fees 2026: charges and payment steps, explained"},{id:"seasonal",text:"Seasonal work: the documents to prepare before you apply"},{id:"regions-hiring",text:"Work in Italy: regions hiring in agriculture and hospitality"},{id:"snapshot",text:"Italy at a glance: work, regions and seasons"},{id:"careers",text:"Careers in Italy: agriculture, hospitality and care"},{id:"study",text:"Study and work: how a study stay can lead to work"},{id:"travel",text:"Travel advice: before you fly to Italy"},{id:"labour",text:"Labour mobility: what a valid work contract must contain"}],
       body:[
         "This page brings together the latest news about work and visas for Italy: new places for 2026, seasonal work, fees, regions hiring, study and labour rules.",
         "Italy work-visa places for 2026: what applicants need to prepare. Before you apply, check the documents employers ask for, the contract and accommodation checks, and the steps of the application itself.",
         "Seasonal work: the documents to prepare before you apply. Passport, contract, accommodation and the checks employers ask for \u2014 in one place, in plain language.",
         "Visa fees 2026: charges and payment steps, explained. Official charges and the payment steps, with no extra fee taken here.",
-        "Work in Italy: regions hiring in agriculture and hospitality. Where work is seasonal, which regions hire most, and when to apply. New items appear at the top of this page."
+        "Work in Italy: regions hiring in agriculture and hospitality. Where work is seasonal, which regions hire most, and when to apply. New items appear at the top of the Latest News section on the home page."
       ]},
     "galleries": {cat:"Galleries", date:"10 December 2026", photo:"ph-regions", label:"GALLERIES \u2022 ITALY",
       title:"Video and Photo Galleries",
-      links:[{id:"regions-hiring",text:"Work in Italy [PHOTO]"},{id:"snapshot",text:"Rome and Italian regions [PHOTO]"},{id:"featured",text:"Visa application steps [VIDEO]"}],
       body:[
         "This page holds the photos and videos of Italy that belong to this site: Rome and the Italian regions, workplaces, and the seasons of farm and hotel work.",
         "The first photo is Rome, Italy \u2014 the city where applications are decided and where many workers arrive first. More photos will be added here as they are supplied.",
         "Photos and videos on this page are for information only. They show places and work in Italy; they are not part of any application and no fee is charged to view them.",
         "If you have a photo of your own workplace or region in Italy that you would like to share here, contact us and we will add it with your name.",
-        "New galleries appear at the top of this page, and the newest items are listed first."
+        "The seven items below open their own pages: seasonal work, study, work visas, fees and the regions hiring."
       ]},
     "focus": {cat:"Focus", date:"10 December 2026", photo:"ph-featured", label:"FOCUS \u2022 ITALY",
       title:"Focus: the four things to get right before you apply",
-      links:[{id:"seasonal",text:"Seasonal Work Visa"},{id:"fees",text:"Work Visa 2026"},{id:"study",text:"Study and Work"}],
       body:[
         "Four things decide most applications: a real job offer, a written contract, proof of where you will stay, and papers in the right order. This page gathers them in one place.",
         "A real job offer comes from a named employer, in writing, with the job, the pay and the hours. An offer with no employer name and no written terms is not an offer.",
@@ -532,20 +553,7 @@ footer button:hover{text-decoration:underline;color:#fff}
       p.textContent = a.body[i];
       body.appendChild(p);
     }
-    var linkBox = $("art-links"); linkBox.innerHTML = "";
-    if (a.links && a.links.length){
-      for (var li=0; li<a.links.length; li++){
-        var lli = document.createElement("li");
-        var la = document.createElement("a");
-        la.href = "article.html?id=" + a.links[li].id;
-        la.textContent = a.links[li].text;
-        lli.appendChild(la);
-        linkBox.appendChild(lli);
-      }
-      linkBox.style.display = "";
-    } else {
-      linkBox.style.display = "none";
-    }
+    $("art-gallery").style.display = (id === "galleries") ? "block" : "none";
     $("gal-photo-title").textContent = a.title;
     $("gal-video-title").textContent = a.title;
     var rel = $("related-list"); rel.innerHTML = "";
@@ -563,6 +571,9 @@ footer button:hover{text-decoration:underline;color:#fff}
     }
   }
   render();
+
+  /* galleries page: each item opens its own article page */
+  document.querySelectorAll(".art-gal-item").forEach(function(b){ b.addEventListener("click", function(){ var id=b.getAttribute("data-article"); if (id){ window.location.href="article.html?id="+id; } }); });
 
   /* menu drawer + accordion (governo-style: one section open at a time) */
   function openDrawer(){ $("gov-drawer").classList.add("open"); $("gov-drawer-overlay").classList.add("open"); }
@@ -647,9 +658,9 @@ footer button:hover{text-decoration:underline;color:#fff}
     });
   }
 
-  /* search: go to the News page */
+  /* search: go to the homepage news section */
   function doSearch(){
-    window.location.href = "article.html?id=news";
+    window.location.href = "index.html#latest";
   }
   $("top-search-btn").addEventListener("click", doSearch);
   $("top-search").addEventListener("keydown", function(ev){ if (ev.key === "Enter"){ ev.preventDefault(); doSearch(); } });

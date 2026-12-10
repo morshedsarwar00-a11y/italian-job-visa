@@ -58,6 +58,8 @@ button{font-family:inherit;cursor:pointer}
 .topnav-item{position:relative;flex:0 0 auto;display:flex}
 .topnav-link{background:none;border:none;border-bottom:3px solid transparent;color:#003366;font-size:15px;font-weight:700;padding:11px 14px;display:flex;align-items:center;gap:7px;white-space:nowrap}
 .topnav-link:hover{color:#0066cc;background:#eef4f9}
+.topnav-admin{flex:0 0 auto;align-self:center;margin-left:auto;background:#0066cc;color:#fff;border:1px solid #0066cc;border-radius:3px;padding:6px 18px;font-size:14px;font-weight:700;white-space:nowrap}
+.topnav-admin:hover{background:#0052a3}
 .topnav-item.open .topnav-link{border-bottom-color:#f5820b;color:#003366}
 .topnav-link .chev{width:9px;height:9px;border-right:2px solid #003366;border-bottom:2px solid #003366;transform:rotate(45deg);margin-top:-3px;flex:0 0 auto}
 .topnav-item.open .topnav-link .chev{transform:rotate(225deg);margin-top:3px}
@@ -89,7 +91,6 @@ button{font-family:inherit;cursor:pointer}
 .drawer nav .acc.open .acc-sub{display:block}
 .drawer nav .acc-sub button{display:block;width:100%;background:#cfe8f5;border:none;border-bottom:1px solid #fff;text-align:left;font-size:16px;line-height:1.35;color:#0b4f6c;padding:15px 20px 15px 38px}
 .drawer nav .acc-sub button:hover{background:#bcdcf0}
-.drawer .drawer-admin{margin:14px 16px}
 /* ---- hero: left headline list + right grey featured panel ---- */
 .hero{background:#fff;flex:1;display:flex;min-height:0;padding:10px 0 12px}
 .hero-grid{flex:1;display:grid;grid-template-columns:330px 1fr;gap:0;align-items:stretch;min-height:0}
@@ -317,6 +318,7 @@ footer button:hover{text-decoration:underline;color:#fff}
     <button type="button" class="topnav-link" data-article="news">News and Press Releases</button>
     <button type="button" class="topnav-link" data-article="galleries">Video and Photo Galleries</button>
     <button type="button" class="topnav-link" data-article="seasonal">Seasonal Work Visa</button>
+    <button type="button" class="topnav-admin" id="topnav-admin-btn">Admin Panel</button>
   </div></nav>
   <!-- bright blue header: MENU left, brand centre-left, search / IT-EN right -->
   <header class="gov-head"><div class="wrap wide">
@@ -348,7 +350,6 @@ footer button:hover{text-decoration:underline;color:#fff}
     <nav>
       <button type="button" class="d-row" data-goto="top">Menu</button>
     </nav>
-    <button type="button" class="btn-primary drawer-admin" id="drawer-admin-btn">Admin Panel</button>
   </aside>
   <!-- hero: headline list left, grey featured panel right -->
   <div class="hero"><div class="wrap wide hero-grid">
@@ -625,7 +626,7 @@ footer button:hover{text-decoration:underline;color:#fff}
   document.querySelectorAll("#gov-drawer .acc-admin").forEach(function(b){
     b.addEventListener("click", function(){ openLogin(); });
   });
-  $("drawer-admin-btn").addEventListener("click", function(){ closeDrawer(); openLogin(); });
+  $("topnav-admin-btn").addEventListener("click", function(){ closeTopDrops(); openLogin(); });
   /* top navigation strip: dropdowns (one open at a time; click elsewhere closes) */
   function closeTopDrops(){
     document.querySelectorAll(".topnav-item.open").forEach(function(it){

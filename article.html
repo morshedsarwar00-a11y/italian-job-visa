@@ -53,6 +53,8 @@ button{font-family:inherit;cursor:pointer}
 .topnav-item{position:relative;flex:0 0 auto;display:flex}
 .topnav-link{background:none;border:none;border-bottom:3px solid transparent;color:#003366;font-size:15px;font-weight:700;padding:11px 14px;display:flex;align-items:center;gap:7px;white-space:nowrap}
 .topnav-link:hover{color:#0066cc;background:#eef4f9}
+.topnav-admin{flex:0 0 auto;align-self:center;margin-left:auto;background:#0066cc;color:#fff;border:1px solid #0066cc;border-radius:3px;padding:6px 18px;font-size:14px;font-weight:700;white-space:nowrap}
+.topnav-admin:hover{background:#0052a3}
 .topnav-item.open .topnav-link{border-bottom-color:#f5820b;color:#003366}
 .topnav-link .chev{width:9px;height:9px;border-right:2px solid #003366;border-bottom:2px solid #003366;transform:rotate(45deg);margin-top:-3px;flex:0 0 auto}
 .topnav-item.open .topnav-link .chev{transform:rotate(225deg);margin-top:3px}
@@ -84,7 +86,6 @@ button{font-family:inherit;cursor:pointer}
 .drawer nav .acc.open .acc-sub{display:block}
 .drawer nav .acc-sub button{display:block;width:100%;background:#cfe8f5;border:none;border-bottom:1px solid #fff;text-align:left;font-size:16px;line-height:1.35;color:#0b4f6c;padding:15px 20px 15px 38px}
 .drawer nav .acc-sub button:hover{background:#bcdcf0}
-.drawer .drawer-admin{margin:14px 16px}
 footer{background:#333a41;color:#dbe9f5;margin-top:40px}
 footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:24px;padding-top:28px;padding-bottom:20px}
 footer h4{color:#fff;font-size:16px;margin-bottom:10px}
@@ -214,6 +215,7 @@ footer button:hover{text-decoration:underline;color:#fff}
     <button type="button" class="topnav-link" data-goto="article.html?id=news">News and Press Releases</button>
     <button type="button" class="topnav-link" data-goto="article.html?id=galleries">Video and Photo Galleries</button>
     <button type="button" class="topnav-link" data-goto="article.html?id=seasonal">Seasonal Work Visa</button>
+    <button type="button" class="topnav-admin" id="topnav-admin-btn">Admin Panel</button>
   </div></nav>
   <!-- bright blue header: MENU left, brand centre-left, search / IT-EN right -->
   <header class="gov-head"><div class="wrap wide">
@@ -246,7 +248,6 @@ footer button:hover{text-decoration:underline;color:#fff}
     <nav>
       <button type="button" class="d-row" data-goto="index.html">Menu</button>
     </nav>
-    <button type="button" class="btn-primary drawer-admin" id="drawer-admin-btn">Admin Panel</button>
   </aside>
 
   <div class="article-photo ph-featured" id="art-photo" role="img" aria-label="Rome, Italy"><span id="art-photo-label">ROME &bull; ITALY</span></div>
@@ -569,7 +570,7 @@ footer button:hover{text-decoration:underline;color:#fff}
   document.querySelectorAll("#gov-drawer .acc-admin").forEach(function(b){
     b.addEventListener("click", function(){ openLogin(); });
   });
-  $("drawer-admin-btn").addEventListener("click", function(){ closeDrawer(); openLogin(); });
+  $("topnav-admin-btn").addEventListener("click", function(){ closeTopDrops(); openLogin(); });
   /* top navigation strip: dropdowns (one open at a time; click elsewhere closes) */
   function closeTopDrops(){
     document.querySelectorAll(".topnav-item.open").forEach(function(it){

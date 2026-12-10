@@ -147,6 +147,9 @@ footer button:hover{text-decoration:underline;color:#fff}
 .related ul{list-style:none}
 .related li{padding:9px 0;border-bottom:1px solid #eee}
 .related a{color:#003366;font-size:15px}
+.art-links{list-style:none;margin:18px 0 0;padding:0}
+.art-links li{margin:8px 0}
+.art-links a{color:#0066cc;font-size:16px;font-weight:700;text-decoration:underline}
 .related .rdate{font-size:12.5px;color:#0066cc;font-weight:700}
 /* back to top */
 #to-top{position:fixed;right:18px;bottom:18px;z-index:90;width:44px;height:44px;border-radius:50%;background:#0066cc;color:#fff;border:1px solid #0066cc;font-size:20px;display:none;box-shadow:0 4px 14px rgba(0,0,0,.3)}
@@ -264,9 +267,10 @@ footer button:hover{text-decoration:underline;color:#fff}
         <p class="cat" id="art-cat">Featured</p>
         <h1 id="art-title">Italy work-visa places for 2026: what applicants need to prepare</h1>
         <p class="adate" id="art-date">6 December 2026</p>
-        <p class="crumb"><a href="index.html">Home</a> / <a href="index.html#latest">Latest news</a> / <span id="crumb-title">Article</span></p>
+        <p class="crumb"><a href="index.html">Home</a> / <a href="article.html?id=news">Latest news</a> / <span id="crumb-title">Article</span></p>
         <p class="caption" id="art-caption">Illustration — a colour panel, not a photograph of a real place or event.</p>
         <div class="body" id="art-body"></div>
+        <ul class="art-links" id="art-links"></ul>
         <p class="notice" id="share-notice"></p>
         <div class="share-row">
           <button type="button" data-share="Facebook">Share on Facebook</button>
@@ -299,7 +303,7 @@ footer button:hover{text-decoration:underline;color:#fff}
     </div>
     <div><h4>Quick Links</h4><ul>
       <li><button type="button" data-goto="index.html">Home</button></li>
-      <li><button type="button" data-goto="index.html#latest">Latest News</button></li>
+      <li><button type="button" data-goto="article.html?id=news">Latest News</button></li>
     </ul></div>
     <div><h4>Visa Services</h4><ul>
       <li><button type="button" data-goto="article.html?id=seasonal">Seasonal Work Visa</button></li>
@@ -314,7 +318,7 @@ footer button:hover{text-decoration:underline;color:#fff}
     <span>Private visa consultancy. Not affiliated with the Government of Italy.</span>
   </div></div>
   <div class="foot-legal"><div class="wrap">
-    <button type="button" data-goto="index.html#latest">Press room</button>
+    <button type="button" data-goto="article.html?id=news">Press room</button>
     <button type="button" data-goto="article.html?id=privacy">Privacy and Cookies Policy</button>
     <button type="button" data-goto="article.html?id=legal">Legal notice</button>
     <button type="button" data-goto="article.html?id=accessibility">Accessibility statement</button>
@@ -462,24 +466,27 @@ footer button:hover{text-decoration:underline;color:#fff}
       ]},
     "news": {cat:"News and Press Releases", date:"10 December 2026", photo:"ph-snapshot", label:"NEWS \u2022 ITALY",
       title:"News and Press Releases",
+      links:[{id:"fees",text:"Visa fees 2026: charges and payment steps, explained"},{id:"seasonal",text:"Seasonal work: the documents to prepare before you apply"},{id:"regions-hiring",text:"Work in Italy: regions hiring in agriculture and hospitality"},{id:"snapshot",text:"Italy at a glance: work, regions and seasons"},{id:"careers",text:"Careers in Italy: agriculture, hospitality and care"},{id:"study",text:"Study and work: how a study stay can lead to work"},{id:"travel",text:"Travel advice: before you fly to Italy"},{id:"labour",text:"Labour mobility: what a valid work contract must contain"}],
       body:[
         "This page brings together the latest news about work and visas for Italy: new places for 2026, seasonal work, fees, regions hiring, study and labour rules.",
         "Italy work-visa places for 2026: what applicants need to prepare. Before you apply, check the documents employers ask for, the contract and accommodation checks, and the steps of the application itself.",
         "Seasonal work: the documents to prepare before you apply. Passport, contract, accommodation and the checks employers ask for \u2014 in one place, in plain language.",
         "Visa fees 2026: charges and payment steps, explained. Official charges and the payment steps, with no extra fee taken here.",
-        "Work in Italy: regions hiring in agriculture and hospitality. Where work is seasonal, which regions hire most, and when to apply. New items appear at the top of the Latest News section on the home page."
+        "Work in Italy: regions hiring in agriculture and hospitality. Where work is seasonal, which regions hire most, and when to apply. New items appear at the top of this page."
       ]},
     "galleries": {cat:"Galleries", date:"10 December 2026", photo:"ph-regions", label:"GALLERIES \u2022 ITALY",
       title:"Video and Photo Galleries",
+      links:[{id:"regions-hiring",text:"Work in Italy [PHOTO]"},{id:"snapshot",text:"Rome and Italian regions [PHOTO]"},{id:"featured",text:"Visa application steps [VIDEO]"}],
       body:[
         "This page holds the photos and videos of Italy that belong to this site: Rome and the Italian regions, workplaces, and the seasons of farm and hotel work.",
         "The first photo is Rome, Italy \u2014 the city where applications are decided and where many workers arrive first. More photos will be added here as they are supplied.",
         "Photos and videos on this page are for information only. They show places and work in Italy; they are not part of any application and no fee is charged to view them.",
         "If you have a photo of your own workplace or region in Italy that you would like to share here, contact us and we will add it with your name.",
-        "New galleries appear on the home page under Video and Photo Galleries, and the newest items are listed first."
+        "New galleries appear at the top of this page, and the newest items are listed first."
       ]},
     "focus": {cat:"Focus", date:"10 December 2026", photo:"ph-featured", label:"FOCUS \u2022 ITALY",
       title:"Focus: the four things to get right before you apply",
+      links:[{id:"seasonal",text:"Seasonal Work Visa"},{id:"fees",text:"Work Visa 2026"},{id:"study",text:"Study and Work"}],
       body:[
         "Four things decide most applications: a real job offer, a written contract, proof of where you will stay, and papers in the right order. This page gathers them in one place.",
         "A real job offer comes from a named employer, in writing, with the job, the pay and the hours. An offer with no employer name and no written terms is not an offer.",
@@ -524,6 +531,20 @@ footer button:hover{text-decoration:underline;color:#fff}
       if (i===0){ p.className = "lead"; }
       p.textContent = a.body[i];
       body.appendChild(p);
+    }
+    var linkBox = $("art-links"); linkBox.innerHTML = "";
+    if (a.links && a.links.length){
+      for (var li=0; li<a.links.length; li++){
+        var lli = document.createElement("li");
+        var la = document.createElement("a");
+        la.href = "article.html?id=" + a.links[li].id;
+        la.textContent = a.links[li].text;
+        lli.appendChild(la);
+        linkBox.appendChild(lli);
+      }
+      linkBox.style.display = "";
+    } else {
+      linkBox.style.display = "none";
     }
     $("gal-photo-title").textContent = a.title;
     $("gal-video-title").textContent = a.title;
@@ -626,9 +647,9 @@ footer button:hover{text-decoration:underline;color:#fff}
     });
   }
 
-  /* search: go to the homepage news section */
+  /* search: go to the News page */
   function doSearch(){
-    window.location.href = "index.html#latest";
+    window.location.href = "article.html?id=news";
   }
   $("top-search-btn").addEventListener("click", doSearch);
   $("top-search").addEventListener("keydown", function(ev){ if (ev.key === "Enter"){ ev.preventDefault(); doSearch(); } });

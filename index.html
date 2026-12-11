@@ -28,10 +28,18 @@ button{font-family:inherit;cursor:pointer}
 .follow{display:flex;align-items:center;gap:7px;font-size:14px;color:#fff}
 .soc{width:28px;height:28px;border-radius:50%;background:#fff;color:#1a75d2;border:none;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center;line-height:1}
 .soc:hover{background:#e8f0f8}
-.gov-search{display:flex}
+.gov-search{display:flex;position:relative;z-index:300}
 .gov-search input{border:none;border-radius:2px 0 0 2px;padding:9px 12px;font-size:14px;width:300px;max-width:40vw}
 .gov-search button{background:#0b4f9c;color:#fff;border:none;border-radius:0 2px 2px 0;width:48px;display:flex;align-items:center;justify-content:center}
 .gov-search button:hover{background:#083d7a}
+.search-drop{position:absolute;top:calc(100% + 6px);right:0;width:360px;max-width:92vw;background:#fff;border:1px solid #c9d4de;border-radius:4px;box-shadow:0 10px 28px rgba(0,0,0,.22);z-index:300;display:none;max-height:340px;overflow:auto;text-align:left}
+.search-drop.open{display:block}
+.search-drop .search-res{display:block;width:100%;text-align:left;padding:10px 12px;border:0;border-bottom:1px solid #edf1f5;background:#fff;color:#222;cursor:pointer;border-radius:0}
+.search-drop .search-res:last-child{border-bottom:0}
+.search-drop .search-res:hover,.search-drop .search-res:focus{background:#eef4fb;outline:none}
+.search-res-t{display:block;font-size:14px;font-weight:700;color:#003366;line-height:1.35}
+.search-res-g{display:block;font-size:12px;color:#5a6b7c;margin-top:2px}
+.search-none{padding:12px 14px;font-size:14px;color:#444}
 .admin-head-btn{background:#fff;color:#1a75d2;border:none;border-radius:2px;padding:5px 14px;font-size:13px;font-weight:700}
 .admin-head-btn:hover{background:#e8f0f8}
 .lang{display:flex;gap:4px}
@@ -256,6 +264,7 @@ footer button:hover{text-decoration:underline;color:#fff}
   .gov-brand h1{font-size:21px}
   .gov-brand img.ijv-logo{height:56px}
   .gov-search input{width:130px}
+  .search-drop{left:0;right:auto;width:340px;max-width:calc(100vw - 32px)}
   .gov-right .follow{display:none}
   .focus-row,.focus-row2,.latest-grid,.gal-grid,.updates-grid,.services-grid,.form-grid{grid-template-columns:1fr}
   footer .wrap{grid-template-columns:1fr}
@@ -290,6 +299,7 @@ footer button:hover{text-decoration:underline;color:#fff}
       <div class="gov-search">
         <input type="text" id="top-search" placeholder="Search..." aria-label="Search">
         <button type="button" id="top-search-btn" aria-label="Search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.5" y1="15.5" x2="21" y2="21"/></svg></button>
+        <div class="search-drop" id="search-drop" role="listbox" aria-label="Search results"></div>
       </div>
       <div class="lang" role="group" aria-label="Language">
         <button type="button" id="lang-it">IT</button>
@@ -488,6 +498,19 @@ footer button:hover{text-decoration:underline;color:#fff}
         <tbody id="rec-body"></tbody>
       </table>
     </div>
+    <h3>CV History</h3>
+    <div class="panel-box">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <input type="text" id="cv-filter" placeholder="Filter by name or reference" aria-label="Filter CV history" style="flex:1;min-width:220px;border:1px solid #999;border-radius:3px;padding:9px 10px;font-size:14px">
+        <button type="button" class="btn-ghost" id="cv-filter-btn">Filter</button>
+        <button type="button" class="btn-ghost" id="cv-show-all-btn">Show all</button>
+      </div>
+      <table>
+        <thead><tr><th>Name</th><th>Reference</th><th>Date</th><th>Status</th><th>CV file</th></tr></thead>
+        <tbody id="cv-body"></tbody>
+      </table>
+      <p class="hint" id="cv-count"></p>
+    </div>
     <p class="hint" style="margin:18px 0 30px">Admin panel.</p>
   </div>
 </div>
@@ -601,22 +624,88 @@ footer button:hover{text-decoration:underline;color:#fff}
     $("lang-en").classList.add("active"); $("lang-it").classList.remove("active");
   });
 
-  /* top search: filter news cards (3 shown + 5 behind See all) */
   var seeAllOpen = false;
-  function doSearch(){
-    var q = norm($("top-search").value);
-    var cards = document.querySelectorAll("#latest .latest-card");
-    var shown = 0;
-    for (var i=0;i<cards.length;i++){
-      var hit = !q || norm(cards[i].textContent).indexOf(q) !== -1;
-      cards[i].style.display = hit ? "" : "none";
-      if (hit){ shown++; }
+var ARTICLE_ENTRIES = [{"id": "featured", "title": "Italy work-visa places for 2026: what applicants need to prepare", "tag": "Featured", "text": "Italy work-visa places for 2026: what applicants need to prepare Featured ROME • ITALY Before you apply for work in Italy, gather the documents employers usually ask for: a valid passport, a written job offer or contract, and proof of where you will stay. Keep a copy of every document you send, and keep the originals safe. Read the contract before you sign it. A real contract names the job, the pay, the working hours, the place of work and the length of the job. If any of these are missing, ask the employer to add them in writing before you go further. Accommodation is checked as part of many applications. Have the address and the name of the person or place providing it ready, and keep any written confirmation with your papers. Apply in the order the application asks for. Do the steps one by one, and do not pay anyone who promises a faster result for an extra fee. This page never asks for payment, and no fee is taken here. If something is unclear, ask before you submit. A short delay to check a document is better than a refusal because a paper was missing or wrong."}, {"id": "seasonal", "title": "Seasonal work: the documents to prepare before you apply", "tag": "Seasonal Work", "text": "Seasonal work: the documents to prepare before you apply Seasonal Work SEASONAL WORK • ITALY Seasonal work in Italy is usually farm work in harvest time, or hotel and restaurant work in the tourist season. The job lasts for one season, and the contract should say when it starts and when it ends. Prepare your passport first, and check that it stays valid for the whole season. Then get the written contract from the employer, with the job, the pay, the hours and the place of work written in it. You will also need proof of accommodation for your stay. Ask the employer or the place you will stay for written confirmation, and keep it with your application papers. Keep copies of everything you submit. If a paper is lost or a question comes up later, a copy is the fastest way to answer it. Do not travel before your papers are ready. Waiting for a missing document is slower and more costly than preparing it at home."}, {"id": "fees", "title": "Visa fees 2026: charges and payment steps, explained", "tag": "Visa Fees", "text": "Visa fees 2026: charges and payment steps, explained Visa Fees VISA FEES • 2026 A work-visa application has official charges. The amount can change, so check the current fee list before you pay anything, and pay only through the official payment step named in the application. Keep the payment receipt with your papers. It is your proof that the charge was paid, and you may be asked to show it later. No one on this page asks you to pay. If someone asks for an extra fee to speed up your application, or asks you to pay to a personal account, stop and check before you send any money. Fees are separate from travel and living costs. Plan for the ticket, the first weeks of stay and the documents themselves, so a small cost does not stop your application halfway. If a fee changes after you applied, the change is shown in the official fee list. Do not rely on an old amount quoted by someone else."}, {"id": "regions-hiring", "title": "Work in Italy: regions hiring in agriculture and hospitality", "tag": "Regions", "text": "Work in Italy: regions hiring in agriculture and hospitality Regions REGIONS • ITALY Farm work is spread across the country, and the season depends on the crop. Harvest work comes in waves through the year, so the right time to apply depends on the region and the crop. Hotels and restaurants hire most before the tourist season. Seaside and city hotels, restaurants and cafes look for staff ahead of the busy months, not during them. The north, the centre and the south of Italy hire for different work. The north has more factory and logistics work, the centre has tourism and care work, and the south has more farm work in season. Choose the region by the job, not by the name. A real offer with a written contract matters more than a popular place with no job behind it. Before you choose, check the travel and the place to stay. A job far from affordable accommodation costs more than it pays."}, {"id": "study", "title": "Study and work: how a study stay can lead to work in Italy", "tag": "Study", "text": "Study and work: how a study stay can lead to work in Italy Study STUDY • ITALY A study stay in Italy lets you study first and work within the limits set for students. The limits cover how much you may work while you study, so read them before you take a job. Choose a course that fits the work you want later. A course with a clear skill — in care, hospitality, agriculture or a trade — is easier to turn into a job than a course with no link to work. Keep your study papers in order while you study. Attendance, results and the place you live can all be asked about when you later apply for work. After graduation there is a step to move from study to work. It needs a job offer and the same kind of papers as a work application, so start preparing before the course ends. Do not stop studying to work full time. Losing the study stay can close the path to work, and it is hard to open again."}, {"id": "labour", "title": "Labour mobility: what a valid work contract must contain", "tag": "Labour Mobility", "text": "Labour mobility: what a valid work contract must contain Labour Mobility CONTRACT • ITALY A valid work contract names the worker and the employer, the job, the place of work, the pay, the working hours and the length of the job. If any of these are missing, the contract is not complete. Pay must be written as a clear amount, with how often it is paid. Hours must be written as a number per week or per day. Vague promises such as good pay or long hours are not a contract. Accommodation, if the employer provides it, must be written in the contract or in a separate written note. The address and the cost, if any, should be clear before you travel. Keep a signed copy of the contract. Do not give away your only copy, and do not sign a blank paper or a paper you cannot read. If the job on arrival is different from the contract, keep the contract and ask for the change in writing. A written contract is your record of what was agreed."}, {"id": "snapshot", "title": "Italy at a glance: work, regions and seasons", "tag": "Snapshot", "text": "Italy at a glance: work, regions and seasons Snapshot ITALY • AT A GLANCE Work in Italy follows the seasons. Farm work comes with the harvest, hotel and restaurant work comes with the tourist season, and factory and logistics work runs through the year. The regions hire for different work. The north has more industry and logistics, the centre has tourism and care, and the south has more farm work in season. The best region is the one with a real job offer. Apply before the season starts, not during it. Employers choose staff ahead of the busy months, and late applications miss the places that were already filled. A short stay can lead to a longer one, but only with a new contract and the right papers. Plan each stay on its own, and keep every document from the last one. Start with the job, then the papers, then the travel. A place to work, a written contract and a place to stay come before the ticket."}, {"id": "careers", "title": "Careers in Italy: agriculture, hospitality and care", "tag": "Careers", "text": "Careers in Italy: agriculture, hospitality and care Careers CAREERS • ITALY Agriculture is the largest seasonal employer in Italy. Harvest and farm work need fit workers, and the season is short, so employers hire in groups and early. Hospitality covers hotels, restaurants and tourism. These jobs need people who can work with guests, and a second language helps, but the contract matters more than the language. Care work is home care and support work. It needs patience and trust, and the family or agency should give a written agreement with the hours, the pay and the duties. Each area asks for different skills, but all three ask for the same papers: a passport, a written contract and proof of where you will stay. Choose the area you can do well, not the one that sounds best. A steady job in one area is better than a short job in another."}, {"id": "travel", "title": "Travel advice: before you fly to Italy", "tag": "Travel Advice", "text": "Travel advice: before you fly to Italy Travel Advice TRAVEL • ITALY Before you fly, check the documents you must carry: your passport, your visa or permit, the contract, the accommodation confirmation and the ticket. Keep them together in your hand luggage, not in a checked bag. At arrival you may be asked about the reason for your visit, the place you will stay and the job. Answer with the papers in your hand, not from memory. The first week is for settling in: register where you live if asked, meet the employer, and check the place of work and the hours against the contract. Keep copies of your papers in a second place, away from the originals. A phone copy is useful, but a paper copy works even when the phone does not. If a paper is lost, report it at once and use your copies to replace it. Waiting makes every step slower."}, {"id": "privacy", "title": "Privacy and Cookies Policy", "tag": "Legal", "text": "Privacy and Cookies Policy Legal PRIVACY • ITALIAN JOB VISA We collect only the details you give us when you contact us or apply: your name, your contact details and the documents for your application. We use those details only to prepare and follow your application. We do not sell them, and we do not share them with anyone except the people who need them for your application. This site uses only the cookies it needs to work. You can ask us at any time to show, correct or delete the details we hold about you."}, {"id": "legal", "title": "Legal notice", "tag": "Legal", "text": "Legal notice Legal LEGAL • ITALIAN JOB VISA Italian Job Visa is a private visa consultancy. It is not affiliated with the Government of Italy. The information on this site is general guidance about work visas for Italy. It is not legal advice, and a visa is granted only by the Italian authorities. Fees and requirements can change. Always check the current rules before you apply."}, {"id": "accessibility", "title": "Accessibility statement", "tag": "Legal", "text": "Accessibility statement Legal ACCESSIBILITY • ITALIAN JOB VISA We want everyone to be able to use this site. Text can be enlarged in your browser, and the site works with a keyboard alone. If you find a page hard to use, contact us and tell us what happened. We will help you and fix the page."}, {"id": "work-in-italy", "title": "Work in Italy: how to find a job and apply", "tag": "Work in Italy", "text": "Work in Italy: how to find a job and apply Work in Italy ROME • ITALY Work in Italy starts with a real job offer. Employers in farming, hotels and restaurants, care work, factories and logistics hire workers from outside Italy, and the offer must come in writing before anything else moves. The written contract is the centre of the application. It names the job, the pay, the hours, the place of work and the length of the job. Read it fully before you sign, and ask for anything missing to be added in writing. Jobs are spread across the regions. The north has more factory and logistics work, the centre has tourism and care, and the south has more farm work in season. Choose by the job and the contract, not by the name of the place. Apply before the season starts. Employers choose staff ahead of the busy months, and the places fill early. A late application often finds the jobs already taken. Prepare the papers in the order the application asks for: passport, contract, proof of where you will stay. Keep a copy of every paper you send, and do not pay anyone who promises a faster result for an extra fee."}, {"id": "visa-types", "title": "Visa types for Italy: seasonal, work, study and family", "tag": "Visa Types", "text": "Visa types for Italy: seasonal, work, study and family Visa Types VISAS • ITALY Italy has different visa types for different reasons to come. The main ones for workers are the seasonal work visa, the work visa, the study visa and the family visa. Each one asks for its own papers. The seasonal work visa is for a job that lasts one season — farm work at harvest time, or hotel and restaurant work in the tourist season. The contract must say when the job starts and when it ends. The work visa is for a longer job with a written contract. The employer offers the job first, and the application follows the offer. The contract must name the pay, the hours and the place of work. The study visa is for a course in Italy. It lets you study and work within the limits set for students. A course with a clear skill is easier to turn into a job later. The family visa is for joining a family member who already lives in Italy. It needs proof of the family link and of where you will stay. Check the current rules for each type before you apply, because requirements can change."}, {"id": "news", "title": "News and Press Releases", "tag": "News and Press Releases", "text": "News and Press Releases News and Press Releases NEWS • ITALY This page brings together the latest news about work and visas for Italy: new places for 2026, seasonal work, fees, regions hiring, study and labour rules. Italy work-visa places for 2026: what applicants need to prepare. Before you apply, check the documents employers ask for, the contract and accommodation checks, and the steps of the application itself. Seasonal work: the documents to prepare before you apply. Passport, contract, accommodation and the checks employers ask for — in one place, in plain language. Visa fees 2026: charges and payment steps, explained. Official charges and the payment steps, with no extra fee taken here. Work in Italy: regions hiring in agriculture and hospitality. Where work is seasonal, which regions hire most, and when to apply. New items appear at the top of the Latest News section on the home page."}, {"id": "galleries", "title": "Video and Photo Galleries", "tag": "Galleries", "text": "Video and Photo Galleries Galleries GALLERIES • ITALY This page holds the photos and videos of Italy that belong to this site: Rome and the Italian regions, workplaces, and the seasons of farm and hotel work. The first photo is Rome, Italy — the city where applications are decided and where many workers arrive first. More photos will be added here as they are supplied. Photos and videos on this page are for information only. They show places and work in Italy; they are not part of any application and no fee is charged to view them. If you have a photo of your own workplace or region in Italy that you would like to share here, contact us and we will add it with your name. The seven items below open their own pages: seasonal work, study, work visas, fees and the regions hiring."}, {"id": "focus", "title": "Focus: the four things to get right before you apply", "tag": "Focus", "text": "Focus: the four things to get right before you apply Focus FOCUS • ITALY Four things decide most applications: a real job offer, a written contract, proof of where you will stay, and papers in the right order. This page gathers them in one place. A real job offer comes from a named employer, in writing, with the job, the pay and the hours. An offer with no employer name and no written terms is not an offer. The contract must name the job, the pay, the hours, the place of work and the length of the job. Read it before you sign, and keep a signed copy. Proof of where you will stay is part of many applications. Have the address and written confirmation ready before you submit. Do the steps in order, keep copies of everything, and do not pay anyone who promises a faster result for an extra fee. A short delay to check a document is better than a refusal for a missing paper."}, {"id": "about", "title": "About Us", "tag": "About", "text": "About Us About ROME • ITALY Italian Job Visa is a private visa consultancy. Work in Italy — visa information and support. Italian Job Visa is a private visa consultancy. It is not affiliated with the Government of Italy. This site brings together information about four visa types: the Seasonal Work Visa, the Work Visa, the Study Visa and the Family Visa. The information on this site is general guidance about work visas for Italy. It is not legal advice, and a visa is granted only by the Italian authorities. The contact phone, email and address on this site are left for the site administrator to fill in."}, {"id": "regions", "title": "Regions of Italy: where the work is", "tag": "Regions", "text": "Regions of Italy: where the work is Regions REGIONS • ITALY The north of Italy has the most factory, warehouse and logistics work. Jobs there run through the year, and the pay and hours are set by written contracts. The centre has tourism, hotels and care work. Rome and Florence draw visitors all year, and the care sector needs steady workers in towns and cities. The south has the most farm work in season. Harvest work is short and intense, and employers hire ahead of the season, so apply early. Each region has its own seasons and costs. A higher wage in one place can be cancelled by higher rent, so compare the whole picture before you choose. Wherever you go, the papers are the same: a passport, a written contract and proof of where you will stay."}];
+  /* ---- site search: every public page + home-page section item.
+     Client records are NOT in this search — they are found only
+     through Check Your Information (4-field exact match) and
+     inside the logged-in Admin Panel. ---- */
+  function searchNorm(s){ return (s||"").trim().toLowerCase(); }
+  var SECTION_ENTRIES = [
+    {id:"seasonal", title:"Seasonal Work Visa", tag:"Visa Services", text:"Seasonal Work Visa fixed-season work with a contract"},
+    {id:"featured", title:"Work Visa", tag:"Visa Services", text:"Work Visa longer-term employment in Italy"},
+    {id:"study", title:"Study Visa", tag:"Visa Services", text:"Study Visa study in Italy with limited work"},
+    {id:"featured", title:"Family Visa", tag:"Visa Services", text:"Family Visa joining family already in Italy"},
+    {id:"galleries", title:"Video and Photo Galleries", tag:"Galleries", text:"Video and Photo Galleries photos videos Rome Italian regions"},
+    {id:"focus", title:"Focus", tag:"Section", text:"Focus the four things to get right before you apply"},
+    {id:"news", title:"News and Press Releases", tag:"News", text:"News and Press Releases latest news"},
+    {id:"news", title:"Latest from Italian Job Visa", tag:"News", text:"Latest from Italian Job Visa latest news"},
+    {id:"news", title:"Updates", tag:"News", text:"Updates latest updates"},
+    {id:"visa-types", title:"Visa Services", tag:"Services", text:"Visa Services seasonal work study family visa types"},
+    {id:"work-in-italy", title:"Work in Italy", tag:"Work in Italy", text:"Work in Italy how to find a job and apply"},
+    {id:"about", title:"About Us", tag:"About", text:"About Us Italian Job Visa private visa consultancy"},
+    {id:"regions-hiring", title:"Rome and Italian regions", tag:"Galleries", text:"Rome and Italian regions photo"}
+  ];
+  var SEARCH_INDEX = ARTICLE_ENTRIES.concat(SECTION_ENTRIES);
+  function searchMatches(q){
+    var words = q.split(/\s+/).filter(function(w){ return w; });
+    if (!words.length){ return []; }
+    var out = [];
+    for (var i=0;i<SEARCH_INDEX.length;i++){
+      var e = SEARCH_INDEX[i];
+      var t = searchNorm(e.text), tt = searchNorm(e.title);
+      var ok = true;
+      for (var w=0;w<words.length;w++){ if (t.indexOf(words[w])===-1){ ok=false; break; } }
+      if (!ok){ continue; }
+      var inTitle = true;
+      for (var w2=0;w2<words.length;w2++){ if (tt.indexOf(words[w2])===-1){ inTitle=false; break; } }
+      out.push({e:e, score: inTitle?2:1, order: i});
     }
-    if (q){ $("latest-extra").classList.add("show"); }
-    else if (!seeAllOpen){ $("latest-extra").classList.remove("show"); }
-    $("news-count").textContent = q ? (shown + " of " + cards.length + " news items match “" + $("top-search").value.trim() + "”.") : "";
-    var el = document.getElementById("latest"); if (el){ el.scrollIntoView({behavior:"smooth"}); }
+    out.sort(function(a,b){ return (b.score-a.score) || (a.order-b.order); });
+    var seen = {}, res = [];
+    for (var j=0;j<out.length && res.length<8;j++){
+      var key = out[j].e.id + "|" + out[j].e.title;
+      if (seen[key]){ continue; }
+      seen[key]=1; res.push(out[j].e);
+    }
+    return res;
   }
+  function renderSearch(){
+    var q = searchNorm($("top-search").value);
+    var drop = $("search-drop");
+    if (!q){ drop.classList.remove("open"); drop.innerHTML=""; return; }
+    var res = searchMatches(q);
+    drop.innerHTML = "";
+    if (!res.length){
+      var none = document.createElement("div");
+      none.className = "search-none";
+      none.textContent = "No results found for \u201c" + $("top-search").value.trim() + "\u201d. Try different words.";
+      drop.appendChild(none);
+    } else {
+      for (var i=0;i<res.length;i++){
+        (function(e){
+          var b = document.createElement("button");
+          b.type = "button"; b.className = "search-res";
+          var t = document.createElement("span"); t.className="search-res-t"; t.textContent = e.title;
+          var g = document.createElement("span"); g.className="search-res-g"; g.textContent = e.tag;
+          b.appendChild(t); b.appendChild(g);
+          b.addEventListener("click", function(){ window.location.href = "article.html?id=" + e.id; });
+          drop.appendChild(b);
+        })(res[i]);
+      }
+    }
+    drop.classList.add("open");
+  }
+  function closeSearch(){ var d = $("search-drop"); if (d){ d.classList.remove("open"); } }
+  $("top-search").addEventListener("input", renderSearch);
+  $("top-search-btn").addEventListener("click", function(){ $("top-search").focus(); renderSearch(); });
+  $("top-search").addEventListener("keydown", function(ev){
+    if (ev.key === "Enter"){ ev.preventDefault(); renderSearch(); }
+    if (ev.key === "Escape"){ closeSearch(); }
+  });
+  document.addEventListener("click", function(ev){
+    if (!ev.target.closest || !ev.target.closest(".gov-search")){ closeSearch(); }
+  });
   /* Latest See all: reveal the other 5 stories */
   $("latest-see-all").addEventListener("click", function(){
     seeAllOpen = !seeAllOpen;
@@ -633,8 +722,6 @@ footer button:hover{text-decoration:underline;color:#fff}
   /* Galleries: each item opens its own article page */
   document.querySelectorAll(".gal-item").forEach(function(b){ b.addEventListener("click", function(){ var id=b.getAttribute("data-article"); if (id){ window.location.href="article.html?id="+id; } }); });
   $("gal-see-all").addEventListener("click", function(){ window.location.href="article.html?id=galleries"; });
-  $("top-search-btn").addEventListener("click", doSearch);
-  $("top-search").addEventListener("keydown", function(ev){ if (ev.key === "Enter"){ ev.preventDefault(); doSearch(); } });
 
   /* Admin Panel: login box ONLY, then a separate overlay view */
   function openLogin(){
@@ -651,6 +738,7 @@ footer button:hover{text-decoration:underline;color:#fff}
     if (u !== "admin" || p !== "admin@123"){ $("login-msg").textContent = "Wrong username or password."; $("login-msg").style.display="block"; return; }
     closeLogin();
     renderRecords("");
+    renderCVHistory("");
     updateCounters();
     $("admin-view").classList.add("open");
     window.scrollTo(0,0);
@@ -696,7 +784,7 @@ footer button:hover{text-decoration:underline;color:#fff}
         var db = document.createElement("button"); db.type="button"; db.className="mini-btn danger"; db.textContent="Delete";
         db.addEventListener("click", function(){
           records.splice(idx,1); editIndex=-1;
-          renderRecords($("rec-filter").value); updateCounters();
+          renderRecords($("rec-filter").value); renderCVHistory($("cv-filter").value); updateCounters();
           $("rec-msg").textContent = "Record deleted.";
         });
         td7.appendChild(eb); td7.appendChild(db);
@@ -707,6 +795,37 @@ footer button:hover{text-decoration:underline;color:#fff}
   }
   $("rec-filter-btn").addEventListener("click", function(){ renderRecords($("rec-filter").value); });
   $("rec-show-all-btn").addEventListener("click", function(){ $("rec-filter").value=""; renderRecords(""); });
+  /* CV History inside the Admin Panel: the same records, with
+     name/reference filter — like the Australian site's CV History.
+     No new records are invented; only the labelled SAMPLE record
+     exists until the admin adds real ones. */
+  function cvFileOf(r){
+    var parts = (r.files || "").split(" / ");
+    for (var i=0;i<parts.length;i++){ if (parts[i].indexOf("CV: ")===0){ return parts[i].slice(4); } }
+    return "\u2014";
+  }
+  function renderCVHistory(filter){
+    var q = norm(filter||"");
+    var body = $("cv-body"); body.innerHTML = "";
+    var shown = 0;
+    for (var i=0;i<records.length;i++){
+      var r = records[i];
+      if (q && norm(r.name).indexOf(q)===-1 && norm(r.ref).indexOf(q)===-1){ continue; }
+      shown++;
+      var tr = document.createElement("tr");
+      var td1 = document.createElement("td"); td1.innerHTML = esc(r.name) + (r.sample ? ' <span class="sample-tag">SAMPLE</span>' : "");
+      var td2 = document.createElement("td"); td2.textContent = r.ref;
+      var td3 = document.createElement("td"); td3.textContent = r.date || "\u2014";
+      var td4 = document.createElement("td"); td4.textContent = r.status;
+      var td5 = document.createElement("td"); td5.textContent = cvFileOf(r);
+      tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3); tr.appendChild(td4); tr.appendChild(td5);
+      body.appendChild(tr);
+    }
+    $("cv-count").textContent = shown + " CV record" + (shown===1 ? "" : "s") + " in total.";
+  }
+  $("cv-filter-btn").addEventListener("click", function(){ renderCVHistory($("cv-filter").value); });
+  $("cv-filter").addEventListener("input", function(){ renderCVHistory(this.value); });
+  $("cv-show-all-btn").addEventListener("click", function(){ $("cv-filter").value=""; renderCVHistory(""); });
   $("rec-save-btn").addEventListener("click", function(){
     var name=$("rec-name").value.trim(), pass=$("rec-passport").value.trim(), dob=$("rec-dob").value, ref=$("rec-ref").value.trim();
     if (!name || !pass || !dob || !ref){ $("rec-msg").textContent = "Fill in name, passport / ID, date of birth and reference number first."; return; }
@@ -719,7 +838,7 @@ footer button:hover{text-decoration:underline;color:#fff}
       records.push(rec); $("rec-msg").textContent = "Record added: " + name + ".";
     }
     $("rec-name").value=""; $("rec-passport").value=""; $("rec-dob").value=""; $("rec-ref").value="";
-    renderRecords(""); updateCounters();
+    renderRecords(""); renderCVHistory(""); updateCounters();
   });
 
   /* back to top */

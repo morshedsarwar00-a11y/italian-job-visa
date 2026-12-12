@@ -16,13 +16,13 @@ button{font-family:inherit;cursor:pointer}
 .first{min-height:100svh;display:flex;flex-direction:column}
 /* governo-style bright blue header — below the top navigation strip */
 .gov-head{background:#1a75d2;color:#fff}
-.gov-head .wrap{display:flex;align-items:center;gap:26px;padding-top:8px;padding-bottom:8px;min-height:92px}
+.gov-head .wrap{display:flex;align-items:center;gap:26px;padding-top:min(8px,max(0px,calc((92px - var(--ijv-logo-h,56px))/2)));padding-bottom:min(8px,max(0px,calc((92px - var(--ijv-logo-h,56px))/2)));min-height:92px}
 .wrap.wide{max-width:1180px}
 .logo-mark{width:84px;height:84px;flex:0 0 84px;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:26px;letter-spacing:1px;background:#003366;position:relative;overflow:hidden}
 .logo-mark::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:linear-gradient(90deg,#009246 0 33%,#fff 33% 66%,#ce2b37 66% 100%)}
 .gov-brand{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
 .brand-text{min-width:0}
-.gov-brand img.ijv-logo{height:56px;width:auto;max-width:100%;display:block}
+.gov-brand img.ijv-logo{height:var(--ijv-logo-h,56px);width:auto;max-width:100%;object-fit:contain;display:block}
 .gov-brand h1{font-size:18px;line-height:1.15;color:#fff;font-weight:700}
 .gov-brand p{font-size:12.5px;line-height:1.3;color:#dbe9f5}
 .gov-right{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:0 0 auto}
@@ -282,7 +282,7 @@ footer button:hover{text-decoration:underline;color:#fff}
 @media (max-width:560px){
   .gov-brand h1{font-size:16px}
   .gov-brand p{font-size:11.5px}
-  .gov-brand img.ijv-logo{height:56px}
+  .gov-brand img.ijv-logo{height:var(--ijv-logo-h,56px)}
   .gov-search input{width:130px}
   .search-drop{left:0;right:auto;width:340px;max-width:calc(100vw - 32px)}
   .gov-right .follow{display:none}
@@ -542,7 +542,7 @@ footer button:hover{text-decoration:underline;color:#fff}
     </div>
     <h3>Logo &amp; Site Text</h3>
     <div class="panel-box">
-      <p class="lead">Change the logo and the text at the top of the site. Upload your own logo image and write your own title and tagline. Leave the title or the tagline empty to hide that line — useful when your logo image already contains the text, like a wide banner logo.</p>
+      <p class="lead">Change the logo and the text at the top of the site. Upload your own logo image, write your own title and tagline, and set the logo height — a bigger height makes the logo fill more of the blue header (max 92 px, so the header and search box stay in place). Leave the title or the tagline empty to hide that line — useful when your logo image already contains the text, like a wide banner logo. A transparent PNG logo blends into the blue header with no white box around it.</p>
       <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start">
         <div>
           <p class="hint" style="margin:0 0 6px">Current logo</p>
@@ -553,6 +553,7 @@ footer button:hover{text-decoration:underline;color:#fff}
             <div class="field"><label for="brand-logo-file">Upload a new logo (PNG, JPG, WEBP or GIF, max 2 MB)</label><input type="file" id="brand-logo-file" accept="image/png,image/jpeg,image/webp,image/gif"></div>
             <div class="field"><label for="brand-title-input">Title text</label><input type="text" id="brand-title-input" placeholder="Italian Job Visa"></div>
             <div class="field"><label for="brand-tagline-input">Tagline text</label><input type="text" id="brand-tagline-input" placeholder="Work in Italy — visa information and support"></div>
+            <div class="field"><label for="brand-logo-height">Logo height: <span id="brand-logo-height-val">56</span> px</label><input type="range" id="brand-logo-height" min="40" max="92" step="1" value="56" style="padding:0;border:none"></div>
           </div>
           <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
             <button type="button" class="btn-primary" id="brand-save-btn">Save logo &amp; text</button>
@@ -1102,7 +1103,12 @@ var ARTICLE_ENTRIES = [{"id": "featured", "title": "Italy work-visa places for 2
      hides that line (for a wide banner logo with baked-in text).
      In WordPress the same three things are changed in
      Appearance -> Customize. */
-  var BRAND_DEFAULTS = { logo:null, title:"Italian Job Visa", tagline:"Work in Italy — visa information and support" };
+  var BRAND_DEFAULTS = { logo:null, title:"Italian Job Visa", tagline:"Work in Italy — visa information and support", height:56 };
+  /* Logo height 40-92px: at 92 the header padding shrinks to 0 and
+     the logo fills the whole 92px blue header, while the header
+     height, the search box position and the one-page cover stay
+     exactly as they are. Taller than 92 would push the search box. */
+  function clampLogoHeight(v){ v = parseInt(v, 10); if (isNaN(v)){ return BRAND_DEFAULTS.height; } return Math.max(40, Math.min(92, v)); }
   var brandDefaultLogo = $("brand-logo").src;
   var brand = loadBrand();
   function loadBrand(){
@@ -1114,12 +1120,13 @@ var ARTICLE_ENTRIES = [{"id": "featured", "title": "Italy work-visa places for 2
           return {
             logo: (typeof b.logo === "string" && b.logo.indexOf("data:image/") === 0) ? b.logo : null,
             title: (typeof b.title === "string") ? b.title : BRAND_DEFAULTS.title,
-            tagline: (typeof b.tagline === "string") ? b.tagline : BRAND_DEFAULTS.tagline
+            tagline: (typeof b.tagline === "string") ? b.tagline : BRAND_DEFAULTS.tagline,
+            height: clampLogoHeight(b.height)
           };
         }
       }
     } catch(e){}
-    return { logo:null, title:BRAND_DEFAULTS.title, tagline:BRAND_DEFAULTS.tagline };
+    return { logo:null, title:BRAND_DEFAULTS.title, tagline:BRAND_DEFAULTS.tagline, height:BRAND_DEFAULTS.height };
   }
   function applyBrand(){
     $("brand-logo").src = brand.logo || brandDefaultLogo;
@@ -1127,16 +1134,21 @@ var ARTICLE_ENTRIES = [{"id": "featured", "title": "Italy work-visa places for 2
     var t = $("brand-title"), g = $("brand-tagline");
     t.textContent = brand.title; t.style.display = brand.title ? "" : "none";
     g.textContent = brand.tagline; g.style.display = brand.tagline ? "" : "none";
+    document.documentElement.style.setProperty("--ijv-logo-h", brand.height + "px");
     $("brand-thumb").src = brand.logo || brandDefaultLogo;
+    $("brand-thumb").style.height = brand.height + "px";
     $("brand-title-input").value = brand.title;
     $("brand-tagline-input").value = brand.tagline;
+    $("brand-logo-height").value = brand.height;
+    $("brand-logo-height-val").textContent = brand.height;
   }
   $("brand-save-btn").addEventListener("click", function(){
     var title = $("brand-title-input").value.trim();
     var tagline = $("brand-tagline-input").value.trim();
+    var height = clampLogoHeight($("brand-logo-height").value);
     var file = $("brand-logo-file").files && $("brand-logo-file").files[0];
     function done(logo){
-      brand = { logo:logo, title:title, tagline:tagline };
+      brand = { logo:logo, title:title, tagline:tagline, height:height };
       $("brand-logo-file").value = "";
       var kept = true;
       try { window.localStorage.setItem("ijv-brand", JSON.stringify(brand)); }
@@ -1161,11 +1173,16 @@ var ARTICLE_ENTRIES = [{"id": "featured", "title": "Italy work-visa places for 2
     reader.readAsDataURL(file);
   });
   $("brand-reset-btn").addEventListener("click", function(){
-    brand = { logo:null, title:BRAND_DEFAULTS.title, tagline:BRAND_DEFAULTS.tagline };
+    brand = { logo:null, title:BRAND_DEFAULTS.title, tagline:BRAND_DEFAULTS.tagline, height:BRAND_DEFAULTS.height };
     $("brand-logo-file").value = "";
     try { window.localStorage.removeItem("ijv-brand"); } catch(e){}
     applyBrand();
     $("brand-msg").textContent = "Reset done — the IJV logo and the default title and tagline are back.";
+  });
+  $("brand-logo-height").addEventListener("input", function(){
+    var h = clampLogoHeight(this.value);
+    $("brand-logo-height-val").textContent = h;
+    $("brand-thumb").style.height = h + "px";
   });
   applyBrand();
 

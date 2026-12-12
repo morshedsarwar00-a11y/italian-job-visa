@@ -14,13 +14,13 @@ button{font-family:inherit;cursor:pointer}
 .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
 /* ---- header: identical to index.html ---- */
 .gov-head{background:#1a75d2;color:#fff}
-.gov-head .wrap{display:flex;align-items:center;gap:26px;padding-top:8px;padding-bottom:8px;min-height:92px}
+.gov-head .wrap{display:flex;align-items:center;gap:26px;padding-top:min(8px,max(0px,calc((92px - var(--ijv-logo-h,56px))/2)));padding-bottom:min(8px,max(0px,calc((92px - var(--ijv-logo-h,56px))/2)));min-height:92px}
 .wrap.wide{max-width:1180px}
 .logo-mark{width:84px;height:84px;flex:0 0 84px;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:26px;letter-spacing:1px;background:#003366;position:relative;overflow:hidden}
 .logo-mark::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:linear-gradient(90deg,#009246 0 33%,#fff 33% 66%,#ce2b37 66% 100%)}
 .gov-brand{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
 .brand-text{min-width:0}
-.gov-brand img.ijv-logo{height:56px;width:auto;max-width:100%;display:block}
+.gov-brand img.ijv-logo{height:var(--ijv-logo-h,56px);width:auto;max-width:100%;object-fit:contain;display:block}
 .gov-brand h1{font-size:18px;line-height:1.15;color:#fff;font-weight:700}
 .gov-brand p{font-size:12.5px;line-height:1.3;color:#dbe9f5}
 .gov-right{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:0 0 auto}
@@ -183,7 +183,7 @@ footer button:hover{text-decoration:underline;color:#fff}
 @media (max-width:560px){
   .gov-brand h1{font-size:16px}
   .gov-brand p{font-size:11.5px}
-  .gov-brand img.ijv-logo{height:56px}
+  .gov-brand img.ijv-logo{height:var(--ijv-logo-h,56px)}
   .gov-search input{width:130px}
   .search-drop{left:0;right:auto;width:340px;max-width:calc(100vw - 32px)}
   .gov-head .wrap{flex-wrap:wrap;gap:14px}
@@ -787,6 +787,11 @@ footer button:hover{text-decoration:underline;color:#fff}
       if (typeof b.tagline === "string"){
         var g = document.getElementById("brand-tagline");
         g.textContent = b.tagline; g.style.display = b.tagline ? "" : "none";
+      }
+      var lh = parseInt(b.height, 10);
+      if (!isNaN(lh)){
+        lh = Math.max(40, Math.min(92, lh));
+        document.documentElement.style.setProperty("--ijv-logo-h", lh + "px");
       }
     } catch(e){}
   })();

@@ -3,6 +3,78 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+
+<script>
+/* Preview auto-update: an older downloaded copy checks the live
+   GitHub Pages version.json and, if a newer preview exists, opens
+   the matching live page once. Future preview-only changes should
+   bump IJV_VERSION with a revision suffix (for example 1.4.11.1)
+   and publish the same value in version.json. */
+var IJV_VERSION = "1.4.11";
+(function(){
+  var initialHash = window.location.hash;
+  function compareVersions(a, b){
+    var aa = String(a).split("."), bb = String(b).split(".");
+    var len = Math.max(aa.length, bb.length);
+    for (var i = 0; i < len; i++){
+      var av = parseInt(aa[i], 10) || 0;
+      var bv = parseInt(bb[i], 10) || 0;
+      if (av !== bv){ return av > bv ? 1 : -1; }
+    }
+    return 0;
+  }
+  function alreadyRedirected(){
+    try { return window.sessionStorage.getItem("ijv-auto-update-redirected") === "1"; }
+    catch(e){ return false; }
+  }
+  function markRedirected(){
+    try { window.sessionStorage.setItem("ijv-auto-update-redirected", "1"); }
+    catch(e){}
+  }
+  function checkForUpdate(){
+    if (alreadyRedirected() || !window.fetch || navigator.onLine === false){ return; }
+    var versionUrl = "https://morshedsarwar00-a11y.github.io/italian-job-visa/version.json?t=" + Date.now();
+    window.fetch(versionUrl, { cache: "no-store" })
+      .then(function(response){
+        if (!response.ok){ throw new Error("version check failed"); }
+        return response.json();
+      })
+      .then(function(data){
+        var latest = data && data.version ? String(data.version) : "";
+        if (!latest || compareVersions(latest, IJV_VERSION) <= 0){ return; }
+        var params = new URLSearchParams(window.location.search);
+        if (params.get("v") === latest || alreadyRedirected()){ return; }
+
+        var notice = document.createElement("div");
+        notice.id = "ijv-update-notice";
+        notice.setAttribute("role", "status");
+        notice.textContent = "নতুন version পাওয়া গেছে — updating… / A newer version is available — updating…";
+        notice.style.cssText = "position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;max-width:calc(100vw - 32px);padding:12px 18px;border-radius:999px;background:#003366;color:#fff;font:600 15px/1.35 Arial,Helvetica,sans-serif;text-align:center;box-shadow:0 8px 28px rgba(0,0,0,.28)";
+        document.body.appendChild(notice);
+
+        var isArticle = /(^|\/)article\.html$/i.test(window.location.pathname);
+        var target = "https://morshedsarwar00-a11y.github.io/italian-job-visa/" +
+          (isArticle ? "article.html" : "");
+        var targetParams = new URLSearchParams();
+        if (isArticle && params.get("id")){ targetParams.set("id", params.get("id")); }
+        targetParams.set("v", latest);
+        target += "?" + targetParams.toString() + initialHash;
+
+        markRedirected();
+        window.setTimeout(function(){ window.location.replace(target); }, 700);
+      })
+      .catch(function(){ /* Offline or unavailable: keep using this copy silently. */ });
+  }
+  if (document.readyState === "loading"){
+    document.addEventListener("DOMContentLoaded", checkForUpdate);
+  } else {
+    checkForUpdate();
+  }
+})();
+</script>
 <title>Italian Job Visa — Work in Italy</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -1189,5 +1261,6 @@ var ARTICLE_ENTRIES = [{"id": "featured", "title": "Italy work-visa places for 2
   updateCounters();
 })();
 </script>
+
 </body>
 </html>

@@ -70,7 +70,8 @@ button{font-family:inherit;cursor:pointer}
 @media (max-width:560px){
   .topnav-link{padding:10px 11px;font-size:14px}
   .topnav-drop{min-width:220px}
-  .topnav .wrap{justify-content:flex-start}
+  /* five strip items wrap onto two lines on phones (no page overflow) */
+  .topnav .wrap{justify-content:flex-start;flex-wrap:wrap;overflow-x:visible}
 }
 footer{background:#333a41;color:#dbe9f5;margin-top:40px}
 footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:24px;padding-top:28px;padding-bottom:20px}
@@ -153,8 +154,9 @@ footer button:hover{text-decoration:underline;color:#fff}
 /* back to top */
 #to-top{position:fixed;right:18px;bottom:18px;z-index:90;width:44px;height:44px;border-radius:50%;background:#0066cc;color:#fff;border:1px solid #0066cc;font-size:20px;display:none;box-shadow:0 4px 14px rgba(0,0,0,.3)}
 #to-top.show{display:block}
-/* admin login modal: ONLY a login box (same as homepage) */
-.modal{position:fixed;inset:0;z-index:150;background:rgba(0,20,40,.62);display:none;align-items:center;justify-content:center;padding:16px}
+/* admin login modal: ONLY a login box (same as homepage; z-index
+   above the header search box z-index:300) */
+.modal{position:fixed;inset:0;z-index:360;background:rgba(0,20,40,.62);display:none;align-items:center;justify-content:center;padding:16px}
 .modal.open{display:flex}
 .login-box{background:#fff;border-radius:4px;width:380px;max-width:100%;padding:24px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
 .login-box h2{color:#003366;font-size:21px;margin-bottom:4px}
@@ -192,9 +194,15 @@ footer button:hover{text-decoration:underline;color:#fff}
 </style>
 </head>
 <body>
-  <!-- top navigation strip above the header -->
+  <!-- top navigation strip above the header: five options, like the
+       Australian site. Submit CV / CV History / your information check
+       open on the homepage (index.html#submit-cv / #cv-history / #check),
+       where those views live; About Us keeps the Admin Panel dropdown. -->
   <nav class="topnav" aria-label="Main navigation"><div class="wrap wide">
     <a class="topnav-link" href="index.html">Home</a>
+    <a class="topnav-link" href="index.html#submit-cv">Submit CV For All Job</a>
+    <a class="topnav-link" href="index.html#cv-history">CV History</a>
+    <a class="topnav-link" href="index.html#check">your information check</a>
     <div class="topnav-item">
       <a class="topnav-link topnav-about" href="article.html?id=about"><span>About Us</span></a>
       <button type="button" class="topnav-link topnav-toggle" aria-expanded="false" aria-haspopup="true" aria-label="Show About Us menu"><span class="chev" aria-hidden="true"></span></button>
@@ -610,6 +618,8 @@ footer button:hover{text-decoration:underline;color:#fff}
      inside the logged-in Admin Panel. ---- */
   function searchNorm(s){ return (s||"").trim().toLowerCase(); }
   var SECTION_ENTRIES = [
+    {id:"submit-cv", title:"Submit CV For All Job", tag:"CV", text:"Submit CV For All Job send your CV apply for a job work in Italy", view:"submit"},
+    {id:"check", title:"your information check", tag:"Check", text:"your information check check your information application status reference number", view:"check"},
     {id:"seasonal", title:"Seasonal Work Visa", tag:"Visa Services", text:"Seasonal Work Visa fixed-season work with a contract"},
     {id:"featured", title:"Work Visa", tag:"Visa Services", text:"Work Visa longer-term employment in Italy"},
     {id:"study", title:"Study Visa", tag:"Visa Services", text:"Study Visa study in Italy with limited work"},
@@ -667,7 +677,11 @@ footer button:hover{text-decoration:underline;color:#fff}
           var t = document.createElement("span"); t.className="search-res-t"; t.textContent = e.title;
           var g = document.createElement("span"); g.className="search-res-g"; g.textContent = e.tag;
           b.appendChild(t); b.appendChild(g);
-          b.addEventListener("click", function(){ window.location.href = "article.html?id=" + e.id; });
+          b.addEventListener("click", function(){
+            if (e.view === "submit"){ window.location.href = "index.html#submit-cv"; return; }
+            if (e.view === "check"){ window.location.href = "index.html#check"; return; }
+            window.location.href = "article.html?id=" + e.id;
+          });
           drop.appendChild(b);
         })(res[i]);
       }

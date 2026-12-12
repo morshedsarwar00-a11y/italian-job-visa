@@ -75,7 +75,8 @@ button{font-family:inherit;cursor:pointer}
 @media (max-width:560px){
   .topnav-link{padding:10px 11px;font-size:14px}
   .topnav-drop{min-width:220px}
-  .topnav .wrap{justify-content:flex-start}
+  /* five strip items wrap onto two lines on phones (no page overflow) */
+  .topnav .wrap{justify-content:flex-start;flex-wrap:wrap;overflow-x:visible}
 }
 /* ---- hero: left headline list + right grey featured panel ---- */
 .hero{background:#fff;flex:1;display:flex;min-height:0;padding:10px 0 12px}
@@ -218,8 +219,9 @@ footer button:hover{text-decoration:underline;color:#fff}
 /* back to top */
 #to-top{position:fixed;right:18px;bottom:18px;z-index:90;width:44px;height:44px;border-radius:50%;background:#0066cc;color:#fff;border:1px solid #0066cc;font-size:20px;display:none;box-shadow:0 4px 14px rgba(0,0,0,.3)}
 #to-top.show{display:block}
-/* ---- admin login modal: ONLY a login box ---- */
-.modal{position:fixed;inset:0;z-index:150;background:rgba(0,20,40,.62);display:none;align-items:center;justify-content:center;padding:16px}
+/* ---- admin login modal: ONLY a login box (z-index above the
+   header search box z-index:300, so it never pokes through) ---- */
+.modal{position:fixed;inset:0;z-index:360;background:rgba(0,20,40,.62);display:none;align-items:center;justify-content:center;padding:16px}
 .modal.open{display:flex}
 .login-box{background:#fff;border-radius:4px;width:380px;max-width:100%;padding:24px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
 .login-box h2{color:#003366;font-size:21px;margin-bottom:4px}
@@ -228,7 +230,7 @@ footer button:hover{text-decoration:underline;color:#fff}
 .login-box .row{display:flex;gap:10px;margin-top:16px}
 .login-msg{font-size:14px;color:#ce2b37;margin-top:10px;display:none}
 /* ---- admin panel: SEPARATE fixed overlay view ---- */
-.admin-view{position:fixed;inset:0;z-index:200;background:#f4f6f8;display:none;overflow:auto}
+.admin-view{position:fixed;inset:0;z-index:350;background:#f4f6f8;display:none;overflow:auto}
 .admin-view.open{display:block}
 .admin-view .admin-head{background:#003366;color:#fff}
 .admin-view .admin-head .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:12px;padding-bottom:12px}
@@ -242,6 +244,21 @@ footer button:hover{text-decoration:underline;color:#fff}
 .admin-view .panel-box{background:#fff}
 .mini-btn{background:#fff;color:#0066cc;border:1px solid #0066cc;border-radius:3px;padding:5px 10px;font-size:13px;font-weight:700;margin-right:6px}
 .mini-btn.danger{color:#ce2b37;border-color:#ce2b37}
+/* ---- public form views (Submit CV For All Job / your information
+   check): SEPARATE fixed overlay views, same pattern as the panel ---- */
+.page-view{position:fixed;inset:0;z-index:350;background:#f4f6f8;display:none;overflow:auto}
+.page-view.open{display:block}
+.page-view .page-head{background:#003366;color:#fff}
+.page-view .page-head .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:12px;padding-bottom:12px}
+.page-view .page-head h2{font-size:20px}
+.page-view .page-head p{font-size:13px;color:#cfe3f5}
+.page-view .panel-box{background:#fff;margin:22px 0 30px}
+.form-grid.two{grid-template-columns:repeat(2,1fr)}
+.ref-big{font-size:20px;font-weight:800;color:#003366;letter-spacing:.5px}
+@media (max-width:560px){
+  .form-grid.two{grid-template-columns:1fr}
+  .page-view .page-head .wrap{flex-wrap:wrap}
+}
 @media (max-width:700px){
   .hero-grid{grid-template-columns:1fr}
   .hero-panel{grid-template-columns:1fr;min-height:0}
@@ -280,9 +297,14 @@ footer button:hover{text-decoration:underline;color:#fff}
 </head>
 <body>
 <div class="first">
-  <!-- top navigation strip above the header -->
+  <!-- top navigation strip above the header: five options, like the
+       Australian site — Home | Submit CV For All Job | CV History |
+       your information check | About Us (Admin Panel in its dropdown) -->
   <nav class="topnav" aria-label="Main navigation"><div class="wrap wide">
     <a class="topnav-link" href="index.html">Home</a>
+    <button type="button" class="topnav-link" id="nav-submit-cv">Submit CV For All Job</button>
+    <button type="button" class="topnav-link" id="nav-cv-history">CV History</button>
+    <button type="button" class="topnav-link" id="nav-check">your information check</button>
     <div class="topnav-item">
       <a class="topnav-link topnav-about" href="article.html?id=about"><span>About Us</span></a>
       <button type="button" class="topnav-link topnav-toggle" aria-expanded="false" aria-haspopup="true" aria-label="Show About Us menu"><span class="chev" aria-hidden="true"></span></button>
@@ -485,7 +507,7 @@ footer button:hover{text-decoration:underline;color:#fff}
         <div class="field"><label for="rec-cv">CV file</label><input type="file" id="rec-cv" accept=".pdf,.doc,.docx"></div>
         <div class="field"><label>&nbsp;</label><button type="button" class="btn-primary" id="rec-save-btn" style="width:100%">Save record</button></div>
       </div>
-      <p class="hint" id="rec-msg">Records are kept in this page only and are not sent anywhere. Photo and CV files are not uploaded.</p>
+      <p class="hint" id="rec-msg">Records are kept in this browser only and are not sent anywhere. Photo and CV files are not uploaded — only the file name is kept.</p>
     </div>
     <h3>Records</h3>
     <div class="panel-box">
@@ -499,7 +521,7 @@ footer button:hover{text-decoration:underline;color:#fff}
         <tbody id="rec-body"></tbody>
       </table>
     </div>
-    <h3>CV History</h3>
+    <h3 id="cv-history-head">CV History</h3>
     <div class="panel-box">
       <div style="display:flex;gap:10px;flex-wrap:wrap">
         <input type="text" id="cv-filter" placeholder="Filter by name or reference" aria-label="Filter CV history" style="flex:1;min-width:220px;border:1px solid #999;border-radius:3px;padding:9px 10px;font-size:14px">
@@ -516,12 +538,78 @@ footer button:hover{text-decoration:underline;color:#fff}
   </div>
 </div>
 
+<!-- Submit CV For All Job: SEPARATE fixed overlay view -->
+<div class="page-view" id="submit-view" role="dialog" aria-label="Submit CV For All Job">
+  <div class="page-head"><div class="wrap">
+    <div><h2>Submit CV For All Job</h2><p>Italian Job Visa — send your CV for work in Italy</p></div>
+    <button type="button" class="btn-ghost" id="submit-back-btn" style="background:#fff">← Back to homepage</button>
+  </div></div>
+  <div class="wrap">
+    <div class="panel-box">
+      <p class="lead">Fill in your details exactly as they are on your passport / ID and attach your CV. When you submit, you will get a reference number — keep it safe, you will need it to check your information.</p>
+      <div class="form-grid two">
+        <div class="field"><label for="cv-name">Full name</label><input type="text" id="cv-name" placeholder="Full name" autocomplete="name"></div>
+        <div class="field"><label for="cv-passport">Passport / ID number</label><input type="text" id="cv-passport" placeholder="Passport / ID number"></div>
+        <div class="field"><label for="cv-dob">Date of birth</label><input type="date" id="cv-dob"></div>
+        <div class="field"><label for="cv-file">CV file (PDF, DOC or DOCX, max 5 MB)</label><input type="file" id="cv-file" accept=".pdf,.doc,.docx"></div>
+      </div>
+      <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+        <button type="button" class="btn-primary" id="cv-submit-btn">Submit CV</button>
+        <button type="button" class="btn-ghost" id="cv-clear-btn">Clear</button>
+      </div>
+      <div class="check-result" id="cv-result"></div>
+      <p class="hint">All four fields are required. After submitting, your record goes to the admin with status “Under review”. Use your reference number with your name, passport / ID number and date of birth under “your information check” to see your status.</p>
+    </div>
+  </div>
+</div>
+
+<!-- your information check: SEPARATE fixed overlay view -->
+<div class="page-view" id="check-view" role="dialog" aria-label="your information check">
+  <div class="page-head"><div class="wrap">
+    <div><h2>your information check</h2><p>Italian Job Visa — check your application status</p></div>
+    <button type="button" class="btn-ghost" id="check-back-btn" style="background:#fff">← Back to homepage</button>
+  </div></div>
+  <div class="wrap">
+    <div class="panel-box">
+      <p class="lead">Enter all four details exactly as they were given. All four must match — if any one is wrong, no record is shown.</p>
+      <div class="form-grid two">
+        <div class="field"><label for="ck-name">Full name</label><input type="text" id="ck-name" placeholder="Full name" autocomplete="name"></div>
+        <div class="field"><label for="ck-passport">Passport / ID number</label><input type="text" id="ck-passport" placeholder="Passport / ID number"></div>
+        <div class="field"><label for="ck-dob">Date of birth</label><input type="date" id="ck-dob"></div>
+        <div class="field"><label for="ck-ref">Application / Reference number</label><input type="text" id="ck-ref" placeholder="Reference number"></div>
+      </div>
+      <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+        <button type="button" class="btn-primary" id="check-btn">Check</button>
+        <button type="button" class="btn-ghost" id="check-clear-btn">Clear</button>
+      </div>
+      <div class="check-result" id="check-result"></div>
+      <p class="hint">This search checks the records the admin entered and the CVs submitted on this site.</p>
+    </div>
+  </div>
+</div>
+
 <button type="button" id="to-top" aria-label="Back to top">&uarr;</button>
 <script>
 (function(){
-  var records = [
-    {name:"Sample Applicant", passport:"SAMPLE001", dob:"1990-01-01", ref:"IJV-SAMPLE-001", status:"Under review", date:"5 December 2026", sample:true, files:"—"}
-  ];
+  /* Client records: kept in this browser only (localStorage), so a CV
+     submitted here is still there for the Admin Panel and for
+     "your information check" after a reload. Nothing is sent anywhere.
+     Only the labelled SAMPLE record exists until real ones are added. */
+  var SAMPLE_RECORD = {name:"Sample Applicant", passport:"SAMPLE001", dob:"1990-01-01", ref:"IJV-SAMPLE-001", status:"Under review", date:"5 December 2026", sample:true, files:"—"};
+  function loadRecords(){
+    try {
+      var raw = window.localStorage.getItem("ijv-records");
+      if (raw){
+        var arr = JSON.parse(raw);
+        if (arr && typeof arr.length === "number"){ return arr; }
+      }
+    } catch(e){}
+    return [JSON.parse(JSON.stringify(SAMPLE_RECORD))];
+  }
+  function saveRecords(){
+    try { window.localStorage.setItem("ijv-records", JSON.stringify(records)); } catch(e){}
+  }
+  var records = loadRecords();
   var editIndex = -1;
   function $(id){ return document.getElementById(id); }
   function norm(s){ return (s||"").trim().toLowerCase(); }
@@ -576,8 +664,110 @@ footer button:hover{text-decoration:underline;color:#fff}
     window.location.href = "article.html?id=" + currentStory;
   });
 
-  /* Admin Panel lives inside the About Us dropdown now */
-  $("about-admin-btn").addEventListener("click", function(){ closeTopDrops(); openLogin(); });
+  /* Admin Panel lives inside the About Us dropdown */
+  var afterLoginTarget = null; /* "cv-history" when CV History was tapped */
+  $("about-admin-btn").addEventListener("click", function(){ closeTopDrops(); afterLoginTarget = null; openLogin(); });
+
+  /* ---- top strip options: Submit CV / CV History / your information
+     check. Submit and Check open SEPARATE fixed overlay views (same
+     pattern as the Admin Panel); CV History opens the Admin login and,
+     after login, the panel at the CV History section — CV History is
+     never a public list. ---- */
+  function openPageView(id){
+    $(id).classList.add("open");
+    $(id).scrollTop = 0;
+    window.scrollTo(0,0);
+  }
+  function closePageView(id){
+    $(id).classList.remove("open");
+    window.scrollTo(0,0);
+  }
+  function openSubmit(){ closeTopDrops(); closeSearch(); openPageView("submit-view"); }
+  function openCheck(){ closeTopDrops(); closeSearch(); openPageView("check-view"); }
+  $("nav-submit-cv").addEventListener("click", openSubmit);
+  $("nav-check").addEventListener("click", openCheck);
+  $("nav-cv-history").addEventListener("click", function(){ closeTopDrops(); afterLoginTarget = "cv-history"; openLogin(); });
+  $("submit-back-btn").addEventListener("click", function(){ closePageView("submit-view"); });
+  $("check-back-btn").addEventListener("click", function(){ closePageView("check-view"); });
+  document.addEventListener("keydown", function(ev){
+    if (ev.key !== "Escape"){ return; }
+    if ($("submit-view").classList.contains("open")){ closePageView("submit-view"); }
+    if ($("check-view").classList.contains("open")){ closePageView("check-view"); }
+  });
+
+  /* Auto reference number for a submitted CV: IJV-YYYY-NNNN, continuing
+     from the highest existing number for this year, never colliding. */
+  function nextReference(){
+    var prefix = "IJV-" + new Date().getFullYear() + "-";
+    var max = 0;
+    for (var i=0;i<records.length;i++){
+      var r = records[i].ref || "";
+      if (r.indexOf(prefix) === 0){
+        var n = parseInt(r.slice(prefix.length), 10);
+        if (!isNaN(n) && n > max){ max = n; }
+      }
+    }
+    var num = max + 1, ref = "";
+    do {
+      ref = prefix + ("0000" + num).slice(-4);
+      num++;
+    } while (records.some(function(rec){ return norm(rec.ref) === norm(ref); }));
+    return ref;
+  }
+
+  /* Submit CV For All Job: validate, then save the record into the same
+     store the Admin Panel uses, status "Under review". */
+  $("cv-submit-btn").addEventListener("click", function(){
+    var name = $("cv-name").value.trim(), pass = $("cv-passport").value.trim(), dob = $("cv-dob").value;
+    var file = $("cv-file").files && $("cv-file").files[0] ? $("cv-file").files[0] : null;
+    var box = $("cv-result");
+    function fail(msg){ box.className = "check-result no"; box.textContent = msg; }
+    if (!name || !pass || !dob){ fail("Fill in your full name, passport / ID number and date of birth first."); return; }
+    if (!file){ fail("Attach your CV file (PDF, DOC or DOCX) first."); return; }
+    if (!/\.(pdf|doc|docx)$/i.test(file.name)){ fail("The CV file must be a PDF, DOC or DOCX file."); return; }
+    if (file.size > 5 * 1024 * 1024){ fail("The CV file is too big — the maximum size is 5 MB."); return; }
+    var ref = nextReference();
+    records.push({name:name, passport:pass, dob:dob, ref:ref, status:"Under review", date: todayStr, sample:false, files:"CV: " + file.name});
+    saveRecords();
+    updateCounters();
+    box.className = "check-result ok";
+    box.innerHTML = "Thank you, " + esc(name) + ". Your CV has been submitted.<br>" +
+      "Your reference number is <span class=\"ref-big\">" + esc(ref) + "</span><br>" +
+      "Keep this reference number safe — you will need it with your name, passport / ID number and date of birth under \u201cyour information check\u201d to see your status. Status: Under review.";
+    $("cv-name").value = ""; $("cv-passport").value = ""; $("cv-dob").value = ""; $("cv-file").value = "";
+  });
+  $("cv-clear-btn").addEventListener("click", function(){
+    $("cv-name").value = ""; $("cv-passport").value = ""; $("cv-dob").value = ""; $("cv-file").value = "";
+    var box = $("cv-result"); box.className = "check-result"; box.textContent = "";
+  });
+
+  /* your information check: 4-field exact match (name / passport /
+     reference case-insensitive, date of birth exact). */
+  $("check-btn").addEventListener("click", function(){
+    var name = norm($("ck-name").value), pass = norm($("ck-passport").value),
+        dob = $("ck-dob").value, ref = norm($("ck-ref").value);
+    var box = $("check-result");
+    if (!name || !pass || !dob || !ref){
+      box.className = "check-result no"; box.textContent = "Enter all four details to check.";
+      return;
+    }
+    var found = null;
+    for (var i=0;i<records.length;i++){
+      var r = records[i];
+      if (norm(r.name)===name && norm(r.passport)===pass && r.dob===dob && norm(r.ref)===ref){ found = r; break; }
+    }
+    if (found){
+      box.className = "check-result ok";
+      box.textContent = "Record matched: " + found.name + " — Reference " + found.ref + " — Status: " + found.status + (found.sample ? " (SAMPLE record)" : "") + ".";
+    } else {
+      box.className = "check-result no";
+      box.textContent = "No record matched.";
+    }
+  });
+  $("check-clear-btn").addEventListener("click", function(){
+    $("ck-name").value = ""; $("ck-passport").value = ""; $("ck-dob").value = ""; $("ck-ref").value = "";
+    var box = $("check-result"); box.className = "check-result"; box.textContent = "";
+  });
   /* top navigation strip: dropdowns (one open at a time; click elsewhere closes) */
   function closeTopDrops(){
     document.querySelectorAll(".topnav-item.open").forEach(function(it){
@@ -633,6 +823,8 @@ var ARTICLE_ENTRIES = [{"id": "featured", "title": "Italy work-visa places for 2
      inside the logged-in Admin Panel. ---- */
   function searchNorm(s){ return (s||"").trim().toLowerCase(); }
   var SECTION_ENTRIES = [
+    {id:"submit-cv", title:"Submit CV For All Job", tag:"CV", text:"Submit CV For All Job send your CV apply for a job work in Italy", view:"submit"},
+    {id:"check", title:"your information check", tag:"Check", text:"your information check check your information application status reference number", view:"check"},
     {id:"seasonal", title:"Seasonal Work Visa", tag:"Visa Services", text:"Seasonal Work Visa fixed-season work with a contract"},
     {id:"featured", title:"Work Visa", tag:"Visa Services", text:"Work Visa longer-term employment in Italy"},
     {id:"study", title:"Study Visa", tag:"Visa Services", text:"Study Visa study in Italy with limited work"},
@@ -690,7 +882,11 @@ var ARTICLE_ENTRIES = [{"id": "featured", "title": "Italy work-visa places for 2
           var t = document.createElement("span"); t.className="search-res-t"; t.textContent = e.title;
           var g = document.createElement("span"); g.className="search-res-g"; g.textContent = e.tag;
           b.appendChild(t); b.appendChild(g);
-          b.addEventListener("click", function(){ window.location.href = "article.html?id=" + e.id; });
+          b.addEventListener("click", function(){
+            if (e.view === "submit"){ openSubmit(); return; }
+            if (e.view === "check"){ openCheck(); return; }
+            window.location.href = "article.html?id=" + e.id;
+          });
           drop.appendChild(b);
         })(res[i]);
       }
@@ -732,8 +928,8 @@ var ARTICLE_ENTRIES = [{"id": "featured", "title": "Italy work-visa places for 2
     $("admin-user").focus();
   }
   function closeLogin(){ $("admin-modal").classList.remove("open"); }
-  $("admin-cancel-btn").addEventListener("click", closeLogin);
-  $("admin-modal").addEventListener("click", function(ev){ if (ev.target === $("admin-modal")){ closeLogin(); } });
+  $("admin-cancel-btn").addEventListener("click", function(){ afterLoginTarget = null; closeLogin(); });
+  $("admin-modal").addEventListener("click", function(ev){ if (ev.target === $("admin-modal")){ afterLoginTarget = null; closeLogin(); } });
   $("admin-login-btn").addEventListener("click", function(){
     var u = $("admin-user").value.trim(), p = $("admin-pass").value;
     if (u !== "admin" || p !== "admin@123"){ $("login-msg").textContent = "Wrong username or password."; $("login-msg").style.display="block"; return; }
@@ -743,6 +939,14 @@ var ARTICLE_ENTRIES = [{"id": "featured", "title": "Italy work-visa places for 2
     updateCounters();
     $("admin-view").classList.add("open");
     window.scrollTo(0,0);
+    if (afterLoginTarget === "cv-history"){
+      /* CV History was tapped: open the panel at the CV History section */
+      var av = $("admin-view"), head = $("cv-history-head");
+      av.scrollTop = Math.max(0, head.offsetTop - 16);
+    } else {
+      $("admin-view").scrollTop = 0;
+    }
+    afterLoginTarget = null;
   });
   $("admin-back-btn").addEventListener("click", function(){
     $("admin-view").classList.remove("open");
@@ -785,6 +989,7 @@ var ARTICLE_ENTRIES = [{"id": "featured", "title": "Italy work-visa places for 2
         var db = document.createElement("button"); db.type="button"; db.className="mini-btn danger"; db.textContent="Delete";
         db.addEventListener("click", function(){
           records.splice(idx,1); editIndex=-1;
+          saveRecords();
           renderRecords($("rec-filter").value); renderCVHistory($("cv-filter").value); updateCounters();
           $("rec-msg").textContent = "Record deleted.";
         });
@@ -839,6 +1044,7 @@ var ARTICLE_ENTRIES = [{"id": "featured", "title": "Italy work-visa places for 2
       records.push(rec); $("rec-msg").textContent = "Record added: " + name + ".";
     }
     $("rec-name").value=""; $("rec-passport").value=""; $("rec-dob").value=""; $("rec-ref").value="";
+    saveRecords();
     renderRecords(""); renderCVHistory(""); updateCounters();
   });
 
@@ -848,6 +1054,17 @@ var ARTICLE_ENTRIES = [{"id": "featured", "title": "Italy work-visa places for 2
     if (window.scrollY > 300){ toTop.classList.add("show"); } else { toTop.classList.remove("show"); }
   });
   toTop.addEventListener("click", function(){ window.scrollTo({top:0, behavior:"smooth"}); });
+
+  /* Arriving from an article page: index.html#submit-cv / #check /
+     #cv-history opens that strip option straight away. */
+  (function(){
+    var h = window.location.hash;
+    if (h === "#submit-cv"){ openSubmit(); }
+    else if (h === "#check"){ openCheck(); }
+    else if (h === "#cv-history"){ afterLoginTarget = "cv-history"; openLogin(); }
+    else { return; }
+    try { history.replaceState(null, "", window.location.pathname + window.location.search); } catch(e){}
+  })();
 
   updateCounters();
 })();

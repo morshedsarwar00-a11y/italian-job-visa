@@ -13,7 +13,7 @@
    the matching live page once. Future preview-only changes should
    bump IJV_VERSION with a revision suffix (for example 1.4.11.1)
    and publish the same value in version.json. */
-var IJV_VERSION = "1.4.13";
+var IJV_VERSION = "1.4.14";
 (function(){
   var initialHash = window.location.hash;
   function compareVersions(a, b){
@@ -86,7 +86,7 @@ button{font-family:inherit;cursor:pointer}
 .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
 /* ---- header: identical to index.html ---- */
 .gov-head{background:#1a75d2;color:#fff}
-.gov-head .wrap{display:flex;align-items:center;gap:26px;padding-top:min(8px,max(0px,calc((92px - var(--ijv-logo-h,56px))/2)));padding-bottom:min(8px,max(0px,calc((92px - var(--ijv-logo-h,56px))/2)));min-height:92px}
+.gov-head .wrap{display:flex;align-items:center;gap:26px;padding-top:max(min(8px,max(0px,calc((92px - var(--ijv-logo-h,56px))/2))),min(6px,max(0px,calc(var(--ijv-logo-h,56px) - 92px))));padding-bottom:max(min(8px,max(0px,calc((92px - var(--ijv-logo-h,56px))/2))),min(6px,max(0px,calc(var(--ijv-logo-h,56px) - 92px))));min-height:92px}
 .wrap.wide{max-width:1180px}
 .logo-mark{width:84px;height:84px;flex:0 0 84px;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:26px;letter-spacing:1px;background:#003366;position:relative;overflow:hidden}
 .logo-mark::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:linear-gradient(90deg,#009246 0 33%,#fff 33% 66%,#ce2b37 66% 100%)}
@@ -1019,7 +1019,7 @@ footer button:hover{text-decoration:underline;color:#fff}
       }
       var lh = parseInt(b.height, 10);
       if (!isNaN(lh)){
-        lh = Math.max(40, Math.min(92, lh));
+        lh = Math.max(40, Math.min(150, lh));
         document.documentElement.style.setProperty("--ijv-logo-h", lh + "px");
       }
     } catch(e){}

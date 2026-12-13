@@ -13,7 +13,7 @@
    the matching live page once. Future preview-only changes should
    bump IJV_VERSION with a revision suffix (for example 1.4.11.1)
    and publish the same value in version.json. */
-var IJV_VERSION = "1.4.13";
+var IJV_VERSION = "1.4.14";
 (function(){
   var initialHash = window.location.hash;
   function compareVersions(a, b){
@@ -88,7 +88,7 @@ button{font-family:inherit;cursor:pointer}
 .first{min-height:100svh;display:flex;flex-direction:column}
 /* governo-style bright blue header — below the top navigation strip */
 .gov-head{background:#1a75d2;color:#fff}
-.gov-head .wrap{display:flex;align-items:center;gap:26px;padding-top:min(8px,max(0px,calc((92px - var(--ijv-logo-h,56px))/2)));padding-bottom:min(8px,max(0px,calc((92px - var(--ijv-logo-h,56px))/2)));min-height:92px}
+.gov-head .wrap{display:flex;align-items:center;gap:26px;padding-top:max(min(8px,max(0px,calc((92px - var(--ijv-logo-h,56px))/2))),min(6px,max(0px,calc(var(--ijv-logo-h,56px) - 92px))));padding-bottom:max(min(8px,max(0px,calc((92px - var(--ijv-logo-h,56px))/2))),min(6px,max(0px,calc(var(--ijv-logo-h,56px) - 92px))));min-height:92px}
 .wrap.wide{max-width:1180px}
 .logo-mark{width:84px;height:84px;flex:0 0 84px;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:26px;letter-spacing:1px;background:#003366;position:relative;overflow:hidden}
 .logo-mark::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:linear-gradient(90deg,#009246 0 33%,#fff 33% 66%,#ce2b37 66% 100%)}
@@ -159,7 +159,7 @@ button{font-family:inherit;cursor:pointer}
 .hero-list button{flex:1;background:#fff;border:none;border-left:7px solid #9a9a9a;text-align:left;font-size:19px;line-height:1.3;color:#0066cc;padding:14px 18px}
 .hero-list button:hover{background:#e8f0f8}
 .hero-list li.active button{border-left-color:#0066cc;background:#ececec}
-.hero-panel{background:#e9e9e9;border:1px solid #c6c6c6;display:grid;grid-template-columns:0.78fr 48px 1.28fr;gap:18px;padding:22px 24px;min-height:430px}
+.hero-panel{background:#e9e9e9;border:1px solid #c6c6c6;display:grid;grid-template-columns:0.78fr 48px 1.28fr;gap:18px;padding:22px 24px;min-height:calc(430px - (max(0px,var(--ijv-logo-h,56px) - 92px) + 2*min(6px,max(0px,var(--ijv-logo-h,56px) - 92px))))}
 .hp-text{display:flex;flex-direction:column;min-width:0}
 .hp-date{font-size:15px;font-weight:700;color:#333;margin-bottom:10px}
 .hp-text p{font-size:17px;color:#444;line-height:1.5}
@@ -167,7 +167,7 @@ button{font-family:inherit;cursor:pointer}
 .hp-arrow:hover{background:#0052a3}
 .hp-media{display:flex;gap:16px;margin-top:auto;padding-top:14px;color:#0066cc}
 .hp-media svg{width:26px;height:26px}
-.hp-photo{border-radius:2px;min-height:340px;background:var(--rome) center/cover no-repeat;position:relative;overflow:hidden}
+.hp-photo{border-radius:2px;min-height:calc(340px - (max(0px,var(--ijv-logo-h,56px) - 92px) + 2*min(6px,max(0px,var(--ijv-logo-h,56px) - 92px))));background:var(--rome) center/cover no-repeat;position:relative;overflow:hidden}
 .hp-photo::after{content:"ROME  \2022  ITALY";position:absolute;left:14px;bottom:12px;color:#fff;font-size:12px;letter-spacing:2px;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.6)}
 /* ---- sections below the fold ---- */
 section.block{padding:34px 0 8px}
@@ -750,7 +750,7 @@ footer button:hover{text-decoration:underline;color:#fff}
     </div>
     <h3>Logo &amp; Site Text</h3>
     <div class="panel-box">
-      <p class="lead">Change the logo and the text at the top of the site. Upload your own logo image, write your own title and tagline, and set the logo height — a bigger height makes the logo fill more of the blue header (max 92 px, so the header and search box stay in place). Leave the title or the tagline empty to hide that line — useful when your logo image already contains the text, like a wide banner logo. A transparent PNG logo blends into the blue header with no white box around it.</p>
+      <p class="lead">Change the logo and the text at the top of the site. Upload your own logo image, write your own title and tagline, and set the logo height — a bigger height makes the logo fill more of the blue header (max 150 px — past 92 px the blue header itself grows taller to fit the big logo and the hero below shrinks, so the first screen still fits; on phones the logo stays compact). Leave the title or the tagline empty to hide that line — useful when your logo image already contains the text, like a wide banner logo. A transparent PNG logo blends into the blue header with no white box around it.</p>
       <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start">
         <div>
           <p class="hint" style="margin:0 0 6px">Current logo</p>
@@ -761,7 +761,7 @@ footer button:hover{text-decoration:underline;color:#fff}
             <div class="field"><label for="brand-logo-file">Upload a new logo (PNG, JPG, WEBP or GIF, max 2 MB)</label><input type="file" id="brand-logo-file" accept="image/png,image/jpeg,image/webp,image/gif"></div>
             <div class="field"><label for="brand-title-input">Title text</label><input type="text" id="brand-title-input" placeholder="Italian Job Visa"></div>
             <div class="field"><label for="brand-tagline-input">Tagline text</label><input type="text" id="brand-tagline-input" placeholder="Work in Italy — visa information and support"></div>
-            <div class="field"><label for="brand-logo-height">Logo height: <span id="brand-logo-height-val">56</span> px</label><input type="range" id="brand-logo-height" min="40" max="92" step="1" value="56" style="padding:0;border:none"></div>
+            <div class="field"><label for="brand-logo-height">Logo height: <span id="brand-logo-height-val">56</span> px</label><input type="range" id="brand-logo-height" min="40" max="150" step="1" value="56" style="padding:0;border:none"></div>
           </div>
           <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
             <button type="button" class="btn-primary" id="brand-save-btn">Save logo &amp; text</button>
@@ -1413,11 +1413,15 @@ var ARTICLE_ENTRIES = [{"id": "featured", "title": "Italy work-visa places for 2
      In WordPress the same three things are changed in
      Appearance -> Customize. */
   var BRAND_DEFAULTS = { logo:null, title:"Italian Job Visa", tagline:"Work in Italy — visa information and support", height:56 };
-  /* Logo height 40-92px: at 92 the header padding shrinks to 0 and
-     the logo fills the whole 92px blue header, while the header
-     height, the search box position and the one-page cover stay
-     exactly as they are. Taller than 92 would push the search box. */
-  function clampLogoHeight(v){ v = parseInt(v, 10); if (isNaN(v)){ return BRAND_DEFAULTS.height; } return Math.max(40, Math.min(92, v)); }
+  /* Logo height 40-150px: up to 92 the header padding shrinks so
+     the logo fills the 92px blue header and nothing else moves.
+     Past 92 the header itself grows taller (logo + 6px padding top
+     and bottom) for a much bigger logo area, and the hero panel /
+     photo min-heights in the CSS shrink by the same amount, so
+     the one-page cover still fits exactly. On phones the logo is
+     capped at 52px (48px small phones) and the header stays
+     compact. */
+  function clampLogoHeight(v){ v = parseInt(v, 10); if (isNaN(v)){ return BRAND_DEFAULTS.height; } return Math.max(40, Math.min(150, v)); }
   var brandDefaultLogo = $("brand-logo").src;
   var brand = loadBrand();
   function loadBrand(){

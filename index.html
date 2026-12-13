@@ -13,7 +13,7 @@
    the matching live page once. Future preview-only changes should
    bump IJV_VERSION with a revision suffix (for example 1.4.11.1)
    and publish the same value in version.json. */
-var IJV_VERSION = "1.4.14";
+var IJV_VERSION = "1.4.15";
 (function(){
   var initialHash = window.location.hash;
   function compareVersions(a, b){
@@ -87,16 +87,19 @@ button{font-family:inherit;cursor:pointer}
 /* ---- first screen: exactly one viewport ---- */
 .first{min-height:100svh;display:flex;flex-direction:column}
 /* governo-style bright blue header — below the top navigation strip */
-.gov-head{background:#1a75d2;color:#fff}
+:root{--ijv-header-bg:#1a75d2}
+.gov-head{background:var(--ijv-header-bg,#1a75d2);color:var(--ijv-header-text,#fff)}
 .gov-head .wrap{display:flex;align-items:center;gap:26px;padding-top:max(min(8px,max(0px,calc((92px - var(--ijv-logo-h,56px))/2))),min(6px,max(0px,calc(var(--ijv-logo-h,56px) - 92px))));padding-bottom:max(min(8px,max(0px,calc((92px - var(--ijv-logo-h,56px))/2))),min(6px,max(0px,calc(var(--ijv-logo-h,56px) - 92px))));min-height:92px}
 .wrap.wide{max-width:1180px}
 .logo-mark{width:84px;height:84px;flex:0 0 84px;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:26px;letter-spacing:1px;background:#003366;position:relative;overflow:hidden}
 .logo-mark::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:linear-gradient(90deg,#009246 0 33%,#fff 33% 66%,#ce2b37 66% 100%)}
 .gov-brand{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
+.gov-brand>a{min-width:0}
+.gov-brand .logo-mark{flex:0 0 auto}
 .brand-text{min-width:0}
 .gov-brand img.ijv-logo{height:var(--ijv-logo-h,56px);width:auto;max-width:100%;object-fit:contain;display:block}
-.gov-brand h1{font-size:18px;line-height:1.15;color:#fff;font-weight:700}
-.gov-brand p{font-size:12.5px;line-height:1.3;color:#dbe9f5}
+.gov-brand h1{font-size:18px;line-height:1.15;color:var(--ijv-header-text,#fff);font-weight:700;overflow-wrap:anywhere}
+.gov-brand p{font-size:12.5px;line-height:1.3;color:var(--ijv-header-subtext,#dbe9f5);overflow-wrap:anywhere}
 .gov-right{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:0 0 auto}
 .follow{display:flex;align-items:center;gap:7px;font-size:14px;color:#fff}
 .soc{width:28px;height:28px;border-radius:50%;background:#fff;color:#1a75d2;border:none;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center;line-height:1}
@@ -116,29 +119,33 @@ button{font-family:inherit;cursor:pointer}
 .admin-head-btn{background:#fff;color:#1a75d2;border:none;border-radius:2px;padding:5px 14px;font-size:13px;font-weight:700}
 .admin-head-btn:hover{background:#e8f0f8}
 .lang{display:flex;gap:4px}
-.lang button{background:#fff;color:#1a75d2;border:2px solid #fff;border-radius:2px;padding:3px 11px;font-size:13px;font-weight:700}
-.lang button.active{background:#0b4f9c;color:#fff}
+.lang button{background:var(--ijv-lang-bg,#fff);color:var(--ijv-lang-text,#1a75d2);border:2px solid var(--ijv-lang-bg,#fff);border-radius:2px;padding:3px 11px;font-size:13px;font-weight:700}
+.lang button.active{background:#0b4f9c;color:#fff;border-color:#0b4f9c}
 /* tricolour line */
 .tricolour{height:7px;display:flex}
 .tricolour span{flex:1}
 .tricolour .g{background:#009246}.tricolour .w{background:#fff;border-top:1px solid #e5e5e5;border-bottom:1px solid #e5e5e5}.tricolour .r{background:#ce2b37}
 /* second blue bar: three centred links */
 .subnav{background:#1a75d2}
-.subnav .wrap{display:flex;justify-content:center;gap:70px;padding-top:8px;padding-bottom:8px}
-.subnav button{background:none;border:none;color:#fff;font-size:16px;padding:2px 6px}
+.subnav .wrap{display:flex;justify-content:flex-start;gap:70px;padding-top:8px;padding-bottom:8px;overflow-x:auto;scrollbar-width:none;min-height:38px}
+.subnav .wrap::-webkit-scrollbar{display:none}
+.subnav a:first-child,.subnav button:first-child{margin-left:auto}
+.subnav a:last-child,.subnav button:last-child{margin-right:auto}
+.subnav button{background:none;border:none;color:#fff;font-size:16px;padding:2px 6px;white-space:nowrap;flex:0 0 auto}
 .subnav button:hover{text-decoration:underline}
 
 /* top navigation strip above the header (blue #1a75d2, governo-like) */
-.topnav{background:#1a75d2;border-bottom:1px solid #1a75d2;position:relative}
-.topnav .wrap{display:flex;justify-content:flex-end;align-items:stretch;gap:2px;overflow-x:auto;scrollbar-width:none}
+.topnav{background:var(--ijv-header-bg,#1a75d2);border-bottom:1px solid var(--ijv-header-bg,#1a75d2);position:relative}
+.topnav .wrap{display:flex;justify-content:flex-start;align-items:stretch;gap:2px;overflow-x:auto;scrollbar-width:none;min-height:48px}
+.topnav-item:first-child{margin-left:auto}
 .topnav .wrap::-webkit-scrollbar{display:none}
 .topnav-item{position:relative;flex:0 0 auto;display:flex}
-.topnav-link{background:none;border:none;border-bottom:3px solid transparent;color:#fff;font-size:15px;font-weight:700;padding:11px 14px;display:flex;align-items:center;gap:7px;white-space:nowrap;text-decoration:none}
+.topnav-link{background:none;border:none;border-bottom:3px solid transparent;color:var(--ijv-header-text,#fff);font-size:15px;font-weight:700;padding:11px 14px;display:flex;align-items:center;gap:7px;white-space:nowrap;text-decoration:none}
 .topnav-link:hover{color:#fff;background:#0b4f9c;text-decoration:none}
 .topnav-about{padding-right:2px}
 .topnav-toggle{padding-left:2px;padding-right:12px}
-.topnav-item.open .topnav-link{border-bottom-color:#f5820b;color:#fff}
-.topnav-link .chev{width:9px;height:9px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(45deg);margin-top:-3px;flex:0 0 auto}
+.topnav-item.open .topnav-link{border-bottom-color:#f5820b;color:var(--ijv-header-text,#fff)}
+.topnav-link .chev{width:9px;height:9px;border-right:2px solid var(--ijv-header-text,#fff);border-bottom:2px solid var(--ijv-header-text,#fff);transform:rotate(45deg);margin-top:-3px;flex:0 0 auto}
 .topnav-item.open .topnav-link .chev{transform:rotate(225deg);margin-top:3px}
 .topnav-drop{display:none;position:fixed;min-width:250px;background:#fff;border:1px solid #dbe3ea;border-top:2px solid #f5820b;box-shadow:0 8px 22px rgba(0,20,40,.18);z-index:400}
 .topnav-item.open .topnav-drop{display:block}
@@ -156,7 +163,7 @@ button{font-family:inherit;cursor:pointer}
 .hero-grid{flex:1;display:grid;grid-template-columns:330px 1fr;gap:0;align-items:stretch;min-height:0}
 .hero-list{list-style:none;display:flex;flex-direction:column}
 .hero-list li{flex:1;display:flex}
-.hero-list button{flex:1;background:#fff;border:none;border-left:7px solid #9a9a9a;text-align:left;font-size:19px;line-height:1.3;color:#0066cc;padding:14px 18px}
+.hero-list button{flex:1;overflow-wrap:anywhere;background:#fff;border:none;border-left:7px solid #9a9a9a;text-align:left;font-size:19px;line-height:1.3;color:#0066cc;padding:14px 18px}
 .hero-list button:hover{background:#e8f0f8}
 .hero-list li.active button{border-left-color:#0066cc;background:#ececec}
 .hero-panel{background:#e9e9e9;border:1px solid #c6c6c6;display:grid;grid-template-columns:0.78fr 48px 1.28fr;gap:18px;padding:22px 24px;min-height:calc(430px - (max(0px,var(--ijv-logo-h,56px) - 92px) + 2*min(6px,max(0px,var(--ijv-logo-h,56px) - 92px))))}
@@ -191,7 +198,8 @@ section.block{padding:34px 0 8px}
 /* Latest: light-grey band, 3 cards + See all (reference screenshot 2) */
 .latest-sec{background:#f5f5f5;padding:40px 0 36px}
 .sec-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
-.sec-row h2{font-size:26px;color:#111}
+.sec-row h2{font-size:26px;color:#111;overflow-wrap:anywhere;min-width:0}
+.sec-row .see-all{margin-left:auto;flex:0 0 auto}
 .see-all{background:none;border:none;color:#0066cc;font-size:20px;font-weight:700;text-decoration:underline;padding:0}
 .see-all:hover{color:#0052a3}
 .latest-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:22px}
@@ -750,19 +758,21 @@ footer button:hover{text-decoration:underline;color:#fff}
     </div>
     <h3>Logo &amp; Site Text</h3>
     <div class="panel-box">
-      <p class="lead">Change the logo and the text at the top of the site. Upload your own logo image, write your own title and tagline, and set the logo height — a bigger height makes the logo fill more of the blue header (max 150 px — past 92 px the blue header itself grows taller to fit the big logo and the hero below shrinks, so the first screen still fits; on phones the logo stays compact). Leave the title or the tagline empty to hide that line — useful when your logo image already contains the text, like a wide banner logo. A transparent PNG logo blends into the blue header with no white box around it.</p>
+      <p class="lead">Change the logo and the text at the top of the site. Upload your own logo image, write your own title and tagline, and set the logo height — a bigger height makes the logo fill more of the blue header (max 180 px — past 92 px the blue header itself grows taller to fit the big logo and the hero below shrinks, so the first screen still fits; on phones the logo stays compact). Leave the title or the tagline empty to hide that line — useful when your logo image already contains the text, like a wide banner logo. If your logo image has its own background colour, set <b>Header background colour</b> below to the same colour — the top bar and header will match your logo, so no rectangle box shows around it. A transparent PNG logo also blends in with no box around it.</p>
       <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start">
         <div>
           <p class="hint" style="margin:0 0 6px">Current logo</p>
-          <div style="background:#1a75d2;border-radius:3px;padding:12px;display:inline-block"><img id="brand-thumb" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHoAAAB4CAYAAAA9kebvAAAFaUlEQVR42u2dX0hbVxzHv6nGtQ5TXVPqn0aMdavpbEEJbbWssGxukAf7Z5aN+DBGCxPaPWxa+qCID/rk7F5a8EHZk3EFV9CHS0fWzIdG6wgGGuuizFjMtMoUYqx/MLPZwyqsLkdNvCaX7Pt5Mvd37vF4Pvfce37nhKsq++aTEEjCs49dQNGEoglFE4omFE0omlA0oWhC0RRNEpdkOStbmR3D0tQwgoFZhF6us3fjhGpfEtSaI3gzpwgHjrwjr+jA7w68mHSxlxVA6OU61vzTWPNPI7j4JzQF5+QRvTI7RskK5cWkC+q0w/I8o5emhtmjCmZpalge0cHALHtTwQQDs/KI5sRL+c9splfMowlFE4omFE0omlA0oWhC0YSiKZpQNKFoQtGEoglFE4omFE0omlA0RROKJhRNKJpQNKFoQtGEoglFUzShaELRhKIJRROKJntEsrKbV46Hv1TClBY+6nd2I6PaFn31DY0IVWQJgs/RYWzEtVefLLdb0HleIygbxEDbDZS1b/8rm76/g7qT6vDBRQ9q3/8OrRzR8cN6z4MJYVQNg7F8RxduaZ5aGJ1x/7onkik6EgZ7YH8mDqfrC3F1uzosRShJEwUDGPrZwWd0/JlD86BPHD6Ui8vmrWu4ejYb6aLg9DhaezkZUwQTLR64hK9U06Dkw9NbnH0al49rxHW7+2DnrFspdONHd1AYzSwogUkUPFMCwyHx3WKg18P0Skk0P/ZhVRTM1uH6mfAh0yUd9KLzxoZRP8g8Wlm0P4J9XhTUwvCxNuxxS4FWWKXLZdtiRk/RccKB+6MBYdRwyvzfkaszoyxPcMKyF1LL3J63mqKjoKNzXDwCdbmo0W06diUXBkHx1TE36mPQZoqOKqfuw4Ao00rSoezK64e+NeoEhYNwPZZi0mSKjgoP6vvFOXWxsfJfny6g7Kig4PwoOtpB0YrOqX8YF+fUR4+haePna4UoTg1fbGZ0CB2gaGXj64I0IsipU3UwvdoNqTFmYn/YQgEMPXDErLkUvQvqHaKcemOT4xxMesFw9nnQKsWurckJ1/snimDJ0+JE8TEYdFkwZBxAVtZB7H9jAfcr61DlkzOnHkJ/VX7YbdT040WoMf+FEsFq2MSIY0+XPBNcdDke3hXtX6ci8z0A1h1WtbiA37YtZIPV/RFMZWHWsNOyYa5YQ2bY857D3uaJac8k2K3bB/+iKJYK/anC14406bVbiF7BTv6TV8eDScyEjWhgMgrqHxtFsw8UvZu0p396WRjVn/8MnRU6AFpYvrmF6yfFXwLwT4/v7NYq2WCPUJrL2bXnS54JPxlrlbyCEQYgJQuWhnqEnM3otOSL94YRQL9k2/HF1TESwRLmshfS7dj3S+LNunu70DkW3FUVq+5HuBHBlwDsbcNb7FNvqjtGS57/g/RqDrW3emD3RynZ50JtQ09kt1ZfF+zjOxrO6LdLcemVxMyjfTZ88EUXrOPLEZwUxITThk8uteFuFBOlWrtXvE+9wbwXVisoWl7Zfaj69Gvk10mwOn2Y8AexurapzHoQq/45uJwO1FY3Ir+6G1GPt3Y3XNtcV7Fc8tyMKvvmk9BuK5m23wFRNlwCpWhC0YSiCUUTiiYUTSiaUDShaIomFE0omlA0oWhC0YSiCUUTiiYUTdGEoglFE4omFE0omlA0iQh53mHy+TPF/EGhr35SRDtcRWc5oglFE4omFE0omlA0RUfMuoo9qWDWoJJHtMqfxt5UME9TMuQRnbpgZG8qGCmnVB7RB9VmqP94mz2qQO699S4GDBfle43z4dCXWPBKWNY4EcpYBJJC7OU4PpOfpmRAyinFgOHiP49XOd4zRpheEYomseRv+LR6nrSBiqIAAAAASUVORK5CYII=" alt="Current logo" style="height:56px;width:auto;max-width:320px;display:block"></div>
+          <div id="brand-thumb-box" style="background:var(--ijv-header-bg,#1a75d2);border-radius:3px;padding:12px;display:inline-block"><img id="brand-thumb" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHoAAAB4CAYAAAA9kebvAAAFaUlEQVR42u2dX0hbVxzHv6nGtQ5TXVPqn0aMdavpbEEJbbWssGxukAf7Z5aN+DBGCxPaPWxa+qCID/rk7F5a8EHZk3EFV9CHS0fWzIdG6wgGGuuizFjMtMoUYqx/MLPZwyqsLkdNvCaX7Pt5Mvd37vF4Pvfce37nhKsq++aTEEjCs49dQNGEoglFE4omFE0omlA0oWhC0RRNEpdkOStbmR3D0tQwgoFZhF6us3fjhGpfEtSaI3gzpwgHjrwjr+jA7w68mHSxlxVA6OU61vzTWPNPI7j4JzQF5+QRvTI7RskK5cWkC+q0w/I8o5emhtmjCmZpalge0cHALHtTwQQDs/KI5sRL+c9splfMowlFE4omFE0omlA0oWhC0YSiKZpQNKFoQtGEoglFE4omFE0omlA0RROKJhRNKJpQNKFoQtGEoglFUzShaELRhKIJRROKJntEsrKbV46Hv1TClBY+6nd2I6PaFn31DY0IVWQJgs/RYWzEtVefLLdb0HleIygbxEDbDZS1b/8rm76/g7qT6vDBRQ9q3/8OrRzR8cN6z4MJYVQNg7F8RxduaZ5aGJ1x/7onkik6EgZ7YH8mDqfrC3F1uzosRShJEwUDGPrZwWd0/JlD86BPHD6Ui8vmrWu4ejYb6aLg9DhaezkZUwQTLR64hK9U06Dkw9NbnH0al49rxHW7+2DnrFspdONHd1AYzSwogUkUPFMCwyHx3WKg18P0Skk0P/ZhVRTM1uH6mfAh0yUd9KLzxoZRP8g8Wlm0P4J9XhTUwvCxNuxxS4FWWKXLZdtiRk/RccKB+6MBYdRwyvzfkaszoyxPcMKyF1LL3J63mqKjoKNzXDwCdbmo0W06diUXBkHx1TE36mPQZoqOKqfuw4Ao00rSoezK64e+NeoEhYNwPZZi0mSKjgoP6vvFOXWxsfJfny6g7Kig4PwoOtpB0YrOqX8YF+fUR4+haePna4UoTg1fbGZ0CB2gaGXj64I0IsipU3UwvdoNqTFmYn/YQgEMPXDErLkUvQvqHaKcemOT4xxMesFw9nnQKsWurckJ1/snimDJ0+JE8TEYdFkwZBxAVtZB7H9jAfcr61DlkzOnHkJ/VX7YbdT040WoMf+FEsFq2MSIY0+XPBNcdDke3hXtX6ci8z0A1h1WtbiA37YtZIPV/RFMZWHWsNOyYa5YQ2bY857D3uaJac8k2K3bB/+iKJYK/anC14406bVbiF7BTv6TV8eDScyEjWhgMgrqHxtFsw8UvZu0p396WRjVn/8MnRU6AFpYvrmF6yfFXwLwT4/v7NYq2WCPUJrL2bXnS54JPxlrlbyCEQYgJQuWhnqEnM3otOSL94YRQL9k2/HF1TESwRLmshfS7dj3S+LNunu70DkW3FUVq+5HuBHBlwDsbcNb7FNvqjtGS57/g/RqDrW3emD3RynZ50JtQ09kt1ZfF+zjOxrO6LdLcemVxMyjfTZ88EUXrOPLEZwUxITThk8uteFuFBOlWrtXvE+9wbwXVisoWl7Zfaj69Gvk10mwOn2Y8AexurapzHoQq/45uJwO1FY3Ir+6G1GPt3Y3XNtcV7Fc8tyMKvvmk9BuK5m23wFRNlwCpWhC0YSiCUUTiiYUTSiaUDShaIomFE0omlA0oWhC0YSiCUUTiiYUTdGEoglFE4omFE0omlA0iQh53mHy+TPF/EGhr35SRDtcRWc5oglFE4omFE0omlA0RUfMuoo9qWDWoJJHtMqfxt5UME9TMuQRnbpgZG8qGCmnVB7RB9VmqP94mz2qQO699S4GDBfle43z4dCXWPBKWNY4EcpYBJJC7OU4PpOfpmRAyinFgOHiP49XOd4zRpheEYomseRv+LR6nrSBiqIAAAAASUVORK5CYII=" alt="Current logo" style="height:56px;width:auto;max-width:320px;display:block"></div>
         </div>
         <div style="flex:1;min-width:260px">
           <div class="form-grid two">
             <div class="field"><label for="brand-logo-file">Upload a new logo (PNG, JPG, WEBP or GIF, max 2 MB)</label><input type="file" id="brand-logo-file" accept="image/png,image/jpeg,image/webp,image/gif"></div>
             <div class="field"><label for="brand-title-input">Title text</label><input type="text" id="brand-title-input" placeholder="Italian Job Visa"></div>
             <div class="field"><label for="brand-tagline-input">Tagline text</label><input type="text" id="brand-tagline-input" placeholder="Work in Italy — visa information and support"></div>
-            <div class="field"><label for="brand-logo-height">Logo height: <span id="brand-logo-height-val">56</span> px</label><input type="range" id="brand-logo-height" min="40" max="150" step="1" value="56" style="padding:0;border:none"></div>
+            <div class="field"><label for="brand-logo-height">Logo height: <span id="brand-logo-height-val">56</span> px</label><input type="range" id="brand-logo-height" min="40" max="180" step="1" value="56" style="padding:0;border:none"></div>
+            <div class="field"><label for="brand-header-colour">Header background colour: <span id="brand-header-colour-val">#1a75d2</span></label><input type="color" id="brand-header-colour" value="#1a75d2" style="height:44px;padding:2px;cursor:pointer"></div>
           </div>
+          <p class="hint">Match this colour to your logo image background so no rectangle box shows around the logo. It changes the top bar and the header together. Default is #1a75d2.</p>
           <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
             <button type="button" class="btn-primary" id="brand-save-btn">Save logo &amp; text</button>
             <button type="button" class="btn-ghost" id="brand-reset-btn">Reset to default</button>
@@ -954,7 +964,7 @@ footer button:hover{text-decoration:underline;color:#fff}
           TOPBAR_KEYS.forEach(function(k){
             if (b[k] && typeof b[k] === "object"){
               if (typeof b[k].label === "string"){ out[k].label = b[k].label; }
-              if (typeof b[k].url === "string"){ out[k].url = b[k].url; }
+              if (typeof b[k].url === "string"){ out[k].url = validUrl(b[k].url); }
             }
           });
         }
@@ -1412,8 +1422,8 @@ var ARTICLE_ENTRIES = [{"id": "featured", "title": "Italy work-visa places for 2
      hides that line (for a wide banner logo with baked-in text).
      In WordPress the same three things are changed in
      Appearance -> Customize. */
-  var BRAND_DEFAULTS = { logo:null, title:"Italian Job Visa", tagline:"Work in Italy — visa information and support", height:56 };
-  /* Logo height 40-150px: up to 92 the header padding shrinks so
+  var BRAND_DEFAULTS = { logo:null, title:"Italian Job Visa", tagline:"Work in Italy — visa information and support", height:56, colour:"#1a75d2" };
+  /* Logo height 40-180px: up to 92 the header padding shrinks so
      the logo fills the 92px blue header and nothing else moves.
      Past 92 the header itself grows taller (logo + 6px padding top
      and bottom) for a much bigger logo area, and the hero panel /
@@ -1421,7 +1431,39 @@ var ARTICLE_ENTRIES = [{"id": "featured", "title": "Italy work-visa places for 2
      the one-page cover still fits exactly. On phones the logo is
      capped at 52px (48px small phones) and the header stays
      compact. */
-  function clampLogoHeight(v){ v = parseInt(v, 10); if (isNaN(v)){ return BRAND_DEFAULTS.height; } return Math.max(40, Math.min(150, v)); }
+  function clampLogoHeight(v){ v = parseInt(v, 10); if (isNaN(v)){ return BRAND_DEFAULTS.height; } return Math.max(40, Math.min(180, v)); }
+  /* Header background colour: applied to BOTH the top strip and the
+     header (one blue band), so a client can match it to their logo
+     image background and no rectangle box shows around the logo. */
+  /* Light background? Then header/strip text switches to dark so it
+     never vanishes (same rule as the WordPress theme). */
+  function colourIsLight(hex){
+    var h = String(hex || "").replace("#","");
+    if (h.length === 3){ h = h[0]+h[0]+h[1]+h[1]+h[2]+h[2]; }
+    if (h.length !== 6){ return false; }
+    function ch(x){ var v = parseInt(x,16)/255; return v <= 0.03928 ? v/12.92 : Math.pow((v+0.055)/1.055,2.4); }
+    var lum = 0.2126*ch(h.substr(0,2)) + 0.7152*ch(h.substr(2,2)) + 0.0722*ch(h.substr(4,2));
+    return lum > 0.30;
+  }
+  function applyHeaderColour(colour){
+    var light = colourIsLight(colour);
+    var root = document.documentElement.style;
+    root.setProperty("--ijv-header-bg", colour);
+    root.setProperty("--ijv-header-text", light ? "#1a1a1a" : "#ffffff");
+    root.setProperty("--ijv-header-subtext", light ? "#333333" : "#dbe9f5");
+    root.setProperty("--ijv-lang-bg", light ? "#1a1a1a" : "#ffffff");
+    root.setProperty("--ijv-lang-text", light ? "#ffffff" : colour);
+  }
+  /* Only safe links: http/https/mailto/tel or a relative path.
+     Anything else (javascript:, data:, ...) is ignored. */
+  function validUrl(v){
+    var u = String(v || "").trim();
+    if (!u){ return ""; }
+    if (/^(https?:|mailto:|tel:)/i.test(u)){ return u; }
+    if (/^[a-z][a-z0-9+.-]*:/i.test(u)){ return ""; }
+    return u;
+  }
+  function validColour(v){ return (typeof v === "string" && /^#[0-9a-fA-F]{6}$/.test(v.trim())) ? v.trim().toLowerCase() : BRAND_DEFAULTS.colour; }
   var brandDefaultLogo = $("brand-logo").src;
   var brand = loadBrand();
   function loadBrand(){
@@ -1434,12 +1476,13 @@ var ARTICLE_ENTRIES = [{"id": "featured", "title": "Italy work-visa places for 2
             logo: (typeof b.logo === "string" && b.logo.indexOf("data:image/") === 0) ? b.logo : null,
             title: (typeof b.title === "string") ? b.title : BRAND_DEFAULTS.title,
             tagline: (typeof b.tagline === "string") ? b.tagline : BRAND_DEFAULTS.tagline,
-            height: clampLogoHeight(b.height)
+            height: clampLogoHeight(b.height),
+            colour: validColour(b.colour)
           };
         }
       }
     } catch(e){}
-    return { logo:null, title:BRAND_DEFAULTS.title, tagline:BRAND_DEFAULTS.tagline, height:BRAND_DEFAULTS.height };
+    return { logo:null, title:BRAND_DEFAULTS.title, tagline:BRAND_DEFAULTS.tagline, height:BRAND_DEFAULTS.height, colour:BRAND_DEFAULTS.colour };
   }
   function applyBrand(){
     $("brand-logo").src = brand.logo || brandDefaultLogo;
@@ -1448,6 +1491,9 @@ var ARTICLE_ENTRIES = [{"id": "featured", "title": "Italy work-visa places for 2
     t.textContent = brand.title; t.style.display = brand.title ? "" : "none";
     g.textContent = brand.tagline; g.style.display = brand.tagline ? "" : "none";
     document.documentElement.style.setProperty("--ijv-logo-h", brand.height + "px");
+    applyHeaderColour(brand.colour);
+    $("brand-header-colour").value = brand.colour;
+    $("brand-header-colour-val").textContent = brand.colour;
     $("brand-thumb").src = brand.logo || brandDefaultLogo;
     $("brand-thumb").style.height = brand.height + "px";
     $("brand-title-input").value = brand.title;
@@ -1459,9 +1505,10 @@ var ARTICLE_ENTRIES = [{"id": "featured", "title": "Italy work-visa places for 2
     var title = $("brand-title-input").value.trim();
     var tagline = $("brand-tagline-input").value.trim();
     var height = clampLogoHeight($("brand-logo-height").value);
+    var colour = validColour($("brand-header-colour").value);
     var file = $("brand-logo-file").files && $("brand-logo-file").files[0];
     function done(logo){
-      brand = { logo:logo, title:title, tagline:tagline, height:height };
+      brand = { logo:logo, title:title, tagline:tagline, height:height, colour:colour };
       $("brand-logo-file").value = "";
       var kept = true;
       try { window.localStorage.setItem("ijv-brand", JSON.stringify(brand)); }
@@ -1486,7 +1533,7 @@ var ARTICLE_ENTRIES = [{"id": "featured", "title": "Italy work-visa places for 2
     reader.readAsDataURL(file);
   });
   $("brand-reset-btn").addEventListener("click", function(){
-    brand = { logo:null, title:BRAND_DEFAULTS.title, tagline:BRAND_DEFAULTS.tagline, height:BRAND_DEFAULTS.height };
+    brand = { logo:null, title:BRAND_DEFAULTS.title, tagline:BRAND_DEFAULTS.tagline, height:BRAND_DEFAULTS.height, colour:BRAND_DEFAULTS.colour };
     $("brand-logo-file").value = "";
     try { window.localStorage.removeItem("ijv-brand"); } catch(e){}
     applyBrand();
@@ -1497,9 +1544,14 @@ var ARTICLE_ENTRIES = [{"id": "featured", "title": "Italy work-visa places for 2
     $("brand-logo-height-val").textContent = h;
     $("brand-thumb").style.height = h + "px";
   });
+  $("brand-header-colour").addEventListener("input", function(){
+    var c = validColour(this.value);
+    $("brand-header-colour-val").textContent = c;
+    $("brand-thumb-box").style.background = c;
+  });
   $("topbar-save-btn").addEventListener("click", function(){
     TOPBAR_KEYS.forEach(function(k){
-      topbar[k] = { label: $("top-" + k + "-label").value.trim(), url: $("top-" + k + "-url").value.trim() };
+      topbar[k] = { label: $("top-" + k + "-label").value.trim(), url: validUrl($("top-" + k + "-url").value) };
     });
     var kept = true;
     try { window.localStorage.setItem("ijv-topbar", JSON.stringify(topbar)); }

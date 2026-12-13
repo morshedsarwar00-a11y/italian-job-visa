@@ -13,7 +13,7 @@
    the matching live page once. Future preview-only changes should
    bump IJV_VERSION with a revision suffix (for example 1.4.11.1)
    and publish the same value in version.json. */
-var IJV_VERSION = "1.4.14";
+var IJV_VERSION = "1.4.15";
 (function(){
   var initialHash = window.location.hash;
   function compareVersions(a, b){
@@ -85,16 +85,19 @@ a:hover{text-decoration:underline}
 button{font-family:inherit;cursor:pointer}
 .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
 /* ---- header: identical to index.html ---- */
-.gov-head{background:#1a75d2;color:#fff}
+:root{--ijv-header-bg:#1a75d2}
+.gov-head{background:var(--ijv-header-bg,#1a75d2);color:var(--ijv-header-text,#fff)}
 .gov-head .wrap{display:flex;align-items:center;gap:26px;padding-top:max(min(8px,max(0px,calc((92px - var(--ijv-logo-h,56px))/2))),min(6px,max(0px,calc(var(--ijv-logo-h,56px) - 92px))));padding-bottom:max(min(8px,max(0px,calc((92px - var(--ijv-logo-h,56px))/2))),min(6px,max(0px,calc(var(--ijv-logo-h,56px) - 92px))));min-height:92px}
 .wrap.wide{max-width:1180px}
 .logo-mark{width:84px;height:84px;flex:0 0 84px;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:26px;letter-spacing:1px;background:#003366;position:relative;overflow:hidden}
 .logo-mark::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:linear-gradient(90deg,#009246 0 33%,#fff 33% 66%,#ce2b37 66% 100%)}
 .gov-brand{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
+.gov-brand>a{min-width:0}
+.gov-brand .logo-mark{flex:0 0 auto}
 .brand-text{min-width:0}
 .gov-brand img.ijv-logo{height:var(--ijv-logo-h,56px);width:auto;max-width:100%;object-fit:contain;display:block}
-.gov-brand h1{font-size:18px;line-height:1.15;color:#fff;font-weight:700}
-.gov-brand p{font-size:12.5px;line-height:1.3;color:#dbe9f5}
+.gov-brand h1{font-size:18px;line-height:1.15;color:var(--ijv-header-text,#fff);font-weight:700;overflow-wrap:anywhere}
+.gov-brand p{font-size:12.5px;line-height:1.3;color:var(--ijv-header-subtext,#dbe9f5);overflow-wrap:anywhere}
 .gov-right{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:0 0 auto}
 .gov-search{display:flex;position:relative;z-index:300}
 .gov-search input{border:none;border-radius:2px 0 0 2px;padding:9px 12px;font-size:14px;width:300px;max-width:40vw}
@@ -111,29 +114,33 @@ button{font-family:inherit;cursor:pointer}
 .admin-head-btn{background:#fff;color:#1a75d2;border:none;border-radius:2px;padding:5px 14px;font-size:13px;font-weight:700}
 .admin-head-btn:hover{background:#e8f0f8}
 .lang{display:flex;gap:4px}
-.lang button{background:#fff;color:#1a75d2;border:2px solid #fff;border-radius:2px;padding:3px 11px;font-size:13px;font-weight:700}
-.lang button.active{background:#0b4f9c;color:#fff}
+.lang button{background:var(--ijv-lang-bg,#fff);color:var(--ijv-lang-text,#1a75d2);border:2px solid var(--ijv-lang-bg,#fff);border-radius:2px;padding:3px 11px;font-size:13px;font-weight:700}
+.lang button.active{background:#0b4f9c;color:#fff;border-color:#0b4f9c}
 /* tricolour line */
 .tricolour{height:7px;display:flex}
 .tricolour span{flex:1}
 .tricolour .g{background:#009246}.tricolour .w{background:#fff;border-top:1px solid #e5e5e5;border-bottom:1px solid #e5e5e5}.tricolour .r{background:#ce2b37}
 /* second blue bar: three centred links */
 .subnav{background:#1a75d2}
-.subnav .wrap{display:flex;justify-content:center;gap:70px;padding-top:8px;padding-bottom:8px}
-.subnav button{background:none;border:none;color:#fff;font-size:16px;padding:2px 6px}
+.subnav .wrap{display:flex;justify-content:flex-start;gap:70px;padding-top:8px;padding-bottom:8px;overflow-x:auto;scrollbar-width:none;min-height:38px}
+.subnav .wrap::-webkit-scrollbar{display:none}
+.subnav a:first-child,.subnav button:first-child{margin-left:auto}
+.subnav a:last-child,.subnav button:last-child{margin-right:auto}
+.subnav button{background:none;border:none;color:#fff;font-size:16px;padding:2px 6px;white-space:nowrap;flex:0 0 auto}
 .subnav button:hover{text-decoration:underline}
 
 /* top navigation strip above the header (blue #1a75d2, governo-like) */
-.topnav{background:#1a75d2;border-bottom:1px solid #1a75d2;position:relative}
-.topnav .wrap{display:flex;justify-content:flex-end;align-items:stretch;gap:2px;overflow-x:auto;scrollbar-width:none}
+.topnav{background:var(--ijv-header-bg,#1a75d2);border-bottom:1px solid var(--ijv-header-bg,#1a75d2);position:relative}
+.topnav .wrap{display:flex;justify-content:flex-start;align-items:stretch;gap:2px;overflow-x:auto;scrollbar-width:none;min-height:48px}
+.topnav-item:first-child{margin-left:auto}
 .topnav .wrap::-webkit-scrollbar{display:none}
 .topnav-item{position:relative;flex:0 0 auto;display:flex}
-.topnav-link{background:none;border:none;border-bottom:3px solid transparent;color:#fff;font-size:15px;font-weight:700;padding:11px 14px;display:flex;align-items:center;gap:7px;white-space:nowrap;text-decoration:none}
+.topnav-link{background:none;border:none;border-bottom:3px solid transparent;color:var(--ijv-header-text,#fff);font-size:15px;font-weight:700;padding:11px 14px;display:flex;align-items:center;gap:7px;white-space:nowrap;text-decoration:none}
 .topnav-link:hover{color:#fff;background:#0b4f9c;text-decoration:none}
 .topnav-about{padding-right:2px}
 .topnav-toggle{padding-left:2px;padding-right:12px}
-.topnav-item.open .topnav-link{border-bottom-color:#f5820b;color:#fff}
-.topnav-link .chev{width:9px;height:9px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(45deg);margin-top:-3px;flex:0 0 auto}
+.topnav-item.open .topnav-link{border-bottom-color:#f5820b;color:var(--ijv-header-text,#fff)}
+.topnav-link .chev{width:9px;height:9px;border-right:2px solid var(--ijv-header-text,#fff);border-bottom:2px solid var(--ijv-header-text,#fff);transform:rotate(45deg);margin-top:-3px;flex:0 0 auto}
 .topnav-item.open .topnav-link .chev{transform:rotate(225deg);margin-top:3px}
 .topnav-drop{display:none;position:fixed;min-width:250px;background:#fff;border:1px solid #dbe3ea;border-top:2px solid #f5820b;box-shadow:0 8px 22px rgba(0,20,40,.18);z-index:400}
 .topnav-item.open .topnav-drop{display:block}
@@ -754,7 +761,7 @@ footer button:hover{text-decoration:underline;color:#fff}
           TOPBAR_KEYS.forEach(function(k){
             if (b[k] && typeof b[k] === "object"){
               if (typeof b[k].label === "string"){ out[k].label = b[k].label; }
-              if (typeof b[k].url === "string"){ out[k].url = b[k].url; }
+              if (typeof b[k].url === "string"){ var u=b[k].url.trim(); out[k].url = /^(https?:|mailto:|tel:)/i.test(u) || !/^[a-z][a-z0-9+.-]*:/i.test(u) ? u : ""; }
             }
           });
         }
@@ -1019,8 +1026,21 @@ footer button:hover{text-decoration:underline;color:#fff}
       }
       var lh = parseInt(b.height, 10);
       if (!isNaN(lh)){
-        lh = Math.max(40, Math.min(150, lh));
+        lh = Math.max(40, Math.min(180, lh));
         document.documentElement.style.setProperty("--ijv-logo-h", lh + "px");
+      }
+      if (typeof b.colour === "string" && /^#[0-9a-fA-F]{6}$/.test(b.colour.trim())){
+        var colour = b.colour.trim().toLowerCase();
+        /* Light background -> dark header/strip text (never vanishes). */
+        function ch(x){ var v = parseInt(x,16)/255; return v <= 0.03928 ? v/12.92 : Math.pow((v+0.055)/1.055,2.4); }
+        var h = colour.replace("#","");
+        var light = (0.2126*ch(h.substr(0,2)) + 0.7152*ch(h.substr(2,2)) + 0.0722*ch(h.substr(4,2))) > 0.30;
+        var root = document.documentElement.style;
+        root.setProperty("--ijv-header-bg", colour);
+        root.setProperty("--ijv-header-text", light ? "#1a1a1a" : "#ffffff");
+        root.setProperty("--ijv-header-subtext", light ? "#333333" : "#dbe9f5");
+        root.setProperty("--ijv-lang-bg", light ? "#1a1a1a" : "#ffffff");
+        root.setProperty("--ijv-lang-text", light ? "#ffffff" : colour);
       }
     } catch(e){}
   })();

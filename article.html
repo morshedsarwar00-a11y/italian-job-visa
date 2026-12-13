@@ -13,7 +13,7 @@
    the matching live page once. Future preview-only changes should
    bump IJV_VERSION with a revision suffix (for example 1.4.11.1)
    and publish the same value in version.json. */
-var IJV_VERSION = "1.4.11";
+var IJV_VERSION = "1.4.12";
 (function(){
   var initialHash = window.location.hash;
   function compareVersions(a, b){
@@ -265,6 +265,102 @@ footer button:hover{text-decoration:underline;color:#fff}
   footer .wrap{grid-template-columns:1fr}
   .article-photo{height:180px}
 }
+
+/* ---- Mobile version (v1.4.12): real phone layout. Desktop rules
+   above are untouched; everything in this block is <=768px only.
+   The uploaded logo height is capped at 52px on phones (48px at
+   <=480px) so the compact header never pushes the cover down. ---- */
+@media (max-width:768px){
+  .wrap{padding-left:14px;padding-right:14px}
+  /* Five options: one swipeable row, never wrapped. The dropdown is
+     position:fixed (JS-positioned), so the scroll row cannot clip it. */
+  .topnav .wrap{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:0;padding-left:6px;padding-right:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  .topnav .wrap::-webkit-scrollbar{display:none}
+  .topnav-link{min-height:42px;padding:9px 11px;font-size:14px}
+  .topnav-about{padding-right:4px}
+  .topnav-toggle{min-width:42px;padding-left:8px;padding-right:10px;justify-content:center}
+  .topnav-drop{min-width:min(240px,calc(100vw - 16px));max-width:calc(100vw - 16px)}
+  .topnav-drop button,.topnav-drop a{min-height:44px;padding:12px 16px}
+  /* Compact header: brand + IT/EN on row 1, full-width search row 2. */
+  .gov-head .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;gap:8px 10px;min-height:0;padding:10px 12px}
+  .gov-brand{grid-column:1;grid-row:1;gap:8px;min-width:0}
+  .gov-brand>a{display:block;min-width:0}
+  .gov-brand img.ijv-logo,.gov-brand .custom-logo{height:min(var(--ijv-logo-h,56px),52px);max-width:min(54vw,240px)}
+  .gov-brand h1{font-size:17px;overflow-wrap:anywhere}
+  .gov-brand p{font-size:12px;overflow-wrap:anywhere}
+  .gov-right{display:contents}
+  .lang{grid-column:2;grid-row:1;align-self:center}
+  .lang button{min-height:40px;padding:6px 10px}
+  .gov-search{grid-column:1/-1;grid-row:2;width:100%}
+  .gov-search input{flex:1 1 auto;min-width:0;width:auto;max-width:none;height:44px;padding:10px 12px;font-size:16px}
+  .gov-search button{flex:0 0 52px;width:52px;min-height:44px}
+  .search-drop{left:0;right:0;width:auto;max-width:none;max-height:60dvh}
+  .subnav .wrap{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:4px;padding:0 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  .subnav .wrap::-webkit-scrollbar{display:none}
+  .subnav button,.subnav a{flex:0 0 auto;display:flex;align-items:center;min-height:42px;padding:9px 10px;font-size:15px;white-space:nowrap}
+  /* Footer: one readable column, 40px+ tap targets. */
+  footer{margin-top:30px}
+  footer .wrap{grid-template-columns:1fr;gap:20px;padding-top:24px;padding-bottom:18px}
+  footer p,footer li,footer button,footer a{font-size:15px}
+  footer button{min-height:40px;padding:8px 0}
+  footer li a{display:inline-flex;align-items:center;min-height:40px}
+  .foot-bottom .wrap{flex-direction:column;gap:6px}
+  .foot-legal .wrap{justify-content:flex-start;gap:4px 18px}
+  .foot-legal button,.foot-legal a{display:inline-flex;align-items:center;min-height:40px}
+  #to-top{right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));width:44px;height:44px}
+  /* Login + forms: full-screen, large touch controls, 16px inputs. */
+  .modal{padding:0;align-items:stretch;justify-content:stretch}
+  .login-box{width:100%;max-width:none;min-height:100dvh;border-radius:0;padding:24px 18px;overflow:auto}
+  .field label{font-size:14px}
+  .field input,.field select{min-height:48px;padding:11px 12px;font-size:16px}
+  .field input[type="file"]{padding:10px 12px}
+  .btn-primary,.btn-ghost{min-height:44px;padding:11px 16px}
+  .panel-box{padding:16px 14px}
+  .form-grid,.form-grid.two{grid-template-columns:1fr;gap:12px}
+  .lead{font-size:15px;line-height:1.55}
+  table{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;white-space:nowrap}
+  th,td{padding:10px 12px}
+}
+@media (max-width:480px){
+  .wrap{padding-left:12px;padding-right:12px}
+  .topnav-link{padding:9px 10px}
+  .gov-head .wrap{padding:9px 10px}
+  .gov-brand img.ijv-logo,.gov-brand .custom-logo{height:min(var(--ijv-logo-h,56px),48px);max-width:min(52vw,220px)}
+  .gov-brand h1{font-size:16px}
+  .gov-brand p{font-size:11.5px}
+  .lang button{padding:6px 8px}
+  .login-box{padding:20px 16px}
+}
+
+@media (max-width:768px){
+  .crumb{display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding-top:14px;font-size:14px}
+  .crumb a{display:inline-flex;align-items:center;min-height:40px}
+  .article-grid{grid-template-columns:1fr;gap:24px;padding:14px 0 8px}
+  .article h1{font-size:30px;line-height:1.18}
+  .article-photo{height:220px}
+  .art-tools{padding-top:14px}
+  .lang-switch button,.share-btn{display:inline-flex;align-items:center;min-height:40px;padding:8px 12px}
+  .caption{font-size:14px}
+  .article .body p{font-size:16px;line-height:1.65}
+  .article .body p.lead{font-size:17px}
+  .share-row{gap:8px}
+  .share-row button,.share-row a{display:inline-flex;align-items:center;min-height:40px}
+  .sidebar li{padding:4px 0}
+  .sidebar li a{display:flex;flex-direction:column;justify-content:center;min-height:40px}
+  .related li{padding:2px 0}
+  .related a{display:flex;flex-direction:column;justify-content:center;min-height:40px}
+  .art-gal-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .art-gal-photo{height:132px}
+  .art-gal-cap{font-size:14px;line-height:1.35;margin-top:8px;gap:7px}
+  .art-gal-cap svg{flex-basis:22px;width:22px;height:22px}
+}
+@media (max-width:480px){
+  .article h1{font-size:28px}
+  .article-photo{height:200px}
+  .art-gal-grid{gap:12px}
+  .art-gal-photo{height:118px}
+}
+
 </style>
 </head>
 <body>

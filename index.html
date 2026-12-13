@@ -13,7 +13,7 @@
    the matching live page once. Future preview-only changes should
    bump IJV_VERSION with a revision suffix (for example 1.4.11.1)
    and publish the same value in version.json. */
-var IJV_VERSION = "1.4.15";
+var IJV_VERSION = "1.4.16";
 (function(){
   var initialHash = window.location.hash;
   function compareVersions(a, b){
@@ -137,7 +137,7 @@ button{font-family:inherit;cursor:pointer}
 /* top navigation strip above the header (blue #1a75d2, governo-like) */
 .topnav{background:var(--ijv-header-bg,#1a75d2);border-bottom:1px solid var(--ijv-header-bg,#1a75d2);position:relative}
 .topnav .wrap{display:flex;justify-content:flex-start;align-items:stretch;gap:2px;overflow-x:auto;scrollbar-width:none;min-height:48px}
-.topnav-item:first-child{margin-left:auto}
+.topnav .wrap > :first-child,.topnav .wrap > .topnav-first{margin-left:auto}
 .topnav .wrap::-webkit-scrollbar{display:none}
 .topnav-item{position:relative;flex:0 0 auto;display:flex}
 .topnav-link{background:none;border:none;border-bottom:3px solid transparent;color:var(--ijv-header-text,#fff);font-size:15px;font-weight:700;padding:11px 14px;display:flex;align-items:center;gap:7px;white-space:nowrap;text-decoration:none}
@@ -990,6 +990,15 @@ footer button:hover{text-decoration:underline;color:#fff}
     adminBtn.textContent = topbar.admin.label;
     adminBtn.style.display = topbar.admin.label ? "" : "none";
     $("nav-about-toggle").style.display = topbar.admin.label ? "" : "none";
+    var topWrap = document.querySelector(".topnav .wrap");
+    if (topWrap){
+      var marked = false;
+      Array.prototype.forEach.call(topWrap.children, function(child){
+        var vis = child.style.display !== "none";
+        if (vis && !marked){ child.classList.add("topnav-first"); marked = true; }
+        else { child.classList.remove("topnav-first"); }
+      });
+    }
     TOPBAR_KEYS.forEach(function(k){
       var li = $("top-" + k + "-label"), ui = $("top-" + k + "-url");
       if (li){ li.value = topbar[k].label; }

@@ -13,7 +13,7 @@
    the matching live page once. Future preview-only changes should
    bump IJV_VERSION with a revision suffix (for example 1.4.11.1)
    and publish the same value in version.json. */
-var IJV_VERSION = "1.4.12";
+var IJV_VERSION = "1.4.13";
 (function(){
   var initialHash = window.location.hash;
   function compareVersions(a, b){
@@ -511,13 +511,13 @@ footer button:hover{text-decoration:underline;color:#fff}
        Australian site — Home | Submit CV For All Job | CV History |
        your information check | About Us (Admin Panel in its dropdown) -->
   <nav class="topnav" aria-label="Main navigation"><div class="wrap wide">
-    <a class="topnav-link" href="index.html">Home</a>
+    <a class="topnav-link" id="nav-home" href="index.html">Home</a>
     <button type="button" class="topnav-link" id="nav-submit-cv">Submit CV For All Job</button>
     <button type="button" class="topnav-link" id="nav-cv-history">CV History</button>
     <button type="button" class="topnav-link" id="nav-check">your information check</button>
-    <div class="topnav-item">
-      <a class="topnav-link topnav-about" href="article.html?id=about"><span>About Us</span></a>
-      <button type="button" class="topnav-link topnav-toggle" aria-expanded="false" aria-haspopup="true" aria-label="Show About Us menu"><span class="chev" aria-hidden="true"></span></button>
+    <div class="topnav-item" id="nav-about-item">
+      <a class="topnav-link topnav-about" id="nav-about" href="article.html?id=about"><span id="nav-about-label">About Us</span></a>
+      <button type="button" class="topnav-link topnav-toggle" id="nav-about-toggle" aria-expanded="false" aria-haspopup="true" aria-label="Show About Us menu"><span class="chev" aria-hidden="true"></span></button>
       <div class="topnav-drop">
         <button type="button" id="about-admin-btn">Admin Panel</button>
       </div>
@@ -771,6 +771,29 @@ footer button:hover{text-decoration:underline;color:#fff}
       </div>
       <p class="hint" id="brand-msg">In this preview the change is kept in this browser only and is not sent anywhere. On the live WordPress site the client changes the same logo, title and tagline from Appearance → Customize — no code needed.</p>
     </div>
+    <h3>Top Bar Options</h3>
+    <div class="panel-box">
+      <p class="lead">Change the five options in the blue bar at the top of the site — Home, Submit CV For All Job, CV History, your information check and About Us — plus the Admin Panel item inside the About Us dropdown. Write your own label for each option, and paste a link if the option should go somewhere else. Leave the link empty to keep the default page or form, and clear the label to hide an option.</p>
+      <div class="form-grid two">
+        <div class="field"><label for="top-home-label">Home — label</label><input type="text" id="top-home-label" placeholder="Home"></div>
+        <div class="field"><label for="top-home-url">Home — link (blank = home page)</label><input type="text" id="top-home-url" placeholder="Leave blank for the default page"></div>
+        <div class="field"><label for="top-submit-label">Submit CV For All Job — label</label><input type="text" id="top-submit-label" placeholder="Submit CV For All Job"></div>
+        <div class="field"><label for="top-submit-url">Submit CV For All Job — link (blank = CV form)</label><input type="text" id="top-submit-url" placeholder="Leave blank for the default page"></div>
+        <div class="field"><label for="top-cv-label">CV History — label</label><input type="text" id="top-cv-label" placeholder="CV History"></div>
+        <div class="field"><label for="top-cv-url">CV History — link (blank = Admin login)</label><input type="text" id="top-cv-url" placeholder="Leave blank for the default page"></div>
+        <div class="field"><label for="top-check-label">your information check — label</label><input type="text" id="top-check-label" placeholder="your information check"></div>
+        <div class="field"><label for="top-check-url">your information check — link (blank = check form)</label><input type="text" id="top-check-url" placeholder="Leave blank for the default page"></div>
+        <div class="field"><label for="top-about-label">About Us — label</label><input type="text" id="top-about-label" placeholder="About Us"></div>
+        <div class="field"><label for="top-about-url">About Us — link (blank = About Us page)</label><input type="text" id="top-about-url" placeholder="Leave blank for the default page"></div>
+        <div class="field"><label for="top-admin-label">Admin Panel (inside the About Us dropdown) — label</label><input type="text" id="top-admin-label" placeholder="Admin Panel"></div>
+        <div class="field"><label for="top-admin-url">Admin Panel — link (blank = Admin login)</label><input type="text" id="top-admin-url" placeholder="Leave blank for the default page"></div>
+      </div>
+      <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+        <button type="button" class="btn-primary" id="topbar-save-btn">Save top bar options</button>
+        <button type="button" class="btn-ghost" id="topbar-reset-btn">Reset to default</button>
+      </div>
+      <p class="hint" id="topbar-msg">In this preview the change is kept in this browser only and is not sent anywhere. On the live WordPress site the client changes the same options from Appearance → Customize → “Top bar — Home to About Us” — no code needed.</p>
+    </div>
     <p class="hint" style="margin:18px 0 30px">Admin panel.</p>
   </div>
 </div>
@@ -901,9 +924,77 @@ footer button:hover{text-decoration:underline;color:#fff}
     window.location.href = "article.html?id=" + currentStory;
   });
 
+  /* ---- Top Bar Options: the five options in the blue bar above
+     the search box (Home ... About Us) plus the Admin Panel item
+     in the About Us dropdown. The client edits each label and link
+     in the Admin Panel ("Top Bar Options"); the choice is kept in
+     this browser only (localStorage) and shows on the home page
+     and the article pages. A blank link keeps the default
+     behaviour (home page / form overlay / Admin login / About Us
+     page); a blank label hides the option (hiding About Us also
+     hides its dropdown). In WordPress the same options are changed
+     in Appearance -> Customize -> "Top bar — Home to About Us". ---- */
+  var TOPBAR_DEFAULTS = {
+    home:   { label:"Home", url:"" },
+    submit: { label:"Submit CV For All Job", url:"" },
+    cv:     { label:"CV History", url:"" },
+    check:  { label:"your information check", url:"" },
+    about:  { label:"About Us", url:"" },
+    admin:  { label:"Admin Panel", url:"" }
+  };
+  var TOPBAR_KEYS = ["home","submit","cv","check","about","admin"];
+  function loadTopbar(){
+    var out = {};
+    TOPBAR_KEYS.forEach(function(k){ out[k] = { label:TOPBAR_DEFAULTS[k].label, url:"" }; });
+    try {
+      var raw = window.localStorage.getItem("ijv-topbar");
+      if (raw){
+        var b = JSON.parse(raw);
+        if (b && typeof b === "object"){
+          TOPBAR_KEYS.forEach(function(k){
+            if (b[k] && typeof b[k] === "object"){
+              if (typeof b[k].label === "string"){ out[k].label = b[k].label; }
+              if (typeof b[k].url === "string"){ out[k].url = b[k].url; }
+            }
+          });
+        }
+      }
+    } catch(e){}
+    return out;
+  }
+  var topbar = loadTopbar();
+  function applyTopbar(){
+    var home = $("nav-home");
+    home.textContent = topbar.home.label;
+    home.href = topbar.home.url || "index.html";
+    home.style.display = topbar.home.label ? "" : "none";
+    [["nav-submit-cv","submit"],["nav-cv-history","cv"],["nav-check","check"]].forEach(function(pair){
+      var el = $(pair[0]);
+      el.textContent = topbar[pair[1]].label;
+      el.style.display = topbar[pair[1]].label ? "" : "none";
+    });
+    $("nav-about-item").style.display = topbar.about.label ? "" : "none";
+    $("nav-about-label").textContent = topbar.about.label;
+    $("nav-about").href = topbar.about.url || "article.html?id=about";
+    var adminBtn = $("about-admin-btn");
+    adminBtn.textContent = topbar.admin.label;
+    adminBtn.style.display = topbar.admin.label ? "" : "none";
+    $("nav-about-toggle").style.display = topbar.admin.label ? "" : "none";
+    TOPBAR_KEYS.forEach(function(k){
+      var li = $("top-" + k + "-label"), ui = $("top-" + k + "-url");
+      if (li){ li.value = topbar[k].label; }
+      if (ui){ ui.value = topbar[k].url; }
+    });
+  }
+  applyTopbar();
+
   /* Admin Panel lives inside the About Us dropdown */
   var afterLoginTarget = null; /* "cv-history" when CV History was tapped */
-  $("about-admin-btn").addEventListener("click", function(){ closeTopDrops(); afterLoginTarget = null; openLogin(); });
+  $("about-admin-btn").addEventListener("click", function(){
+    closeTopDrops();
+    if (topbar.admin.url){ window.location.href = topbar.admin.url; return; }
+    afterLoginTarget = null; openLogin();
+  });
 
   /* ---- top strip options: Submit CV / CV History / your information
      check. Submit and Check open SEPARATE fixed overlay views (same
@@ -921,9 +1012,19 @@ footer button:hover{text-decoration:underline;color:#fff}
   }
   function openSubmit(){ closeTopDrops(); closeSearch(); openPageView("submit-view"); }
   function openCheck(){ closeTopDrops(); closeSearch(); openPageView("check-view"); }
-  $("nav-submit-cv").addEventListener("click", openSubmit);
-  $("nav-check").addEventListener("click", openCheck);
-  $("nav-cv-history").addEventListener("click", function(){ closeTopDrops(); afterLoginTarget = "cv-history"; openLogin(); });
+  $("nav-submit-cv").addEventListener("click", function(){
+    if (topbar.submit.url){ window.location.href = topbar.submit.url; return; }
+    openSubmit();
+  });
+  $("nav-check").addEventListener("click", function(){
+    if (topbar.check.url){ window.location.href = topbar.check.url; return; }
+    openCheck();
+  });
+  $("nav-cv-history").addEventListener("click", function(){
+    closeTopDrops();
+    if (topbar.cv.url){ window.location.href = topbar.cv.url; return; }
+    afterLoginTarget = "cv-history"; openLogin();
+  });
   $("submit-back-btn").addEventListener("click", function(){ closePageView("submit-view"); });
   $("check-back-btn").addEventListener("click", function(){ closePageView("check-view"); });
   document.addEventListener("keydown", function(ev){
@@ -1391,6 +1492,23 @@ var ARTICLE_ENTRIES = [{"id": "featured", "title": "Italy work-visa places for 2
     var h = clampLogoHeight(this.value);
     $("brand-logo-height-val").textContent = h;
     $("brand-thumb").style.height = h + "px";
+  });
+  $("topbar-save-btn").addEventListener("click", function(){
+    TOPBAR_KEYS.forEach(function(k){
+      topbar[k] = { label: $("top-" + k + "-label").value.trim(), url: $("top-" + k + "-url").value.trim() };
+    });
+    var kept = true;
+    try { window.localStorage.setItem("ijv-topbar", JSON.stringify(topbar)); }
+    catch(e){ kept = false; }
+    applyTopbar();
+    $("topbar-msg").textContent = "Top bar options saved — the blue bar at the top of the page now shows your labels and links." +
+      (kept ? "" : " This browser could not keep the change after a reload, so it applies for this session only.");
+  });
+  $("topbar-reset-btn").addEventListener("click", function(){
+    TOPBAR_KEYS.forEach(function(k){ topbar[k] = { label:TOPBAR_DEFAULTS[k].label, url:"" }; });
+    try { window.localStorage.removeItem("ijv-topbar"); } catch(e){}
+    applyTopbar();
+    $("topbar-msg").textContent = "Reset done — the five top bar options are back to their default labels and pages.";
   });
   applyBrand();
 

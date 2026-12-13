@@ -13,7 +13,7 @@
    the matching live page once. Future preview-only changes should
    bump IJV_VERSION with a revision suffix (for example 1.4.11.1)
    and publish the same value in version.json. */
-var IJV_VERSION = "1.4.12";
+var IJV_VERSION = "1.4.13";
 (function(){
   var initialHash = window.location.hash;
   function compareVersions(a, b){
@@ -369,13 +369,13 @@ footer button:hover{text-decoration:underline;color:#fff}
        open on the homepage (index.html#submit-cv / #cv-history / #check),
        where those views live; About Us keeps the Admin Panel dropdown. -->
   <nav class="topnav" aria-label="Main navigation"><div class="wrap wide">
-    <a class="topnav-link" href="index.html">Home</a>
-    <a class="topnav-link" href="index.html#submit-cv">Submit CV For All Job</a>
-    <a class="topnav-link" href="index.html#cv-history">CV History</a>
-    <a class="topnav-link" href="index.html#check">your information check</a>
-    <div class="topnav-item">
-      <a class="topnav-link topnav-about" href="article.html?id=about"><span>About Us</span></a>
-      <button type="button" class="topnav-link topnav-toggle" aria-expanded="false" aria-haspopup="true" aria-label="Show About Us menu"><span class="chev" aria-hidden="true"></span></button>
+    <a class="topnav-link" id="nav-home" href="index.html">Home</a>
+    <a class="topnav-link" id="nav-submit-cv" href="index.html#submit-cv">Submit CV For All Job</a>
+    <a class="topnav-link" id="nav-cv-history" href="index.html#cv-history">CV History</a>
+    <a class="topnav-link" id="nav-check" href="index.html#check">your information check</a>
+    <div class="topnav-item" id="nav-about-item">
+      <a class="topnav-link topnav-about" id="nav-about" href="article.html?id=about"><span id="nav-about-label">About Us</span></a>
+      <button type="button" class="topnav-link topnav-toggle" id="nav-about-toggle" aria-expanded="false" aria-haspopup="true" aria-label="Show About Us menu"><span class="chev" aria-hidden="true"></span></button>
       <div class="topnav-drop">
         <button type="button" id="about-admin-btn">Admin Panel</button>
       </div>
@@ -728,8 +728,69 @@ footer button:hover{text-decoration:underline;color:#fff}
   /* galleries page: each item opens its own article page */
   document.querySelectorAll(".art-gal-item").forEach(function(b){ b.addEventListener("click", function(){ var id=b.getAttribute("data-article"); if (id){ window.location.href="article.html?id="+id; } }); });
 
+  /* ---- Top Bar Options: if the client changed the five top-bar
+     options in the Admin Panel on the home page ("Top Bar
+     Options"), the same labels, links and hidden options show
+     here — kept in this browser only (localStorage). A blank link
+     keeps the default destination; a blank label hides the option
+     (hiding About Us also hides its dropdown). ---- */
+  var TOPBAR_DEFAULTS = {
+    home:   { label:"Home", url:"" },
+    submit: { label:"Submit CV For All Job", url:"" },
+    cv:     { label:"CV History", url:"" },
+    check:  { label:"your information check", url:"" },
+    about:  { label:"About Us", url:"" },
+    admin:  { label:"Admin Panel", url:"" }
+  };
+  var TOPBAR_KEYS = ["home","submit","cv","check","about","admin"];
+  function loadTopbar(){
+    var out = {};
+    TOPBAR_KEYS.forEach(function(k){ out[k] = { label:TOPBAR_DEFAULTS[k].label, url:"" }; });
+    try {
+      var raw = window.localStorage.getItem("ijv-topbar");
+      if (raw){
+        var b = JSON.parse(raw);
+        if (b && typeof b === "object"){
+          TOPBAR_KEYS.forEach(function(k){
+            if (b[k] && typeof b[k] === "object"){
+              if (typeof b[k].label === "string"){ out[k].label = b[k].label; }
+              if (typeof b[k].url === "string"){ out[k].url = b[k].url; }
+            }
+          });
+        }
+      }
+    } catch(e){}
+    return out;
+  }
+  var topbar = loadTopbar();
+  (function applyTopbar(){
+    var links = [
+      ["nav-home", "home", "index.html"],
+      ["nav-submit-cv", "submit", "index.html#submit-cv"],
+      ["nav-cv-history", "cv", "index.html#cv-history"],
+      ["nav-check", "check", "index.html#check"]
+    ];
+    links.forEach(function(row){
+      var el = $(row[0]);
+      el.textContent = topbar[row[1]].label;
+      el.href = topbar[row[1]].url || row[2];
+      el.style.display = topbar[row[1]].label ? "" : "none";
+    });
+    $("nav-about-item").style.display = topbar.about.label ? "" : "none";
+    $("nav-about-label").textContent = topbar.about.label;
+    $("nav-about").href = topbar.about.url || "article.html?id=about";
+    var adminBtn = $("about-admin-btn");
+    adminBtn.textContent = topbar.admin.label;
+    adminBtn.style.display = topbar.admin.label ? "" : "none";
+    $("nav-about-toggle").style.display = topbar.admin.label ? "" : "none";
+  })();
+
   /* Admin Panel lives inside the About Us dropdown now */
-  $("about-admin-btn").addEventListener("click", function(){ closeTopDrops(); openLogin(); });
+  $("about-admin-btn").addEventListener("click", function(){
+    closeTopDrops();
+    if (topbar.admin.url){ window.location.href = topbar.admin.url; return; }
+    openLogin();
+  });
   /* top navigation strip: dropdowns (one open at a time; click elsewhere closes) */
   function closeTopDrops(){
     document.querySelectorAll(".topnav-item.open").forEach(function(it){

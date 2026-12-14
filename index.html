@@ -13,7 +13,7 @@
    the matching live page once. Future preview-only changes should
    bump IJV_VERSION with a revision suffix (for example 1.4.11.1)
    and publish the same value in version.json. */
-var IJV_VERSION = "1.4.17";
+var IJV_VERSION = "1.4.18";
 (function(){
   var initialHash = window.location.hash;
   function compareVersions(a, b){
@@ -116,8 +116,6 @@ button{font-family:inherit;cursor:pointer}
 .search-res-t{display:block;font-size:14px;font-weight:700;color:#003366;line-height:1.35}
 .search-res-g{display:block;font-size:12px;color:#5a6b7c;margin-top:2px}
 .search-none{padding:12px 14px;font-size:14px;color:#444}
-.admin-head-btn{background:#fff;color:#1a75d2;border:none;border-radius:2px;padding:5px 14px;font-size:13px;font-weight:700}
-.admin-head-btn:hover{background:#e8f0f8}
 .lang{display:flex;gap:4px}
 .lang button{background:var(--ijv-lang-bg,#fff);color:var(--ijv-lang-text,#1a75d2);border:2px solid var(--ijv-lang-bg,#fff);border-radius:2px;padding:3px 11px;font-size:13px;font-weight:700}
 .lang button.active{background:#0b4f9c;color:#fff;border-color:#0b4f9c}
@@ -139,22 +137,11 @@ button{font-family:inherit;cursor:pointer}
 .topnav .wrap{display:flex;justify-content:flex-start;align-items:stretch;gap:2px;overflow-x:auto;scrollbar-width:none;min-height:48px}
 .topnav .wrap > :first-child,.topnav .wrap > .topnav-first{margin-left:auto}
 .topnav .wrap::-webkit-scrollbar{display:none}
-.topnav-item{position:relative;flex:0 0 auto;display:flex}
 .topnav-link{background:none;border:none;border-bottom:3px solid transparent;color:var(--ijv-header-text,#fff);font-size:15px;font-weight:700;padding:11px 14px;display:flex;align-items:center;gap:7px;white-space:nowrap;text-decoration:none}
 .topnav-link:hover{color:#fff;background:#0b4f9c;text-decoration:none}
-.topnav-about{padding-right:2px}
-.topnav-toggle{padding-left:2px;padding-right:12px}
-.topnav-item.open .topnav-link{border-bottom-color:#f5820b;color:var(--ijv-header-text,#fff)}
 .topnav-link .chev{width:9px;height:9px;border-right:2px solid var(--ijv-header-text,#fff);border-bottom:2px solid var(--ijv-header-text,#fff);transform:rotate(45deg);margin-top:-3px;flex:0 0 auto}
-.topnav-item.open .topnav-link .chev{transform:rotate(225deg);margin-top:3px}
-.topnav-drop{display:none;position:fixed;min-width:250px;background:#fff;border:1px solid #dbe3ea;border-top:2px solid #f5820b;box-shadow:0 8px 22px rgba(0,20,40,.18);z-index:400}
-.topnav-item.open .topnav-drop{display:block}
-.topnav-drop button{display:block;width:100%;background:#fff;border:none;border-bottom:1px solid #eef2f5;text-align:left;font-size:15px;line-height:1.35;color:#0b4f6c;padding:12px 16px}
-.topnav-drop button:last-child{border-bottom:none}
-.topnav-drop button:hover{background:#cfe8f5}
 @media (max-width:560px){
   .topnav-link{padding:10px 11px;font-size:14px}
-  .topnav-drop{min-width:220px}
   /* five strip items wrap onto two lines on phones (no page overflow) */
   .topnav .wrap{justify-content:flex-start;flex-wrap:wrap;overflow-x:visible}
 }
@@ -248,9 +235,6 @@ section.block{padding:34px 0 8px}
 .btn-primary{background:#0066cc;color:#fff;border:1px solid #0066cc;border-radius:3px;padding:10px 20px;font-size:15px;font-weight:700}
 .btn-primary:hover{background:#0052a3}
 .btn-ghost{background:#fff;color:#003366;border:1px solid #003366;border-radius:3px;padding:9px 16px;font-size:14px;font-weight:700}
-.check-result{margin-top:14px;padding:12px 14px;border-radius:3px;font-size:15px;display:none}
-.check-result.ok{display:block;background:#e6f4ea;border:1px solid #009246;color:#14532d}
-.check-result.no{display:block;background:#fdecea;border:1px solid #ce2b37;color:#7a1f2b}
 .hint{font-size:13px;color:#666;margin-top:10px}
 table{width:100%;border-collapse:collapse;background:#fff;font-size:14px;margin-top:12px}
 th,td{border:1px solid #d0d7de;padding:8px 10px;text-align:left}
@@ -300,45 +284,11 @@ footer button:hover{text-decoration:underline;color:#fff}
 /* back to top */
 #to-top{position:fixed;right:18px;bottom:18px;z-index:90;width:44px;height:44px;border-radius:50%;background:#0066cc;color:#fff;border:1px solid #0066cc;font-size:20px;display:none;box-shadow:0 4px 14px rgba(0,0,0,.3)}
 #to-top.show{display:block}
-/* ---- admin login modal: ONLY a login box (z-index above the
    header search box z-index:300, so it never pokes through) ---- */
-.modal{position:fixed;inset:0;z-index:360;background:rgba(0,20,40,.62);display:none;align-items:center;justify-content:center;padding:16px}
-.modal.open{display:flex}
-.login-box{background:#fff;border-radius:4px;width:380px;max-width:100%;padding:24px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
-.login-box h2{color:#003366;font-size:21px;margin-bottom:4px}
-.login-box p{font-size:14px;color:#555;margin-bottom:16px}
-.login-box .field{margin-bottom:12px}
-.login-box .row{display:flex;gap:10px;margin-top:16px}
-.login-msg{font-size:14px;color:#ce2b37;margin-top:10px;display:none}
-/* ---- admin panel: SEPARATE fixed overlay view ---- */
-.admin-view{position:fixed;inset:0;z-index:350;background:#f4f6f8;display:none;overflow:auto}
-.admin-view.open{display:block}
-.admin-view .admin-head{background:#003366;color:#fff}
-.admin-view .admin-head .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:12px;padding-bottom:12px}
-.admin-view .admin-head h2{font-size:20px}
-.admin-view .admin-head p{font-size:13px;color:#cfe3f5}
-.counters{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}
-.counter{background:#fff;border:1px solid #d0d7de;border-radius:3px;padding:14px;text-align:center}
-.counter b{display:block;font-size:26px;color:#0066cc}
-.counter span{font-size:13px;color:#555}
-.admin-view h3{color:#003366;font-size:18px;margin:18px 0 10px}
-.admin-view .panel-box{background:#fff}
-.mini-btn{background:#fff;color:#0066cc;border:1px solid #0066cc;border-radius:3px;padding:5px 10px;font-size:13px;font-weight:700;margin-right:6px}
-.mini-btn.danger{color:#ce2b37;border-color:#ce2b37}
-/* ---- public form views (Submit CV For All Job / your information
    check): SEPARATE fixed overlay views, same pattern as the panel ---- */
-.page-view{position:fixed;inset:0;z-index:350;background:#f4f6f8;display:none;overflow:auto}
-.page-view.open{display:block}
-.page-view .page-head{background:#003366;color:#fff}
-.page-view .page-head .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:12px;padding-bottom:12px}
-.page-view .page-head h2{font-size:20px}
-.page-view .page-head p{font-size:13px;color:#cfe3f5}
-.page-view .panel-box{background:#fff;margin:22px 0 30px}
 .form-grid.two{grid-template-columns:repeat(2,1fr)}
-.ref-big{font-size:20px;font-weight:800;color:#003366;letter-spacing:.5px}
 @media (max-width:560px){
   .form-grid.two{grid-template-columns:1fr}
-  .page-view .page-head .wrap{flex-wrap:wrap}
 }
 @media (max-width:700px){
   .hero-grid{grid-template-columns:1fr}
@@ -357,7 +307,6 @@ footer button:hover{text-decoration:underline;color:#fff}
   .form-grid{grid-template-columns:repeat(2,1fr)}
   .two-col{grid-template-columns:1fr}
   footer .wrap{grid-template-columns:1fr 1fr}
-  .counters{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:560px){
   .gov-brand h1{font-size:16px}
@@ -387,10 +336,6 @@ footer button:hover{text-decoration:underline;color:#fff}
   .topnav .wrap{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:0;padding-left:6px;padding-right:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
   .topnav .wrap::-webkit-scrollbar{display:none}
   .topnav-link{min-height:42px;padding:9px 11px;font-size:14px}
-  .topnav-about{padding-right:4px}
-  .topnav-toggle{min-width:42px;padding-left:8px;padding-right:10px;justify-content:center}
-  .topnav-drop{min-width:min(240px,calc(100vw - 16px));max-width:calc(100vw - 16px)}
-  .topnav-drop button,.topnav-drop a{min-height:44px;padding:12px 16px}
   /* Compact header: brand + IT/EN on row 1, full-width search row 2. */
   .gov-head .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;gap:8px 10px;min-height:0;padding:10px 12px}
   .gov-brand{grid-column:1;grid-row:1;gap:8px;min-width:0}
@@ -419,8 +364,6 @@ footer button:hover{text-decoration:underline;color:#fff}
   .foot-legal button,.foot-legal a{display:inline-flex;align-items:center;min-height:40px}
   #to-top{right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));width:44px;height:44px}
   /* Login + forms: full-screen, large touch controls, 16px inputs. */
-  .modal{padding:0;align-items:stretch;justify-content:stretch}
-  .login-box{width:100%;max-width:none;min-height:100dvh;border-radius:0;padding:24px 18px;overflow:auto}
   .field label{font-size:14px}
   .field input,.field select{min-height:48px;padding:11px 12px;font-size:16px}
   .field input[type="file"]{padding:10px 12px}
@@ -439,7 +382,6 @@ footer button:hover{text-decoration:underline;color:#fff}
   .gov-brand h1{font-size:16px}
   .gov-brand p{font-size:11.5px}
   .lang button{padding:6px 8px}
-  .login-box{padding:20px 16px}
 }
 
 @media (max-width:768px){
@@ -482,20 +424,7 @@ footer button:hover{text-decoration:underline;color:#fff}
   .service-card p{font-size:15px;line-height:1.55}
   .service-card a{display:inline-flex;align-items:center;min-height:40px}
   /* Full-screen form/panel overlays. */
-  .admin-view,.page-view{height:100dvh;overscroll-behavior:contain}
-  .admin-view .admin-head .wrap,.page-view .page-head .wrap{padding:12px 14px;align-items:flex-start}
-  .admin-view .admin-head h2,.page-view .page-head h2{font-size:19px}
-  .counters{grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}
-  .counter{padding:12px 8px}
-  .counter b{font-size:23px}
-  .page-view .panel-box{margin:14px 0 24px}
-  .mini-btn{min-height:40px;padding:8px 12px;margin:2px 6px 2px 0}
-  .admin-view input[type="text"]{min-width:0!important}
-  .admin-view .panel-box div[style]{min-width:0!important}
-  #brand-thumb{max-width:100%!important;height:auto!important;max-height:84px;object-fit:contain}
   input[type="range"]{height:44px;accent-color:#0066cc}
-  .admin-view .panel-box:has(#brand-thumb)>div{display:block!important}
-  .admin-view .panel-box:has(#brand-thumb)>div>div{width:100%;margin-bottom:14px}
 }
 @media (max-width:480px){
   .hero{padding:7px 0 8px}
@@ -508,28 +437,15 @@ footer button:hover{text-decoration:underline;color:#fff}
   .updates-photo,.updates-img{height:175px}
   .gal-grid{gap:12px}
   .gal-photo{height:118px}
-  .counters{gap:8px}
 }
 
 </style>
 </head>
 <body>
 <div class="first">
-  <!-- top navigation strip above the header: five options, like the
-       Australian site — Home | Submit CV For All Job | CV History |
-       your information check | About Us (Admin Panel in its dropdown) -->
+  <!-- top navigation strip above the header: only "Home" (v1.4.18) -->
   <nav class="topnav" aria-label="Main navigation"><div class="wrap wide">
     <a class="topnav-link" id="nav-home" href="index.html">Home</a>
-    <button type="button" class="topnav-link" id="nav-submit-cv">Submit CV For All Job</button>
-    <button type="button" class="topnav-link" id="nav-cv-history">CV History</button>
-    <button type="button" class="topnav-link" id="nav-check">your information check</button>
-    <div class="topnav-item" id="nav-about-item">
-      <a class="topnav-link topnav-about" id="nav-about" href="article.html?id=about"><span id="nav-about-label">About Us</span></a>
-      <button type="button" class="topnav-link topnav-toggle" id="nav-about-toggle" aria-expanded="false" aria-haspopup="true" aria-label="Show About Us menu"><span class="chev" aria-hidden="true"></span></button>
-      <div class="topnav-drop">
-        <button type="button" id="about-admin-btn">Admin Panel</button>
-      </div>
-    </div>
   </div></nav>
   <!-- bright blue header: brand left, search / IT-EN right -->
   <header class="gov-head"><div class="wrap wide">
@@ -687,205 +603,14 @@ footer button:hover{text-decoration:underline;color:#fff}
   </div></div>
 </footer>
 
-<!-- Admin login: ONLY a login box -->
-<div class="modal" id="admin-modal" role="dialog" aria-label="Admin login">
-  <div class="login-box">
-    <h2>Admin Panel</h2>
-    <p>Sign in to open the admin panel. Login: username <b>admin</b>, password <b>admin@123</b>.</p>
-    <div class="field"><label for="admin-user">Username</label><input type="text" id="admin-user" placeholder="Username" autocomplete="username"></div>
-    <div class="field"><label for="admin-pass">Password</label><input type="password" id="admin-pass" placeholder="Password" autocomplete="current-password"></div>
-    <p class="login-msg" id="login-msg">Enter a username and a password.</p>
-    <div class="row">
-      <button type="button" class="btn-primary" id="admin-login-btn" style="flex:1">Log in</button>
-      <button type="button" class="btn-ghost" id="admin-cancel-btn">Cancel</button>
-    </div>
-  </div>
-</div>
-
-<!-- Admin panel: SEPARATE fixed overlay view -->
-<div class="admin-view" id="admin-view" role="dialog" aria-label="Admin panel">
-  <div class="admin-head"><div class="wrap">
-    <div><h2>Admin Panel</h2><p>Italian Job Visa — records, CVs and news</p></div>
-    <button type="button" class="btn-ghost" id="admin-back-btn" style="background:#fff">← Back to homepage</button>
-  </div></div>
-  <div class="wrap">
-    <div class="counters">
-      <div class="counter"><b id="count-records">0</b><span>Total records</span></div>
-      <div class="counter"><b id="count-cv">0</b><span>CV records</span></div>
-      <div class="counter"><b>8</b><span>News items</span></div>
-      <div class="counter"><b>4</b><span>Focus items</span></div>
-    </div>
-    <h3>Add / edit record</h3>
-    <div class="panel-box">
-      <div class="form-grid">
-        <div class="field"><label for="rec-name">Full name</label><input type="text" id="rec-name" placeholder="Full name"></div>
-        <div class="field"><label for="rec-passport">Passport / ID number</label><input type="text" id="rec-passport" placeholder="Passport / ID number"></div>
-        <div class="field"><label for="rec-dob">Date of birth</label><input type="date" id="rec-dob"></div>
-        <div class="field"><label for="rec-ref">Application / Reference number</label><input type="text" id="rec-ref" placeholder="Reference number"></div>
-      </div>
-      <div class="form-grid" style="margin-top:12px">
-        <div class="field"><label for="rec-status">Status</label><select id="rec-status"><option>Received</option><option>Under review</option><option>Approved</option><option>Rejected</option></select></div>
-        <div class="field"><label for="rec-photo">Photo</label><input type="file" id="rec-photo" accept="image/*"></div>
-        <div class="field"><label for="rec-cv">CV file</label><input type="file" id="rec-cv" accept=".pdf,.doc,.docx"></div>
-        <div class="field"><label>&nbsp;</label><button type="button" class="btn-primary" id="rec-save-btn" style="width:100%">Save record</button></div>
-      </div>
-      <p class="hint" id="rec-msg">Records are kept in this browser only and are not sent anywhere. Photo and CV files are not uploaded — only the file name is kept.</p>
-    </div>
-    <h3>Records</h3>
-    <div class="panel-box">
-      <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <input type="text" id="rec-filter" placeholder="Filter by name or reference" aria-label="Filter records" style="flex:1;min-width:220px;border:1px solid #999;border-radius:3px;padding:9px 10px;font-size:14px">
-        <button type="button" class="btn-ghost" id="rec-filter-btn">Filter</button>
-        <button type="button" class="btn-ghost" id="rec-show-all-btn">Show all</button>
-      </div>
-      <table>
-        <thead><tr><th>Name</th><th>Passport / ID</th><th>Date of birth</th><th>Reference</th><th>Status</th><th>Files</th><th>Actions</th></tr></thead>
-        <tbody id="rec-body"></tbody>
-      </table>
-    </div>
-    <h3 id="cv-history-head">CV History</h3>
-    <div class="panel-box">
-      <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <input type="text" id="cv-filter" placeholder="Filter by name or reference" aria-label="Filter CV history" style="flex:1;min-width:220px;border:1px solid #999;border-radius:3px;padding:9px 10px;font-size:14px">
-        <button type="button" class="btn-ghost" id="cv-filter-btn">Filter</button>
-        <button type="button" class="btn-ghost" id="cv-show-all-btn">Show all</button>
-      </div>
-      <table>
-        <thead><tr><th>Name</th><th>Reference</th><th>Date</th><th>Status</th><th>CV file</th></tr></thead>
-        <tbody id="cv-body"></tbody>
-      </table>
-      <p class="hint" id="cv-count"></p>
-    </div>
-    <h3>Logo &amp; Site Text</h3>
-    <div class="panel-box">
-      <p class="lead">Change the logo and the text at the top of the site. Upload your own logo image, write your own title and tagline, and set the logo height — a bigger height makes the logo fill more of the blue header (max 180 px — past 92 px the blue header itself grows taller to fit the big logo and the hero below shrinks, so the first screen still fits; on phones the logo stays compact). Leave the title or the tagline empty to hide that line — useful when your logo image already contains the text, like a wide banner logo. If your logo image has its own background colour, set <b>Header background colour</b> below to the same colour — the top bar and header will match your logo, so no rectangle box shows around it. A transparent PNG logo also blends in with no box around it.</p>
-      <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start">
-        <div>
-          <p class="hint" style="margin:0 0 6px">Current logo</p>
-          <div id="brand-thumb-box" style="background:var(--ijv-header-bg,#1a75d2);border-radius:3px;padding:12px;display:inline-block"><img id="brand-thumb" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHoAAAB4CAYAAAA9kebvAAAFaUlEQVR42u2dX0hbVxzHv6nGtQ5TXVPqn0aMdavpbEEJbbWssGxukAf7Z5aN+DBGCxPaPWxa+qCID/rk7F5a8EHZk3EFV9CHS0fWzIdG6wgGGuuizFjMtMoUYqx/MLPZwyqsLkdNvCaX7Pt5Mvd37vF4Pvfce37nhKsq++aTEEjCs49dQNGEoglFE4omFE0omlA0oWhC0RRNEpdkOStbmR3D0tQwgoFZhF6us3fjhGpfEtSaI3gzpwgHjrwjr+jA7w68mHSxlxVA6OU61vzTWPNPI7j4JzQF5+QRvTI7RskK5cWkC+q0w/I8o5emhtmjCmZpalge0cHALHtTwQQDs/KI5sRL+c9splfMowlFE4omFE0omlA0oWhC0YSiKZpQNKFoQtGEoglFE4omFE0omlA0RROKJhRNKJpQNKFoQtGEoglFUzShaELRhKIJRROKJntEsrKbV46Hv1TClBY+6nd2I6PaFn31DY0IVWQJgs/RYWzEtVefLLdb0HleIygbxEDbDZS1b/8rm76/g7qT6vDBRQ9q3/8OrRzR8cN6z4MJYVQNg7F8RxduaZ5aGJ1x/7onkik6EgZ7YH8mDqfrC3F1uzosRShJEwUDGPrZwWd0/JlD86BPHD6Ui8vmrWu4ejYb6aLg9DhaezkZUwQTLR64hK9U06Dkw9NbnH0al49rxHW7+2DnrFspdONHd1AYzSwogUkUPFMCwyHx3WKg18P0Skk0P/ZhVRTM1uH6mfAh0yUd9KLzxoZRP8g8Wlm0P4J9XhTUwvCxNuxxS4FWWKXLZdtiRk/RccKB+6MBYdRwyvzfkaszoyxPcMKyF1LL3J63mqKjoKNzXDwCdbmo0W06diUXBkHx1TE36mPQZoqOKqfuw4Ao00rSoezK64e+NeoEhYNwPZZi0mSKjgoP6vvFOXWxsfJfny6g7Kig4PwoOtpB0YrOqX8YF+fUR4+haePna4UoTg1fbGZ0CB2gaGXj64I0IsipU3UwvdoNqTFmYn/YQgEMPXDErLkUvQvqHaKcemOT4xxMesFw9nnQKsWurckJ1/snimDJ0+JE8TEYdFkwZBxAVtZB7H9jAfcr61DlkzOnHkJ/VX7YbdT040WoMf+FEsFq2MSIY0+XPBNcdDke3hXtX6ci8z0A1h1WtbiA37YtZIPV/RFMZWHWsNOyYa5YQ2bY857D3uaJac8k2K3bB/+iKJYK/anC14406bVbiF7BTv6TV8eDScyEjWhgMgrqHxtFsw8UvZu0p396WRjVn/8MnRU6AFpYvrmF6yfFXwLwT4/v7NYq2WCPUJrL2bXnS54JPxlrlbyCEQYgJQuWhnqEnM3otOSL94YRQL9k2/HF1TESwRLmshfS7dj3S+LNunu70DkW3FUVq+5HuBHBlwDsbcNb7FNvqjtGS57/g/RqDrW3emD3RynZ50JtQ09kt1ZfF+zjOxrO6LdLcemVxMyjfTZ88EUXrOPLEZwUxITThk8uteFuFBOlWrtXvE+9wbwXVisoWl7Zfaj69Gvk10mwOn2Y8AexurapzHoQq/45uJwO1FY3Ir+6G1GPt3Y3XNtcV7Fc8tyMKvvmk9BuK5m23wFRNlwCpWhC0YSiCUUTiiYUTSiaUDShaIomFE0omlA0oWhC0YSiCUUTiiYUTdGEoglFE4omFE0omlA0iQh53mHy+TPF/EGhr35SRDtcRWc5oglFE4omFE0omlA0RUfMuoo9qWDWoJJHtMqfxt5UME9TMuQRnbpgZG8qGCmnVB7RB9VmqP94mz2qQO699S4GDBfle43z4dCXWPBKWNY4EcpYBJJC7OU4PpOfpmRAyinFgOHiP49XOd4zRpheEYomseRv+LR6nrSBiqIAAAAASUVORK5CYII=" alt="Current logo" style="height:56px;width:auto;max-width:320px;display:block"></div>
-        </div>
-        <div style="flex:1;min-width:260px">
-          <div class="form-grid two">
-            <div class="field"><label for="brand-logo-file">Upload a new logo (PNG, JPG, WEBP or GIF, max 2 MB)</label><input type="file" id="brand-logo-file" accept="image/png,image/jpeg,image/webp,image/gif"></div>
-            <div class="field"><label for="brand-title-input">Title text</label><input type="text" id="brand-title-input" placeholder="Italian Job Visa"></div>
-            <div class="field"><label for="brand-tagline-input">Tagline text</label><input type="text" id="brand-tagline-input" placeholder="Work in Italy — visa information and support"></div>
-            <div class="field"><label for="brand-logo-height">Logo height: <span id="brand-logo-height-val">56</span> px</label><input type="range" id="brand-logo-height" min="40" max="180" step="1" value="56" style="padding:0;border:none"></div>
-            <div class="field"><label for="brand-header-colour">Header background colour: <span id="brand-header-colour-val">#1a75d2</span></label><input type="color" id="brand-header-colour" value="#1a75d2" style="height:44px;padding:2px;cursor:pointer"></div>
-          </div>
-          <p class="hint">Match this colour to your logo image background so no rectangle box shows around the logo. It changes the top bar and the header together. Default is #1a75d2.</p>
-          <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
-            <button type="button" class="btn-primary" id="brand-save-btn">Save logo &amp; text</button>
-            <button type="button" class="btn-ghost" id="brand-reset-btn">Reset to default</button>
-          </div>
-        </div>
-      </div>
-      <p class="hint" id="brand-msg">In this preview the change is kept in this browser only and is not sent anywhere. On the live WordPress site the client changes the same logo, title and tagline from Appearance → Customize — no code needed.</p>
-    </div>
-    <h3>Top Bar Options</h3>
-    <div class="panel-box">
-      <p class="lead">Change the five options in the blue bar at the top of the site — Home, Submit CV For All Job, CV History, your information check and About Us — plus the Admin Panel item inside the About Us dropdown. Write your own label for each option, and paste a link if the option should go somewhere else. Leave the link empty to keep the default page or form, and clear the label to hide an option.</p>
-      <div class="form-grid two">
-        <div class="field"><label for="top-home-label">Home — label</label><input type="text" id="top-home-label" placeholder="Home"></div>
-        <div class="field"><label for="top-home-url">Home — link (blank = home page)</label><input type="text" id="top-home-url" placeholder="Leave blank for the default page"></div>
-        <div class="field"><label for="top-submit-label">Submit CV For All Job — label</label><input type="text" id="top-submit-label" placeholder="Submit CV For All Job"></div>
-        <div class="field"><label for="top-submit-url">Submit CV For All Job — link (blank = CV form)</label><input type="text" id="top-submit-url" placeholder="Leave blank for the default page"></div>
-        <div class="field"><label for="top-cv-label">CV History — label</label><input type="text" id="top-cv-label" placeholder="CV History"></div>
-        <div class="field"><label for="top-cv-url">CV History — link (blank = Admin login)</label><input type="text" id="top-cv-url" placeholder="Leave blank for the default page"></div>
-        <div class="field"><label for="top-check-label">your information check — label</label><input type="text" id="top-check-label" placeholder="your information check"></div>
-        <div class="field"><label for="top-check-url">your information check — link (blank = check form)</label><input type="text" id="top-check-url" placeholder="Leave blank for the default page"></div>
-        <div class="field"><label for="top-about-label">About Us — label</label><input type="text" id="top-about-label" placeholder="About Us"></div>
-        <div class="field"><label for="top-about-url">About Us — link (blank = About Us page)</label><input type="text" id="top-about-url" placeholder="Leave blank for the default page"></div>
-        <div class="field"><label for="top-admin-label">Admin Panel (inside the About Us dropdown) — label</label><input type="text" id="top-admin-label" placeholder="Admin Panel"></div>
-        <div class="field"><label for="top-admin-url">Admin Panel — link (blank = Admin login)</label><input type="text" id="top-admin-url" placeholder="Leave blank for the default page"></div>
-      </div>
-      <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
-        <button type="button" class="btn-primary" id="topbar-save-btn">Save top bar options</button>
-        <button type="button" class="btn-ghost" id="topbar-reset-btn">Reset to default</button>
-      </div>
-      <p class="hint" id="topbar-msg">In this preview the change is kept in this browser only and is not sent anywhere. On the live WordPress site the client changes the same options from Appearance → Customize → “Top bar — Home to About Us” — no code needed.</p>
-    </div>
-    <p class="hint" style="margin:18px 0 30px">Admin panel.</p>
-  </div>
-</div>
-
-<!-- Submit CV For All Job: SEPARATE fixed overlay view -->
-<div class="page-view" id="submit-view" role="dialog" aria-label="Submit CV For All Job">
-  <div class="page-head"><div class="wrap">
-    <div><h2>Submit CV For All Job</h2><p>Italian Job Visa — send your CV for work in Italy</p></div>
-    <button type="button" class="btn-ghost" id="submit-back-btn" style="background:#fff">← Back to homepage</button>
-  </div></div>
-  <div class="wrap">
-    <div class="panel-box">
-      <p class="lead">Fill in your details exactly as they are on your passport / ID and attach your CV. When you submit, you will get a reference number — keep it safe, you will need it to check your information.</p>
-      <div class="form-grid two">
-        <div class="field"><label for="cv-name">Full name</label><input type="text" id="cv-name" placeholder="Full name" autocomplete="name"></div>
-        <div class="field"><label for="cv-passport">Passport / ID number</label><input type="text" id="cv-passport" placeholder="Passport / ID number"></div>
-        <div class="field"><label for="cv-dob">Date of birth</label><input type="date" id="cv-dob"></div>
-        <div class="field"><label for="cv-file">CV file (PDF, DOC or DOCX, max 5 MB)</label><input type="file" id="cv-file" accept=".pdf,.doc,.docx"></div>
-      </div>
-      <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
-        <button type="button" class="btn-primary" id="cv-submit-btn">Submit CV</button>
-        <button type="button" class="btn-ghost" id="cv-clear-btn">Clear</button>
-      </div>
-      <div class="check-result" id="cv-result"></div>
-      <p class="hint">All four fields are required. After submitting, your record goes to the admin with status “Under review”. Use your reference number with your name, passport / ID number and date of birth under “your information check” to see your status.</p>
-    </div>
-  </div>
-</div>
-
-<!-- your information check: SEPARATE fixed overlay view -->
-<div class="page-view" id="check-view" role="dialog" aria-label="your information check">
-  <div class="page-head"><div class="wrap">
-    <div><h2>your information check</h2><p>Italian Job Visa — check your application status</p></div>
-    <button type="button" class="btn-ghost" id="check-back-btn" style="background:#fff">← Back to homepage</button>
-  </div></div>
-  <div class="wrap">
-    <div class="panel-box">
-      <p class="lead">Enter all four details exactly as they were given. All four must match — if any one is wrong, no record is shown.</p>
-      <div class="form-grid two">
-        <div class="field"><label for="ck-name">Full name</label><input type="text" id="ck-name" placeholder="Full name" autocomplete="name"></div>
-        <div class="field"><label for="ck-passport">Passport / ID number</label><input type="text" id="ck-passport" placeholder="Passport / ID number"></div>
-        <div class="field"><label for="ck-dob">Date of birth</label><input type="date" id="ck-dob"></div>
-        <div class="field"><label for="ck-ref">Application / Reference number</label><input type="text" id="ck-ref" placeholder="Reference number"></div>
-      </div>
-      <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
-        <button type="button" class="btn-primary" id="check-btn">Check</button>
-        <button type="button" class="btn-ghost" id="check-clear-btn">Clear</button>
-      </div>
-      <div class="check-result" id="check-result"></div>
-      <p class="hint">This search checks the records the admin entered and the CVs submitted on this site.</p>
-    </div>
-  </div>
-</div>
-
 <button type="button" id="to-top" aria-label="Back to top">&uarr;</button>
 <script>
 (function(){
-  /* Client records: kept in this browser only (localStorage), so a CV
-     submitted here is still there for the Admin Panel and for
-     "your information check" after a reload. Nothing is sent anywhere.
-     Only the labelled SAMPLE record exists until real ones are added. */
-  var SAMPLE_RECORD = {name:"Sample Applicant", passport:"SAMPLE001", dob:"1990-01-01", ref:"IJV-SAMPLE-001", status:"Under review", date:"5 December 2026", sample:true, files:"—"};
-  function loadRecords(){
-    try {
-      var raw = window.localStorage.getItem("ijv-records");
-      if (raw){
-        var arr = JSON.parse(raw);
-        if (arr && typeof arr.length === "number"){ return arr; }
-      }
-    } catch(e){}
-    return [JSON.parse(JSON.stringify(SAMPLE_RECORD))];
-  }
-  function saveRecords(){
-    try { window.localStorage.setItem("ijv-records", JSON.stringify(records)); } catch(e){}
-  }
-  var records = loadRecords();
-  var editIndex = -1;
   function $(id){ return document.getElementById(id); }
   function norm(s){ return (s||"").trim().toLowerCase(); }
   function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 
-  /* today's date (used for the hero date and new records) */
+  /* today's date (hero date) */
   var todayStr = "";
   try {
     var d = new Date();
@@ -934,237 +659,6 @@ footer button:hover{text-decoration:underline;color:#fff}
     window.location.href = "article.html?id=" + currentStory;
   });
 
-  /* ---- Top Bar Options: the five options in the blue bar above
-     the search box (Home ... About Us) plus the Admin Panel item
-     in the About Us dropdown. The client edits each label and link
-     in the Admin Panel ("Top Bar Options"); the choice is kept in
-     this browser only (localStorage) and shows on the home page
-     and the article pages. A blank link keeps the default
-     behaviour (home page / form overlay / Admin login / About Us
-     page); a blank label hides the option (hiding About Us also
-     hides its dropdown). In WordPress the same options are changed
-     in Appearance -> Customize -> "Top bar — Home to About Us". ---- */
-  var TOPBAR_DEFAULTS = {
-    home:   { label:"Home", url:"" },
-    submit: { label:"Submit CV For All Job", url:"" },
-    cv:     { label:"CV History", url:"" },
-    check:  { label:"your information check", url:"" },
-    about:  { label:"About Us", url:"" },
-    admin:  { label:"Admin Panel", url:"" }
-  };
-  var TOPBAR_KEYS = ["home","submit","cv","check","about","admin"];
-  function loadTopbar(){
-    var out = {};
-    TOPBAR_KEYS.forEach(function(k){ out[k] = { label:TOPBAR_DEFAULTS[k].label, url:"" }; });
-    try {
-      var raw = window.localStorage.getItem("ijv-topbar");
-      if (raw){
-        var b = JSON.parse(raw);
-        if (b && typeof b === "object"){
-          TOPBAR_KEYS.forEach(function(k){
-            if (b[k] && typeof b[k] === "object"){
-              if (typeof b[k].label === "string"){ out[k].label = b[k].label; }
-              if (typeof b[k].url === "string"){ out[k].url = validUrl(b[k].url); }
-            }
-          });
-        }
-      }
-    } catch(e){}
-    return out;
-  }
-  var topbar = loadTopbar();
-  function applyTopbar(){
-    var home = $("nav-home");
-    home.textContent = topbar.home.label;
-    home.href = topbar.home.url || "index.html";
-    home.style.display = topbar.home.label ? "" : "none";
-    [["nav-submit-cv","submit"],["nav-cv-history","cv"],["nav-check","check"]].forEach(function(pair){
-      var el = $(pair[0]);
-      el.textContent = topbar[pair[1]].label;
-      el.style.display = topbar[pair[1]].label ? "" : "none";
-    });
-    $("nav-about-item").style.display = topbar.about.label ? "" : "none";
-    $("nav-about-label").textContent = topbar.about.label;
-    $("nav-about").href = topbar.about.url || "article.html?id=about";
-    var adminBtn = $("about-admin-btn");
-    adminBtn.textContent = topbar.admin.label;
-    adminBtn.style.display = topbar.admin.label ? "" : "none";
-    $("nav-about-toggle").style.display = topbar.admin.label ? "" : "none";
-    var topWrap = document.querySelector(".topnav .wrap");
-    if (topWrap){
-      var marked = false;
-      Array.prototype.forEach.call(topWrap.children, function(child){
-        var vis = child.style.display !== "none";
-        if (vis && !marked){ child.classList.add("topnav-first"); marked = true; }
-        else { child.classList.remove("topnav-first"); }
-      });
-    }
-    TOPBAR_KEYS.forEach(function(k){
-      var li = $("top-" + k + "-label"), ui = $("top-" + k + "-url");
-      if (li){ li.value = topbar[k].label; }
-      if (ui){ ui.value = topbar[k].url; }
-    });
-  }
-  applyTopbar();
-
-  /* Admin Panel lives inside the About Us dropdown */
-  var afterLoginTarget = null; /* "cv-history" when CV History was tapped */
-  $("about-admin-btn").addEventListener("click", function(){
-    closeTopDrops();
-    if (topbar.admin.url){ window.location.href = topbar.admin.url; return; }
-    afterLoginTarget = null; openLogin();
-  });
-
-  /* ---- top strip options: Submit CV / CV History / your information
-     check. Submit and Check open SEPARATE fixed overlay views (same
-     pattern as the Admin Panel); CV History opens the Admin login and,
-     after login, the panel at the CV History section — CV History is
-     never a public list. ---- */
-  function openPageView(id){
-    $(id).classList.add("open");
-    $(id).scrollTop = 0;
-    window.scrollTo(0,0);
-  }
-  function closePageView(id){
-    $(id).classList.remove("open");
-    window.scrollTo(0,0);
-  }
-  function openSubmit(){ closeTopDrops(); closeSearch(); openPageView("submit-view"); }
-  function openCheck(){ closeTopDrops(); closeSearch(); openPageView("check-view"); }
-  $("nav-submit-cv").addEventListener("click", function(){
-    if (topbar.submit.url){ window.location.href = topbar.submit.url; return; }
-    openSubmit();
-  });
-  $("nav-check").addEventListener("click", function(){
-    if (topbar.check.url){ window.location.href = topbar.check.url; return; }
-    openCheck();
-  });
-  $("nav-cv-history").addEventListener("click", function(){
-    closeTopDrops();
-    if (topbar.cv.url){ window.location.href = topbar.cv.url; return; }
-    afterLoginTarget = "cv-history"; openLogin();
-  });
-  $("submit-back-btn").addEventListener("click", function(){ closePageView("submit-view"); });
-  $("check-back-btn").addEventListener("click", function(){ closePageView("check-view"); });
-  document.addEventListener("keydown", function(ev){
-    if (ev.key !== "Escape"){ return; }
-    if ($("submit-view").classList.contains("open")){ closePageView("submit-view"); }
-    if ($("check-view").classList.contains("open")){ closePageView("check-view"); }
-  });
-
-  /* Auto reference number for a submitted CV: IJV-YYYY-NNNN, continuing
-     from the highest existing number for this year, never colliding. */
-  function nextReference(){
-    var prefix = "IJV-" + new Date().getFullYear() + "-";
-    var max = 0;
-    for (var i=0;i<records.length;i++){
-      var r = records[i].ref || "";
-      if (r.indexOf(prefix) === 0){
-        var n = parseInt(r.slice(prefix.length), 10);
-        if (!isNaN(n) && n > max){ max = n; }
-      }
-    }
-    var num = max + 1, ref = "";
-    do {
-      ref = prefix + ("0000" + num).slice(-4);
-      num++;
-    } while (records.some(function(rec){ return norm(rec.ref) === norm(ref); }));
-    return ref;
-  }
-
-  /* Submit CV For All Job: validate, then save the record into the same
-     store the Admin Panel uses, status "Under review". */
-  $("cv-submit-btn").addEventListener("click", function(){
-    var name = $("cv-name").value.trim(), pass = $("cv-passport").value.trim(), dob = $("cv-dob").value;
-    var file = $("cv-file").files && $("cv-file").files[0] ? $("cv-file").files[0] : null;
-    var box = $("cv-result");
-    function fail(msg){ box.className = "check-result no"; box.textContent = msg; }
-    if (!name || !pass || !dob){ fail("Fill in your full name, passport / ID number and date of birth first."); return; }
-    if (!file){ fail("Attach your CV file (PDF, DOC or DOCX) first."); return; }
-    if (!/\.(pdf|doc|docx)$/i.test(file.name)){ fail("The CV file must be a PDF, DOC or DOCX file."); return; }
-    if (file.size > 5 * 1024 * 1024){ fail("The CV file is too big — the maximum size is 5 MB."); return; }
-    var ref = nextReference();
-    records.push({name:name, passport:pass, dob:dob, ref:ref, status:"Under review", date: todayStr, sample:false, files:"CV: " + file.name});
-    saveRecords();
-    updateCounters();
-    box.className = "check-result ok";
-    box.innerHTML = "Thank you, " + esc(name) + ". Your CV has been submitted.<br>" +
-      "Your reference number is <span class=\"ref-big\">" + esc(ref) + "</span><br>" +
-      "Keep this reference number safe — you will need it with your name, passport / ID number and date of birth under \u201cyour information check\u201d to see your status. Status: Under review.";
-    $("cv-name").value = ""; $("cv-passport").value = ""; $("cv-dob").value = ""; $("cv-file").value = "";
-  });
-  $("cv-clear-btn").addEventListener("click", function(){
-    $("cv-name").value = ""; $("cv-passport").value = ""; $("cv-dob").value = ""; $("cv-file").value = "";
-    var box = $("cv-result"); box.className = "check-result"; box.textContent = "";
-  });
-
-  /* your information check: 4-field exact match (name / passport /
-     reference case-insensitive, date of birth exact). */
-  $("check-btn").addEventListener("click", function(){
-    var name = norm($("ck-name").value), pass = norm($("ck-passport").value),
-        dob = $("ck-dob").value, ref = norm($("ck-ref").value);
-    var box = $("check-result");
-    if (!name || !pass || !dob || !ref){
-      box.className = "check-result no"; box.textContent = "Enter all four details to check.";
-      return;
-    }
-    var found = null;
-    for (var i=0;i<records.length;i++){
-      var r = records[i];
-      if (norm(r.name)===name && norm(r.passport)===pass && r.dob===dob && norm(r.ref)===ref){ found = r; break; }
-    }
-    if (found){
-      box.className = "check-result ok";
-      box.textContent = "Record matched: " + found.name + " — Reference " + found.ref + " — Status: " + found.status + (found.sample ? " (SAMPLE record)" : "") + ".";
-    } else {
-      box.className = "check-result no";
-      box.textContent = "No record matched.";
-    }
-  });
-  $("check-clear-btn").addEventListener("click", function(){
-    $("ck-name").value = ""; $("ck-passport").value = ""; $("ck-dob").value = ""; $("ck-ref").value = "";
-    var box = $("check-result"); box.className = "check-result"; box.textContent = "";
-  });
-  /* top navigation strip: dropdowns (one open at a time; click elsewhere closes) */
-  function closeTopDrops(){
-    document.querySelectorAll(".topnav-item.open").forEach(function(it){
-      it.classList.remove("open");
-      it.querySelector("button.topnav-link").setAttribute("aria-expanded","false");
-    });
-  }
-  function positionDrop(item){
-    var btn = item.querySelector(".topnav-link");
-    var drop = item.querySelector(".topnav-drop");
-    var r = btn.getBoundingClientRect();
-    var w = drop.offsetWidth || 250;
-    var left = Math.min(r.left, window.innerWidth - w - 4);
-    if (left < 4){ left = 4; }
-    drop.style.left = left + "px";
-    drop.style.top = (r.bottom + 1) + "px";
-  }
-  document.querySelectorAll(".topnav-item > button.topnav-link").forEach(function(btn){
-    btn.addEventListener("click", function(ev){
-      ev.stopPropagation();
-      var item = this.parentElement;
-      var wasOpen = item.classList.contains("open");
-      closeTopDrops();
-      if (!wasOpen){
-        item.classList.add("open");
-        this.setAttribute("aria-expanded","true");
-        positionDrop(item);
-      }
-    });
-  });
-  document.addEventListener("click", function(ev){
-    if (!ev.target.closest || !ev.target.closest(".topnav-item")){ closeTopDrops(); }
-  });
-  document.addEventListener("keydown", function(ev){ if (ev.key === "Escape"){ closeTopDrops(); } });
-  window.addEventListener("resize", closeTopDrops);
-  var topnavWrap = document.querySelector(".topnav .wrap");
-  if (topnavWrap){ topnavWrap.addEventListener("scroll", closeTopDrops, {passive:true}); }
-
-
-  /* language switcher (visual only — content is in English) */
   $("lang-it").addEventListener("click", function(){
     $("lang-it").classList.add("active"); $("lang-en").classList.remove("active");
   });
@@ -1173,15 +667,10 @@ footer button:hover{text-decoration:underline;color:#fff}
   });
 
   var seeAllOpen = false;
-var ARTICLE_ENTRIES = [{"id": "featured", "title": "Italy work-visa places for 2026: what applicants need to prepare", "tag": "Featured", "text": "Italy work-visa places for 2026: what applicants need to prepare Featured ROME • ITALY Before you apply for work in Italy, gather the documents employers usually ask for: a valid passport, a written job offer or contract, and proof of where you will stay. Keep a copy of every document you send, and keep the originals safe. Read the contract before you sign it. A real contract names the job, the pay, the working hours, the place of work and the length of the job. If any of these are missing, ask the employer to add them in writing before you go further. Accommodation is checked as part of many applications. Have the address and the name of the person or place providing it ready, and keep any written confirmation with your papers. Apply in the order the application asks for. Do the steps one by one, and do not pay anyone who promises a faster result for an extra fee. This page never asks for payment, and no fee is taken here. If something is unclear, ask before you submit. A short delay to check a document is better than a refusal because a paper was missing or wrong."}, {"id": "seasonal", "title": "Seasonal work: the documents to prepare before you apply", "tag": "Seasonal Work", "text": "Seasonal work: the documents to prepare before you apply Seasonal Work SEASONAL WORK • ITALY Seasonal work in Italy is usually farm work in harvest time, or hotel and restaurant work in the tourist season. The job lasts for one season, and the contract should say when it starts and when it ends. Prepare your passport first, and check that it stays valid for the whole season. Then get the written contract from the employer, with the job, the pay, the hours and the place of work written in it. You will also need proof of accommodation for your stay. Ask the employer or the place you will stay for written confirmation, and keep it with your application papers. Keep copies of everything you submit. If a paper is lost or a question comes up later, a copy is the fastest way to answer it. Do not travel before your papers are ready. Waiting for a missing document is slower and more costly than preparing it at home."}, {"id": "fees", "title": "Visa fees 2026: charges and payment steps, explained", "tag": "Visa Fees", "text": "Visa fees 2026: charges and payment steps, explained Visa Fees VISA FEES • 2026 A work-visa application has official charges. The amount can change, so check the current fee list before you pay anything, and pay only through the official payment step named in the application. Keep the payment receipt with your papers. It is your proof that the charge was paid, and you may be asked to show it later. No one on this page asks you to pay. If someone asks for an extra fee to speed up your application, or asks you to pay to a personal account, stop and check before you send any money. Fees are separate from travel and living costs. Plan for the ticket, the first weeks of stay and the documents themselves, so a small cost does not stop your application halfway. If a fee changes after you applied, the change is shown in the official fee list. Do not rely on an old amount quoted by someone else."}, {"id": "regions-hiring", "title": "Work in Italy: regions hiring in agriculture and hospitality", "tag": "Regions", "text": "Work in Italy: regions hiring in agriculture and hospitality Regions REGIONS • ITALY Farm work is spread across the country, and the season depends on the crop. Harvest work comes in waves through the year, so the right time to apply depends on the region and the crop. Hotels and restaurants hire most before the tourist season. Seaside and city hotels, restaurants and cafes look for staff ahead of the busy months, not during them. The north, the centre and the south of Italy hire for different work. The north has more factory and logistics work, the centre has tourism and care work, and the south has more farm work in season. Choose the region by the job, not by the name. A real offer with a written contract matters more than a popular place with no job behind it. Before you choose, check the travel and the place to stay. A job far from affordable accommodation costs more than it pays."}, {"id": "study", "title": "Study and work: how a study stay can lead to work in Italy", "tag": "Study", "text": "Study and work: how a study stay can lead to work in Italy Study STUDY • ITALY A study stay in Italy lets you study first and work within the limits set for students. The limits cover how much you may work while you study, so read them before you take a job. Choose a course that fits the work you want later. A course with a clear skill — in care, hospitality, agriculture or a trade — is easier to turn into a job than a course with no link to work. Keep your study papers in order while you study. Attendance, results and the place you live can all be asked about when you later apply for work. After graduation there is a step to move from study to work. It needs a job offer and the same kind of papers as a work application, so start preparing before the course ends. Do not stop studying to work full time. Losing the study stay can close the path to work, and it is hard to open again."}, {"id": "labour", "title": "Labour mobility: what a valid work contract must contain", "tag": "Labour Mobility", "text": "Labour mobility: what a valid work contract must contain Labour Mobility CONTRACT • ITALY A valid work contract names the worker and the employer, the job, the place of work, the pay, the working hours and the length of the job. If any of these are missing, the contract is not complete. Pay must be written as a clear amount, with how often it is paid. Hours must be written as a number per week or per day. Vague promises such as good pay or long hours are not a contract. Accommodation, if the employer provides it, must be written in the contract or in a separate written note. The address and the cost, if any, should be clear before you travel. Keep a signed copy of the contract. Do not give away your only copy, and do not sign a blank paper or a paper you cannot read. If the job on arrival is different from the contract, keep the contract and ask for the change in writing. A written contract is your record of what was agreed."}, {"id": "snapshot", "title": "Italy at a glance: work, regions and seasons", "tag": "Snapshot", "text": "Italy at a glance: work, regions and seasons Snapshot ITALY • AT A GLANCE Work in Italy follows the seasons. Farm work comes with the harvest, hotel and restaurant work comes with the tourist season, and factory and logistics work runs through the year. The regions hire for different work. The north has more industry and logistics, the centre has tourism and care, and the south has more farm work in season. The best region is the one with a real job offer. Apply before the season starts, not during it. Employers choose staff ahead of the busy months, and late applications miss the places that were already filled. A short stay can lead to a longer one, but only with a new contract and the right papers. Plan each stay on its own, and keep every document from the last one. Start with the job, then the papers, then the travel. A place to work, a written contract and a place to stay come before the ticket."}, {"id": "careers", "title": "Careers in Italy: agriculture, hospitality and care", "tag": "Careers", "text": "Careers in Italy: agriculture, hospitality and care Careers CAREERS • ITALY Agriculture is the largest seasonal employer in Italy. Harvest and farm work need fit workers, and the season is short, so employers hire in groups and early. Hospitality covers hotels, restaurants and tourism. These jobs need people who can work with guests, and a second language helps, but the contract matters more than the language. Care work is home care and support work. It needs patience and trust, and the family or agency should give a written agreement with the hours, the pay and the duties. Each area asks for different skills, but all three ask for the same papers: a passport, a written contract and proof of where you will stay. Choose the area you can do well, not the one that sounds best. A steady job in one area is better than a short job in another."}, {"id": "travel", "title": "Travel advice: before you fly to Italy", "tag": "Travel Advice", "text": "Travel advice: before you fly to Italy Travel Advice TRAVEL • ITALY Before you fly, check the documents you must carry: your passport, your visa or permit, the contract, the accommodation confirmation and the ticket. Keep them together in your hand luggage, not in a checked bag. At arrival you may be asked about the reason for your visit, the place you will stay and the job. Answer with the papers in your hand, not from memory. The first week is for settling in: register where you live if asked, meet the employer, and check the place of work and the hours against the contract. Keep copies of your papers in a second place, away from the originals. A phone copy is useful, but a paper copy works even when the phone does not. If a paper is lost, report it at once and use your copies to replace it. Waiting makes every step slower."}, {"id": "privacy", "title": "Privacy and Cookies Policy", "tag": "Legal", "text": "Privacy and Cookies Policy Legal PRIVACY • ITALIAN JOB VISA We collect only the details you give us when you contact us or apply: your name, your contact details and the documents for your application. We use those details only to prepare and follow your application. We do not sell them, and we do not share them with anyone except the people who need them for your application. This site uses only the cookies it needs to work. You can ask us at any time to show, correct or delete the details we hold about you."}, {"id": "legal", "title": "Legal notice", "tag": "Legal", "text": "Legal notice Legal LEGAL • ITALIAN JOB VISA Italian Job Visa is a private visa consultancy. It is not affiliated with the Government of Italy. The information on this site is general guidance about work visas for Italy. It is not legal advice, and a visa is granted only by the Italian authorities. Fees and requirements can change. Always check the current rules before you apply."}, {"id": "accessibility", "title": "Accessibility statement", "tag": "Legal", "text": "Accessibility statement Legal ACCESSIBILITY • ITALIAN JOB VISA We want everyone to be able to use this site. Text can be enlarged in your browser, and the site works with a keyboard alone. If you find a page hard to use, contact us and tell us what happened. We will help you and fix the page."}, {"id": "work-in-italy", "title": "Work in Italy: how to find a job and apply", "tag": "Work in Italy", "text": "Work in Italy: how to find a job and apply Work in Italy ROME • ITALY Work in Italy starts with a real job offer. Employers in farming, hotels and restaurants, care work, factories and logistics hire workers from outside Italy, and the offer must come in writing before anything else moves. The written contract is the centre of the application. It names the job, the pay, the hours, the place of work and the length of the job. Read it fully before you sign, and ask for anything missing to be added in writing. Jobs are spread across the regions. The north has more factory and logistics work, the centre has tourism and care, and the south has more farm work in season. Choose by the job and the contract, not by the name of the place. Apply before the season starts. Employers choose staff ahead of the busy months, and the places fill early. A late application often finds the jobs already taken. Prepare the papers in the order the application asks for: passport, contract, proof of where you will stay. Keep a copy of every paper you send, and do not pay anyone who promises a faster result for an extra fee."}, {"id": "visa-types", "title": "Visa types for Italy: seasonal, work, study and family", "tag": "Visa Types", "text": "Visa types for Italy: seasonal, work, study and family Visa Types VISAS • ITALY Italy has different visa types for different reasons to come. The main ones for workers are the seasonal work visa, the work visa, the study visa and the family visa. Each one asks for its own papers. The seasonal work visa is for a job that lasts one season — farm work at harvest time, or hotel and restaurant work in the tourist season. The contract must say when the job starts and when it ends. The work visa is for a longer job with a written contract. The employer offers the job first, and the application follows the offer. The contract must name the pay, the hours and the place of work. The study visa is for a course in Italy. It lets you study and work within the limits set for students. A course with a clear skill is easier to turn into a job later. The family visa is for joining a family member who already lives in Italy. It needs proof of the family link and of where you will stay. Check the current rules for each type before you apply, because requirements can change."}, {"id": "news", "title": "News and Press Releases", "tag": "News and Press Releases", "text": "News and Press Releases News and Press Releases NEWS • ITALY This page brings together the latest news about work and visas for Italy: new places for 2026, seasonal work, fees, regions hiring, study and labour rules. Italy work-visa places for 2026: what applicants need to prepare. Before you apply, check the documents employers ask for, the contract and accommodation checks, and the steps of the application itself. Seasonal work: the documents to prepare before you apply. Passport, contract, accommodation and the checks employers ask for — in one place, in plain language. Visa fees 2026: charges and payment steps, explained. Official charges and the payment steps, with no extra fee taken here. Work in Italy: regions hiring in agriculture and hospitality. Where work is seasonal, which regions hire most, and when to apply. New items appear at the top of the Latest News section on the home page."}, {"id": "galleries", "title": "Video and Photo Galleries", "tag": "Galleries", "text": "Video and Photo Galleries Galleries GALLERIES • ITALY This page holds the photos and videos of Italy that belong to this site: Rome and the Italian regions, workplaces, and the seasons of farm and hotel work. The first photo is Rome, Italy — the city where applications are decided and where many workers arrive first. More photos will be added here as they are supplied. Photos and videos on this page are for information only. They show places and work in Italy; they are not part of any application and no fee is charged to view them. If you have a photo of your own workplace or region in Italy that you would like to share here, contact us and we will add it with your name. The seven items below open their own pages: seasonal work, study, work visas, fees and the regions hiring."}, {"id": "focus", "title": "Focus: the four things to get right before you apply", "tag": "Focus", "text": "Focus: the four things to get right before you apply Focus FOCUS • ITALY Four things decide most applications: a real job offer, a written contract, proof of where you will stay, and papers in the right order. This page gathers them in one place. A real job offer comes from a named employer, in writing, with the job, the pay and the hours. An offer with no employer name and no written terms is not an offer. The contract must name the job, the pay, the hours, the place of work and the length of the job. Read it before you sign, and keep a signed copy. Proof of where you will stay is part of many applications. Have the address and written confirmation ready before you submit. Do the steps in order, keep copies of everything, and do not pay anyone who promises a faster result for an extra fee. A short delay to check a document is better than a refusal for a missing paper."}, {"id": "about", "title": "About Us", "tag": "About", "text": "About Us About ROME • ITALY Italian Job Visa is a private visa consultancy. Work in Italy — visa information and support. Italian Job Visa is a private visa consultancy. It is not affiliated with the Government of Italy. This site brings together information about four visa types: the Seasonal Work Visa, the Work Visa, the Study Visa and the Family Visa. The information on this site is general guidance about work visas for Italy. It is not legal advice, and a visa is granted only by the Italian authorities. The contact phone, email and address on this site are left for the site administrator to fill in."}, {"id": "regions", "title": "Regions of Italy: where the work is", "tag": "Regions", "text": "Regions of Italy: where the work is Regions REGIONS • ITALY The north of Italy has the most factory, warehouse and logistics work. Jobs there run through the year, and the pay and hours are set by written contracts. The centre has tourism, hotels and care work. Rome and Florence draw visitors all year, and the care sector needs steady workers in towns and cities. The south has the most farm work in season. Harvest work is short and intense, and employers hire ahead of the season, so apply early. Each region has its own seasons and costs. A higher wage in one place can be cancelled by higher rent, so compare the whole picture before you choose. Wherever you go, the papers are the same: a passport, a written contract and proof of where you will stay."}];
-  /* ---- site search: every public page + home-page section item.
-     Client records are NOT in this search — they are found only
-     through Check Your Information (4-field exact match) and
-     inside the logged-in Admin Panel. ---- */
+var ARTICLE_ENTRIES = [{"id": "featured", "title": "Italy work-visa places for 2026: what applicants need to prepare", "tag": "Featured", "text": "Italy work-visa places for 2026: what applicants need to prepare Featured ROME • ITALY Before you apply for work in Italy, gather the documents employers usually ask for: a valid passport, a written job offer or contract, and proof of where you will stay. Keep a copy of every document you send, and keep the originals safe. Read the contract before you sign it. A real contract names the job, the pay, the working hours, the place of work and the length of the job. If any of these are missing, ask the employer to add them in writing before you go further. Accommodation is checked as part of many applications. Have the address and the name of the person or place providing it ready, and keep any written confirmation with your papers. Apply in the order the application asks for. Do the steps one by one, and do not pay anyone who promises a faster result for an extra fee. This page never asks for payment, and no fee is taken here. If something is unclear, ask before you submit. A short delay to check a document is better than a refusal because a paper was missing or wrong."}, {"id": "seasonal", "title": "Seasonal work: the documents to prepare before you apply", "tag": "Seasonal Work", "text": "Seasonal work: the documents to prepare before you apply Seasonal Work SEASONAL WORK • ITALY Seasonal work in Italy is usually farm work in harvest time, or hotel and restaurant work in the tourist season. The job lasts for one season, and the contract should say when it starts and when it ends. Prepare your passport first, and check that it stays valid for the whole season. Then get the written contract from the employer, with the job, the pay, the hours and the place of work written in it. You will also need proof of accommodation for your stay. Ask the employer or the place you will stay for written confirmation, and keep it with your application papers. Keep copies of everything you submit. If a paper is lost or a question comes up later, a copy is the fastest way to answer it. Do not travel before your papers are ready. Waiting for a missing document is slower and more costly than preparing it at home."}, {"id": "fees", "title": "Visa fees 2026: charges and payment steps, explained", "tag": "Visa Fees", "text": "Visa fees 2026: charges and payment steps, explained Visa Fees VISA FEES • 2026 A work-visa application has official charges. The amount can change, so check the current fee list before you pay anything, and pay only through the official payment step named in the application. Keep the payment receipt with your papers. It is your proof that the charge was paid, and you may be asked to show it later. No one on this page asks you to pay. If someone asks for an extra fee to speed up your application, or asks you to pay to a personal account, stop and check before you send any money. Fees are separate from travel and living costs. Plan for the ticket, the first weeks of stay and the documents themselves, so a small cost does not stop your application halfway. If a fee changes after you applied, the change is shown in the official fee list. Do not rely on an old amount quoted by someone else."}, {"id": "regions-hiring", "title": "Work in Italy: regions hiring in agriculture and hospitality", "tag": "Regions", "text": "Work in Italy: regions hiring in agriculture and hospitality Regions REGIONS • ITALY Farm work is spread across the country, and the season depends on the crop. Harvest work comes in waves through the year, so the right time to apply depends on the region and the crop. Hotels and restaurants hire most before the tourist season. Seaside and city hotels, restaurants and cafes look for staff ahead of the busy months, not during them. The north, the centre and the south of Italy hire for different work. The north has more factory and logistics work, the centre has tourism and care work, and the south has more farm work in season. Choose the region by the job, not by the name. A real offer with a written contract matters more than a popular place with no job behind it. Before you choose, check the travel and the place to stay. A job far from affordable accommodation costs more than it pays."}, {"id": "study", "title": "Study and work: how a study stay can lead to work in Italy", "tag": "Study", "text": "Study and work: how a study stay can lead to work in Italy Study STUDY • ITALY A study stay in Italy lets you study first and work within the limits set for students. The limits cover how much you may work while you study, so read them before you take a job. Choose a course that fits the work you want later. A course with a clear skill — in care, hospitality, agriculture or a trade — is easier to turn into a job than a course with no link to work. Keep your study papers in order while you study. Attendance, results and the place you live can all be asked about when you later apply for work. After graduation there is a step to move from study to work. It needs a job offer and the same kind of papers as a work application, so start preparing before the course ends. Do not stop studying to work full time. Losing the study stay can close the path to work, and it is hard to open again."}, {"id": "labour", "title": "Labour mobility: what a valid work contract must contain", "tag": "Labour Mobility", "text": "Labour mobility: what a valid work contract must contain Labour Mobility CONTRACT • ITALY A valid work contract names the worker and the employer, the job, the place of work, the pay, the working hours and the length of the job. If any of these are missing, the contract is not complete. Pay must be written as a clear amount, with how often it is paid. Hours must be written as a number per week or per day. Vague promises such as good pay or long hours are not a contract. Accommodation, if the employer provides it, must be written in the contract or in a separate written note. The address and the cost, if any, should be clear before you travel. Keep a signed copy of the contract. Do not give away your only copy, and do not sign a blank paper or a paper you cannot read. If the job on arrival is different from the contract, keep the contract and ask for the change in writing. A written contract is your record of what was agreed."}, {"id": "snapshot", "title": "Italy at a glance: work, regions and seasons", "tag": "Snapshot", "text": "Italy at a glance: work, regions and seasons Snapshot ITALY • AT A GLANCE Work in Italy follows the seasons. Farm work comes with the harvest, hotel and restaurant work comes with the tourist season, and factory and logistics work runs through the year. The regions hire for different work. The north has more industry and logistics, the centre has tourism and care, and the south has more farm work in season. The best region is the one with a real job offer. Apply before the season starts, not during it. Employers choose staff ahead of the busy months, and late applications miss the places that were already filled. A short stay can lead to a longer one, but only with a new contract and the right papers. Plan each stay on its own, and keep every document from the last one. Start with the job, then the papers, then the travel. A place to work, a written contract and a place to stay come before the ticket."}, {"id": "careers", "title": "Careers in Italy: agriculture, hospitality and care", "tag": "Careers", "text": "Careers in Italy: agriculture, hospitality and care Careers CAREERS • ITALY Agriculture is the largest seasonal employer in Italy. Harvest and farm work need fit workers, and the season is short, so employers hire in groups and early. Hospitality covers hotels, restaurants and tourism. These jobs need people who can work with guests, and a second language helps, but the contract matters more than the language. Care work is home care and support work. It needs patience and trust, and the family or agency should give a written agreement with the hours, the pay and the duties. Each area asks for different skills, but all three ask for the same papers: a passport, a written contract and proof of where you will stay. Choose the area you can do well, not the one that sounds best. A steady job in one area is better than a short job in another."}, {"id": "travel", "title": "Travel advice: before you fly to Italy", "tag": "Travel Advice", "text": "Travel advice: before you fly to Italy Travel Advice TRAVEL • ITALY Before you fly, check the documents you must carry: your passport, your visa or permit, the contract, the accommodation confirmation and the ticket. Keep them together in your hand luggage, not in a checked bag. At arrival you may be asked about the reason for your visit, the place you will stay and the job. Answer with the papers in your hand, not from memory. The first week is for settling in: register where you live if asked, meet the employer, and check the place of work and the hours against the contract. Keep copies of your papers in a second place, away from the originals. A phone copy is useful, but a paper copy works even when the phone does not. If a paper is lost, report it at once and use your copies to replace it. Waiting makes every step slower."}, {"id": "privacy", "title": "Privacy and Cookies Policy", "tag": "Legal", "text": "Privacy and Cookies Policy Legal PRIVACY • ITALIAN JOB VISA We collect only the details you give us when you contact us or apply: your name, your contact details and the documents for your application. We use those details only to prepare and follow your application. We do not sell them, and we do not share them with anyone except the people who need them for your application. This site uses only the cookies it needs to work. You can ask us at any time to show, correct or delete the details we hold about you."}, {"id": "legal", "title": "Legal notice", "tag": "Legal", "text": "Legal notice Legal LEGAL • ITALIAN JOB VISA Italian Job Visa is a private visa consultancy. It is not affiliated with the Government of Italy. The information on this site is general guidance about work visas for Italy. It is not legal advice, and a visa is granted only by the Italian authorities. Fees and requirements can change. Always check the current rules before you apply."}, {"id": "accessibility", "title": "Accessibility statement", "tag": "Legal", "text": "Accessibility statement Legal ACCESSIBILITY • ITALIAN JOB VISA We want everyone to be able to use this site. Text can be enlarged in your browser, and the site works with a keyboard alone. If you find a page hard to use, contact us and tell us what happened. We will help you and fix the page."}, {"id": "work-in-italy", "title": "Work in Italy: how to find a job and apply", "tag": "Work in Italy", "text": "Work in Italy: how to find a job and apply Work in Italy ROME • ITALY Work in Italy starts with a real job offer. Employers in farming, hotels and restaurants, care work, factories and logistics hire workers from outside Italy, and the offer must come in writing before anything else moves. The written contract is the centre of the application. It names the job, the pay, the hours, the place of work and the length of the job. Read it fully before you sign, and ask for anything missing to be added in writing. Jobs are spread across the regions. The north has more factory and logistics work, the centre has tourism and care, and the south has more farm work in season. Choose by the job and the contract, not by the name of the place. Apply before the season starts. Employers choose staff ahead of the busy months, and the places fill early. A late application often finds the jobs already taken. Prepare the papers in the order the application asks for: passport, contract, proof of where you will stay. Keep a copy of every paper you send, and do not pay anyone who promises a faster result for an extra fee."}, {"id": "visa-types", "title": "Visa types for Italy: seasonal, work, study and family", "tag": "Visa Types", "text": "Visa types for Italy: seasonal, work, study and family Visa Types VISAS • ITALY Italy has different visa types for different reasons to come. The main ones for workers are the seasonal work visa, the work visa, the study visa and the family visa. Each one asks for its own papers. The seasonal work visa is for a job that lasts one season — farm work at harvest time, or hotel and restaurant work in the tourist season. The contract must say when the job starts and when it ends. The work visa is for a longer job with a written contract. The employer offers the job first, and the application follows the offer. The contract must name the pay, the hours and the place of work. The study visa is for a course in Italy. It lets you study and work within the limits set for students. A course with a clear skill is easier to turn into a job later. The family visa is for joining a family member who already lives in Italy. It needs proof of the family link and of where you will stay. Check the current rules for each type before you apply, because requirements can change."}, {"id": "news", "title": "News and Press Releases", "tag": "News and Press Releases", "text": "News and Press Releases News and Press Releases NEWS • ITALY This page brings together the latest news about work and visas for Italy: new places for 2026, seasonal work, fees, regions hiring, study and labour rules. Italy work-visa places for 2026: what applicants need to prepare. Before you apply, check the documents employers ask for, the contract and accommodation checks, and the steps of the application itself. Seasonal work: the documents to prepare before you apply. Passport, contract, accommodation and the checks employers ask for — in one place, in plain language. Visa fees 2026: charges and payment steps, explained. Official charges and the payment steps, with no extra fee taken here. Work in Italy: regions hiring in agriculture and hospitality. Where work is seasonal, which regions hire most, and when to apply. New items appear at the top of the Latest News section on the home page."}, {"id": "galleries", "title": "Video and Photo Galleries", "tag": "Galleries", "text": "Video and Photo Galleries Galleries GALLERIES • ITALY This page holds the photos and videos of Italy that belong to this site: Rome and the Italian regions, workplaces, and the seasons of farm and hotel work. The first photo is Rome, Italy — the city where applications are decided and where many workers arrive first. More photos will be added here as they are supplied. Photos and videos on this page are for information only. They show places and work in Italy; they are not part of any application and no fee is charged to view them. If you have a photo of your own workplace or region in Italy that you would like to share here, contact us and we will add it with your name. The seven items below open their own pages: seasonal work, study, work visas, fees and the regions hiring."}, {"id": "focus", "title": "Focus: the four things to get right before you apply", "tag": "Focus", "text": "Focus: the four things to get right before you apply Focus FOCUS • ITALY Four things decide most applications: a real job offer, a written contract, proof of where you will stay, and papers in the right order. This page gathers them in one place. A real job offer comes from a named employer, in writing, with the job, the pay and the hours. An offer with no employer name and no written terms is not an offer. The contract must name the job, the pay, the hours, the place of work and the length of the job. Read it before you sign, and keep a signed copy. Proof of where you will stay is part of many applications. Have the address and written confirmation ready before you submit. Do the steps in order, keep copies of everything, and do not pay anyone who promises a faster result for an extra fee. A short delay to check a document is better than a refusal for a missing paper."}, {"id": "regions", "title": "Regions of Italy: where the work is", "tag": "Regions", "text": "Regions of Italy: where the work is Regions REGIONS • ITALY The north of Italy has the most factory, warehouse and logistics work. Jobs there run through the year, and the pay and hours are set by written contracts. The centre has tourism, hotels and care work. Rome and Florence draw visitors all year, and the care sector needs steady workers in towns and cities. The south has the most farm work in season. Harvest work is short and intense, and employers hire ahead of the season, so apply early. Each region has its own seasons and costs. A higher wage in one place can be cancelled by higher rent, so compare the whole picture before you choose. Wherever you go, the papers are the same: a passport, a written contract and proof of where you will stay."}];
+  /* ---- site search: every public page + home-page section item. ---- */
   function searchNorm(s){ return (s||"").trim().toLowerCase(); }
   var SECTION_ENTRIES = [
-    {id:"submit-cv", title:"Submit CV For All Job", tag:"CV", text:"Submit CV For All Job send your CV apply for a job work in Italy", view:"submit"},
-    {id:"check", title:"your information check", tag:"Check", text:"your information check check your information application status reference number", view:"check"},
     {id:"seasonal", title:"Seasonal Work Visa", tag:"Visa Services", text:"Seasonal Work Visa fixed-season work with a contract"},
     {id:"featured", title:"Work Visa", tag:"Visa Services", text:"Work Visa longer-term employment in Italy"},
     {id:"study", title:"Study Visa", tag:"Visa Services", text:"Study Visa study in Italy with limited work"},
@@ -1193,7 +682,6 @@ var ARTICLE_ENTRIES = [{"id": "featured", "title": "Italy work-visa places for 2
     {id:"news", title:"Updates", tag:"News", text:"Updates latest updates"},
     {id:"visa-types", title:"Visa Services", tag:"Services", text:"Visa Services seasonal work study family visa types"},
     {id:"work-in-italy", title:"Work in Italy", tag:"Work in Italy", text:"Work in Italy how to find a job and apply"},
-    {id:"about", title:"About Us", tag:"About", text:"About Us Italian Job Visa private visa consultancy"},
     {id:"regions-hiring", title:"Rome and Italian regions", tag:"Galleries", text:"Rome and Italian regions photo"}
   ];
   var SEARCH_INDEX = ARTICLE_ENTRIES.concat(SECTION_ENTRIES);
@@ -1277,134 +765,6 @@ var ARTICLE_ENTRIES = [{"id": "featured", "title": "Italy work-visa places for 2
   document.querySelectorAll(".gal-item").forEach(function(b){ b.addEventListener("click", function(){ var id=b.getAttribute("data-article"); if (id){ window.location.href="article.html?id="+id; } }); });
   $("gal-see-all").addEventListener("click", function(){ window.location.href="article.html?id=galleries"; });
 
-  /* Admin Panel: login box ONLY, then a separate overlay view */
-  function openLogin(){
-    $("admin-user").value=""; $("admin-pass").value="";
-    $("login-msg").style.display="none";
-    $("admin-modal").classList.add("open");
-    $("admin-user").focus();
-  }
-  function closeLogin(){ $("admin-modal").classList.remove("open"); }
-  $("admin-cancel-btn").addEventListener("click", function(){ afterLoginTarget = null; closeLogin(); });
-  $("admin-modal").addEventListener("click", function(ev){ if (ev.target === $("admin-modal")){ afterLoginTarget = null; closeLogin(); } });
-  $("admin-login-btn").addEventListener("click", function(){
-    var u = $("admin-user").value.trim(), p = $("admin-pass").value;
-    if (u !== "admin" || p !== "admin@123"){ $("login-msg").textContent = "Wrong username or password."; $("login-msg").style.display="block"; return; }
-    closeLogin();
-    renderRecords("");
-    renderCVHistory("");
-    updateCounters();
-    $("admin-view").classList.add("open");
-    window.scrollTo(0,0);
-    if (afterLoginTarget === "cv-history"){
-      /* CV History was tapped: open the panel at the CV History section */
-      var av = $("admin-view"), head = $("cv-history-head");
-      av.scrollTop = Math.max(0, head.offsetTop - 16);
-    } else {
-      $("admin-view").scrollTop = 0;
-    }
-    afterLoginTarget = null;
-  });
-  $("admin-back-btn").addEventListener("click", function(){
-    $("admin-view").classList.remove("open");
-    window.scrollTo(0,0);
-  });
-
-  function updateCounters(){
-    $("count-records").textContent = records.length;
-    $("count-cv").textContent = records.length;
-  }
-  function fileNames(){
-    var parts = [];
-    var ph = $("rec-photo").files && $("rec-photo").files[0] ? $("rec-photo").files[0].name : "";
-    var cv = $("rec-cv").files && $("rec-cv").files[0] ? $("rec-cv").files[0].name : "";
-    if (ph){ parts.push("Photo: " + ph); }
-    if (cv){ parts.push("CV: " + cv); }
-    return parts.length ? parts.join(" / ") : "—";
-  }
-  function renderRecords(filter){
-    var q = norm(filter||"");
-    var body = $("rec-body"); body.innerHTML = "";
-    for (var i=0;i<records.length;i++){
-      (function(r, idx){
-        if (q && norm(r.name).indexOf(q)===-1 && norm(r.ref).indexOf(q)===-1){ return; }
-        var tr = document.createElement("tr");
-        var td1 = document.createElement("td"); td1.innerHTML = esc(r.name) + (r.sample ? ' <span class="sample-tag">SAMPLE</span>' : "");
-        var td2 = document.createElement("td"); td2.textContent = r.passport;
-        var td3 = document.createElement("td"); td3.textContent = r.dob;
-        var td4 = document.createElement("td"); td4.textContent = r.ref;
-        var td5 = document.createElement("td"); td5.textContent = r.status;
-        var td6 = document.createElement("td"); td6.textContent = r.files || "—";
-        var td7 = document.createElement("td");
-        var eb = document.createElement("button"); eb.type="button"; eb.className="mini-btn"; eb.textContent="Edit";
-        eb.addEventListener("click", function(){
-          editIndex = idx;
-          $("rec-name").value=r.name; $("rec-passport").value=r.passport; $("rec-dob").value=r.dob; $("rec-ref").value=r.ref; $("rec-status").value=r.status;
-          $("rec-msg").textContent = "Editing: " + r.name + ". Change the fields and press Save record.";
-          window.scrollTo({top:0, behavior:"smooth"});
-        });
-        var db = document.createElement("button"); db.type="button"; db.className="mini-btn danger"; db.textContent="Delete";
-        db.addEventListener("click", function(){
-          records.splice(idx,1); editIndex=-1;
-          saveRecords();
-          renderRecords($("rec-filter").value); renderCVHistory($("cv-filter").value); updateCounters();
-          $("rec-msg").textContent = "Record deleted.";
-        });
-        td7.appendChild(eb); td7.appendChild(db);
-        tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3); tr.appendChild(td4); tr.appendChild(td5); tr.appendChild(td6); tr.appendChild(td7);
-        body.appendChild(tr);
-      })(records[i], i);
-    }
-  }
-  $("rec-filter-btn").addEventListener("click", function(){ renderRecords($("rec-filter").value); });
-  $("rec-show-all-btn").addEventListener("click", function(){ $("rec-filter").value=""; renderRecords(""); });
-  /* CV History inside the Admin Panel: the same records, with
-     name/reference filter — like the Australian site's CV History.
-     No new records are invented; only the labelled SAMPLE record
-     exists until the admin adds real ones. */
-  function cvFileOf(r){
-    var parts = (r.files || "").split(" / ");
-    for (var i=0;i<parts.length;i++){ if (parts[i].indexOf("CV: ")===0){ return parts[i].slice(4); } }
-    return "\u2014";
-  }
-  function renderCVHistory(filter){
-    var q = norm(filter||"");
-    var body = $("cv-body"); body.innerHTML = "";
-    var shown = 0;
-    for (var i=0;i<records.length;i++){
-      var r = records[i];
-      if (q && norm(r.name).indexOf(q)===-1 && norm(r.ref).indexOf(q)===-1){ continue; }
-      shown++;
-      var tr = document.createElement("tr");
-      var td1 = document.createElement("td"); td1.innerHTML = esc(r.name) + (r.sample ? ' <span class="sample-tag">SAMPLE</span>' : "");
-      var td2 = document.createElement("td"); td2.textContent = r.ref;
-      var td3 = document.createElement("td"); td3.textContent = r.date || "\u2014";
-      var td4 = document.createElement("td"); td4.textContent = r.status;
-      var td5 = document.createElement("td"); td5.textContent = cvFileOf(r);
-      tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3); tr.appendChild(td4); tr.appendChild(td5);
-      body.appendChild(tr);
-    }
-    $("cv-count").textContent = shown + " CV record" + (shown===1 ? "" : "s") + " in total.";
-  }
-  $("cv-filter-btn").addEventListener("click", function(){ renderCVHistory($("cv-filter").value); });
-  $("cv-filter").addEventListener("input", function(){ renderCVHistory(this.value); });
-  $("cv-show-all-btn").addEventListener("click", function(){ $("cv-filter").value=""; renderCVHistory(""); });
-  $("rec-save-btn").addEventListener("click", function(){
-    var name=$("rec-name").value.trim(), pass=$("rec-passport").value.trim(), dob=$("rec-dob").value, ref=$("rec-ref").value.trim();
-    if (!name || !pass || !dob || !ref){ $("rec-msg").textContent = "Fill in name, passport / ID, date of birth and reference number first."; return; }
-    var rec = {name:name, passport:pass, dob:dob, ref:ref, status:$("rec-status").value, date: todayStr, sample:false, files:fileNames()};
-    if (editIndex >= 0 && records[editIndex]){
-      rec.date = records[editIndex].date || rec.date; rec.sample = records[editIndex].sample || false;
-      records[editIndex] = rec; $("rec-msg").textContent = "Record updated: " + name + ".";
-      editIndex = -1;
-    } else {
-      records.push(rec); $("rec-msg").textContent = "Record added: " + name + ".";
-    }
-    $("rec-name").value=""; $("rec-passport").value=""; $("rec-dob").value=""; $("rec-ref").value="";
-    saveRecords();
-    renderRecords(""); renderCVHistory(""); updateCounters();
-  });
-
   /* back to top */
   var toTop = $("to-top");
   window.addEventListener("scroll", function(){
@@ -1412,173 +772,8 @@ var ARTICLE_ENTRIES = [{"id": "featured", "title": "Italy work-visa places for 2
   });
   toTop.addEventListener("click", function(){ window.scrollTo({top:0, behavior:"smooth"}); });
 
-  /* Arriving from an article page: index.html#submit-cv / #check /
-     #cv-history opens that strip option straight away. */
-  (function(){
-    var h = window.location.hash;
-    if (h === "#submit-cv"){ openSubmit(); }
-    else if (h === "#check"){ openCheck(); }
-    else if (h === "#cv-history"){ afterLoginTarget = "cv-history"; openLogin(); }
-    else { return; }
-    try { history.replaceState(null, "", window.location.pathname + window.location.search); } catch(e){}
-  })();
-
-  /* ---- Logo & Site Text: client-editable header brand ----
-     The header brand is three parts: logo image + title + tagline.
-     The client changes them in the Admin Panel ("Logo & Site Text");
-     the choice is kept in this browser only (localStorage) and shows
-     on the home page and the article pages. Empty title/tagline
-     hides that line (for a wide banner logo with baked-in text).
-     In WordPress the same three things are changed in
-     Appearance -> Customize. */
-  var BRAND_DEFAULTS = { logo:null, title:"Italian Job Visa", tagline:"Work in Italy — visa information and support", height:56, colour:"#1a75d2" };
-  /* Logo height 40-180px: up to 92 the header padding shrinks so
-     the logo fills the 92px blue header and nothing else moves.
-     Past 92 the header itself grows taller (logo + 6px padding top
-     and bottom) for a much bigger logo area, and the hero panel /
-     photo min-heights in the CSS shrink by the same amount, so
-     the one-page cover still fits exactly. On phones the logo is
-     capped at 52px (48px small phones) and the header stays
-     compact. */
-  function clampLogoHeight(v){ v = parseInt(v, 10); if (isNaN(v)){ return BRAND_DEFAULTS.height; } return Math.max(40, Math.min(180, v)); }
-  /* Header background colour: applied to BOTH the top strip and the
-     header (one blue band), so a client can match it to their logo
-     image background and no rectangle box shows around the logo. */
-  /* Light background? Then header/strip text switches to dark so it
-     never vanishes (same rule as the WordPress theme). */
-  function colourIsLight(hex){
-    var h = String(hex || "").replace("#","");
-    if (h.length === 3){ h = h[0]+h[0]+h[1]+h[1]+h[2]+h[2]; }
-    if (h.length !== 6){ return false; }
-    function ch(x){ var v = parseInt(x,16)/255; return v <= 0.03928 ? v/12.92 : Math.pow((v+0.055)/1.055,2.4); }
-    var lum = 0.2126*ch(h.substr(0,2)) + 0.7152*ch(h.substr(2,2)) + 0.0722*ch(h.substr(4,2));
-    return lum > 0.30;
-  }
-  function applyHeaderColour(colour){
-    var light = colourIsLight(colour);
-    var root = document.documentElement.style;
-    root.setProperty("--ijv-header-bg", colour);
-    root.setProperty("--ijv-header-text", light ? "#1a1a1a" : "#ffffff");
-    root.setProperty("--ijv-header-subtext", light ? "#333333" : "#dbe9f5");
-    root.setProperty("--ijv-lang-bg", light ? "#1a1a1a" : "#ffffff");
-    root.setProperty("--ijv-lang-text", light ? "#ffffff" : colour);
-  }
-  /* Only safe links: http/https/mailto/tel or a relative path.
-     Anything else (javascript:, data:, ...) is ignored. */
-  function validUrl(v){
-    var u = String(v || "").trim();
-    if (!u){ return ""; }
-    if (/^(https?:|mailto:|tel:)/i.test(u)){ return u; }
-    if (/^[a-z][a-z0-9+.-]*:/i.test(u)){ return ""; }
-    return u;
-  }
-  function validColour(v){ return (typeof v === "string" && /^#[0-9a-fA-F]{6}$/.test(v.trim())) ? v.trim().toLowerCase() : BRAND_DEFAULTS.colour; }
-  var brandDefaultLogo = $("brand-logo").src;
-  var brand = loadBrand();
-  function loadBrand(){
-    try {
-      var raw = window.localStorage.getItem("ijv-brand");
-      if (raw){
-        var b = JSON.parse(raw);
-        if (b && typeof b === "object"){
-          return {
-            logo: (typeof b.logo === "string" && b.logo.indexOf("data:image/") === 0) ? b.logo : null,
-            title: (typeof b.title === "string") ? b.title : BRAND_DEFAULTS.title,
-            tagline: (typeof b.tagline === "string") ? b.tagline : BRAND_DEFAULTS.tagline,
-            height: clampLogoHeight(b.height),
-            colour: validColour(b.colour)
-          };
-        }
-      }
-    } catch(e){}
-    return { logo:null, title:BRAND_DEFAULTS.title, tagline:BRAND_DEFAULTS.tagline, height:BRAND_DEFAULTS.height, colour:BRAND_DEFAULTS.colour };
-  }
-  function applyBrand(){
-    $("brand-logo").src = brand.logo || brandDefaultLogo;
-    $("brand-logo").alt = brand.title || "Logo";
-    var t = $("brand-title"), g = $("brand-tagline");
-    t.textContent = brand.title; t.style.display = brand.title ? "" : "none";
-    g.textContent = brand.tagline; g.style.display = brand.tagline ? "" : "none";
-    document.documentElement.style.setProperty("--ijv-logo-h", brand.height + "px");
-    applyHeaderColour(brand.colour);
-    $("brand-header-colour").value = brand.colour;
-    $("brand-header-colour-val").textContent = brand.colour;
-    $("brand-thumb").src = brand.logo || brandDefaultLogo;
-    $("brand-thumb").style.height = brand.height + "px";
-    $("brand-title-input").value = brand.title;
-    $("brand-tagline-input").value = brand.tagline;
-    $("brand-logo-height").value = brand.height;
-    $("brand-logo-height-val").textContent = brand.height;
-  }
-  $("brand-save-btn").addEventListener("click", function(){
-    var title = $("brand-title-input").value.trim();
-    var tagline = $("brand-tagline-input").value.trim();
-    var height = clampLogoHeight($("brand-logo-height").value);
-    var colour = validColour($("brand-header-colour").value);
-    var file = $("brand-logo-file").files && $("brand-logo-file").files[0];
-    function done(logo){
-      brand = { logo:logo, title:title, tagline:tagline, height:height, colour:colour };
-      $("brand-logo-file").value = "";
-      var kept = true;
-      try { window.localStorage.setItem("ijv-brand", JSON.stringify(brand)); }
-      catch(e){ kept = false; }
-      applyBrand();
-      $("brand-msg").textContent = "Logo and site text saved — the header at the top of the page now shows your logo and text." +
-        (kept ? "" : " This browser could not keep the change after a reload, so it applies for this session only.");
-    }
-    if (!file){ done(brand.logo); return; }
-    var okTypes = ["image/png", "image/jpeg", "image/webp", "image/gif"];
-    if (okTypes.indexOf(file.type) === -1){
-      $("brand-msg").textContent = "That file is not a logo image. Please choose a PNG, JPG, WEBP or GIF image.";
-      return;
-    }
-    if (file.size > 2 * 1024 * 1024){
-      $("brand-msg").textContent = "That logo image is too big — max 2 MB. Please choose a smaller image.";
-      return;
-    }
-    var reader = new FileReader();
-    reader.onload = function(){ done(String(reader.result)); };
-    reader.onerror = function(){ $("brand-msg").textContent = "That logo image could not be read. Please try another image."; };
-    reader.readAsDataURL(file);
-  });
-  $("brand-reset-btn").addEventListener("click", function(){
-    brand = { logo:null, title:BRAND_DEFAULTS.title, tagline:BRAND_DEFAULTS.tagline, height:BRAND_DEFAULTS.height, colour:BRAND_DEFAULTS.colour };
-    $("brand-logo-file").value = "";
-    try { window.localStorage.removeItem("ijv-brand"); } catch(e){}
-    applyBrand();
-    $("brand-msg").textContent = "Reset done — the IJV logo and the default title and tagline are back.";
-  });
-  $("brand-logo-height").addEventListener("input", function(){
-    var h = clampLogoHeight(this.value);
-    $("brand-logo-height-val").textContent = h;
-    $("brand-thumb").style.height = h + "px";
-  });
-  $("brand-header-colour").addEventListener("input", function(){
-    var c = validColour(this.value);
-    $("brand-header-colour-val").textContent = c;
-    $("brand-thumb-box").style.background = c;
-  });
-  $("topbar-save-btn").addEventListener("click", function(){
-    TOPBAR_KEYS.forEach(function(k){
-      topbar[k] = { label: $("top-" + k + "-label").value.trim(), url: validUrl($("top-" + k + "-url").value) };
-    });
-    var kept = true;
-    try { window.localStorage.setItem("ijv-topbar", JSON.stringify(topbar)); }
-    catch(e){ kept = false; }
-    applyTopbar();
-    $("topbar-msg").textContent = "Top bar options saved — the blue bar at the top of the page now shows your labels and links." +
-      (kept ? "" : " This browser could not keep the change after a reload, so it applies for this session only.");
-  });
-  $("topbar-reset-btn").addEventListener("click", function(){
-    TOPBAR_KEYS.forEach(function(k){ topbar[k] = { label:TOPBAR_DEFAULTS[k].label, url:"" }; });
-    try { window.localStorage.removeItem("ijv-topbar"); } catch(e){}
-    applyTopbar();
-    $("topbar-msg").textContent = "Reset done — the five top bar options are back to their default labels and pages.";
-  });
-  applyBrand();
-
-  updateCounters();
 })();
+
 </script>
 
 </body>

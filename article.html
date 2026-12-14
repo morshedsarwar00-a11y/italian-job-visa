@@ -13,7 +13,7 @@
    the matching live page once. Future preview-only changes should
    bump IJV_VERSION with a revision suffix (for example 1.4.11.1)
    and publish the same value in version.json. */
-var IJV_VERSION = "1.4.17";
+var IJV_VERSION = "1.4.18";
 (function(){
   var initialHash = window.location.hash;
   function compareVersions(a, b){
@@ -111,8 +111,6 @@ button{font-family:inherit;cursor:pointer}
 .search-res-t{display:block;font-size:14px;font-weight:700;color:#003366;line-height:1.35}
 .search-res-g{display:block;font-size:12px;color:#5a6b7c;margin-top:2px}
 .search-none{padding:12px 14px;font-size:14px;color:#444}
-.admin-head-btn{background:#fff;color:#1a75d2;border:none;border-radius:2px;padding:5px 14px;font-size:13px;font-weight:700}
-.admin-head-btn:hover{background:#e8f0f8}
 .lang{display:flex;gap:4px}
 .lang button{background:var(--ijv-lang-bg,#fff);color:var(--ijv-lang-text,#1a75d2);border:2px solid var(--ijv-lang-bg,#fff);border-radius:2px;padding:3px 11px;font-size:13px;font-weight:700}
 .lang button.active{background:#0b4f9c;color:#fff;border-color:#0b4f9c}
@@ -134,22 +132,11 @@ button{font-family:inherit;cursor:pointer}
 .topnav .wrap{display:flex;justify-content:flex-start;align-items:stretch;gap:2px;overflow-x:auto;scrollbar-width:none;min-height:48px}
 .topnav .wrap > :first-child,.topnav .wrap > .topnav-first{margin-left:auto}
 .topnav .wrap::-webkit-scrollbar{display:none}
-.topnav-item{position:relative;flex:0 0 auto;display:flex}
 .topnav-link{background:none;border:none;border-bottom:3px solid transparent;color:var(--ijv-header-text,#fff);font-size:15px;font-weight:700;padding:11px 14px;display:flex;align-items:center;gap:7px;white-space:nowrap;text-decoration:none}
 .topnav-link:hover{color:#fff;background:#0b4f9c;text-decoration:none}
-.topnav-about{padding-right:2px}
-.topnav-toggle{padding-left:2px;padding-right:12px}
-.topnav-item.open .topnav-link{border-bottom-color:#f5820b;color:var(--ijv-header-text,#fff)}
 .topnav-link .chev{width:9px;height:9px;border-right:2px solid var(--ijv-header-text,#fff);border-bottom:2px solid var(--ijv-header-text,#fff);transform:rotate(45deg);margin-top:-3px;flex:0 0 auto}
-.topnav-item.open .topnav-link .chev{transform:rotate(225deg);margin-top:3px}
-.topnav-drop{display:none;position:fixed;min-width:250px;background:#fff;border:1px solid #dbe3ea;border-top:2px solid #f5820b;box-shadow:0 8px 22px rgba(0,20,40,.18);z-index:400}
-.topnav-item.open .topnav-drop{display:block}
-.topnav-drop button{display:block;width:100%;background:#fff;border:none;border-bottom:1px solid #eef2f5;text-align:left;font-size:15px;line-height:1.35;color:#0b4f6c;padding:12px 16px}
-.topnav-drop button:last-child{border-bottom:none}
-.topnav-drop button:hover{background:#cfe8f5}
 @media (max-width:560px){
   .topnav-link{padding:10px 11px;font-size:14px}
-  .topnav-drop{min-width:220px}
   /* five strip items wrap onto two lines on phones (no page overflow) */
   .topnav .wrap{justify-content:flex-start;flex-wrap:wrap;overflow-x:visible}
 }
@@ -234,21 +221,12 @@ footer button:hover{text-decoration:underline;color:#fff}
 /* back to top */
 #to-top{position:fixed;right:18px;bottom:18px;z-index:90;width:44px;height:44px;border-radius:50%;background:#0066cc;color:#fff;border:1px solid #0066cc;font-size:20px;display:none;box-shadow:0 4px 14px rgba(0,0,0,.3)}
 #to-top.show{display:block}
-/* admin login modal: ONLY a login box (same as homepage; z-index
    above the header search box z-index:300) */
-.modal{position:fixed;inset:0;z-index:360;background:rgba(0,20,40,.62);display:none;align-items:center;justify-content:center;padding:16px}
-.modal.open{display:flex}
-.login-box{background:#fff;border-radius:4px;width:380px;max-width:100%;padding:24px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
-.login-box h2{color:#003366;font-size:21px;margin-bottom:4px}
-.login-box p{font-size:14px;color:#555;margin-bottom:16px}
-.login-box .field{margin-bottom:12px}
 .field label{display:block;font-size:13px;font-weight:700;color:#003366;margin-bottom:4px}
 .field input{width:100%;border:1px solid #999;border-radius:3px;padding:9px 10px;font-size:14px;background:#fff}
-.login-box .row{display:flex;gap:10px;margin-top:16px}
 .btn-primary{background:#0066cc;color:#fff;border:1px solid #0066cc;border-radius:3px;padding:10px 20px;font-size:15px;font-weight:700}
 .btn-primary:hover{background:#0052a3}
 .btn-ghost{background:#fff;color:#003366;border:1px solid #003366;border-radius:3px;padding:9px 16px;font-size:14px;font-weight:700}
-.login-msg{font-size:14px;color:#ce2b37;margin-top:10px;display:none}
 @media (max-width:900px){
   .article-grid{grid-template-columns:1fr}
   .subnav .wrap{gap:20px;flex-wrap:wrap}
@@ -284,10 +262,6 @@ footer button:hover{text-decoration:underline;color:#fff}
   .topnav .wrap{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:0;padding-left:6px;padding-right:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
   .topnav .wrap::-webkit-scrollbar{display:none}
   .topnav-link{min-height:42px;padding:9px 11px;font-size:14px}
-  .topnav-about{padding-right:4px}
-  .topnav-toggle{min-width:42px;padding-left:8px;padding-right:10px;justify-content:center}
-  .topnav-drop{min-width:min(240px,calc(100vw - 16px));max-width:calc(100vw - 16px)}
-  .topnav-drop button,.topnav-drop a{min-height:44px;padding:12px 16px}
   /* Compact header: brand + IT/EN on row 1, full-width search row 2. */
   .gov-head .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;gap:8px 10px;min-height:0;padding:10px 12px}
   .gov-brand{grid-column:1;grid-row:1;gap:8px;min-width:0}
@@ -316,8 +290,6 @@ footer button:hover{text-decoration:underline;color:#fff}
   .foot-legal button,.foot-legal a{display:inline-flex;align-items:center;min-height:40px}
   #to-top{right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));width:44px;height:44px}
   /* Login + forms: full-screen, large touch controls, 16px inputs. */
-  .modal{padding:0;align-items:stretch;justify-content:stretch}
-  .login-box{width:100%;max-width:none;min-height:100dvh;border-radius:0;padding:24px 18px;overflow:auto}
   .field label{font-size:14px}
   .field input,.field select{min-height:48px;padding:11px 12px;font-size:16px}
   .field input[type="file"]{padding:10px 12px}
@@ -336,7 +308,6 @@ footer button:hover{text-decoration:underline;color:#fff}
   .gov-brand h1{font-size:16px}
   .gov-brand p{font-size:11.5px}
   .lang button{padding:6px 8px}
-  .login-box{padding:20px 16px}
 }
 
 @media (max-width:768px){
@@ -371,22 +342,9 @@ footer button:hover{text-decoration:underline;color:#fff}
 </style>
 </head>
 <body>
-  <!-- top navigation strip above the header: five options, like the
-       Australian site. Submit CV / CV History / your information check
-       open on the homepage (index.html#submit-cv / #cv-history / #check),
-       where those views live; About Us keeps the Admin Panel dropdown. -->
+  <!-- top navigation strip: only "Home" (v1.4.18) -->
   <nav class="topnav" aria-label="Main navigation"><div class="wrap wide">
     <a class="topnav-link" id="nav-home" href="index.html">Home</a>
-    <a class="topnav-link" id="nav-submit-cv" href="index.html#submit-cv">Submit CV For All Job</a>
-    <a class="topnav-link" id="nav-cv-history" href="index.html#cv-history">CV History</a>
-    <a class="topnav-link" id="nav-check" href="index.html#check">your information check</a>
-    <div class="topnav-item" id="nav-about-item">
-      <a class="topnav-link topnav-about" id="nav-about" href="article.html?id=about"><span id="nav-about-label">About Us</span></a>
-      <button type="button" class="topnav-link topnav-toggle" id="nav-about-toggle" aria-expanded="false" aria-haspopup="true" aria-label="Show About Us menu"><span class="chev" aria-hidden="true"></span></button>
-      <div class="topnav-drop">
-        <button type="button" id="about-admin-btn">Admin Panel</button>
-      </div>
-    </div>
   </div></nav>
   <!-- bright blue header: brand left, search / IT-EN right -->
   <header class="gov-head"><div class="wrap wide">
@@ -501,21 +459,6 @@ footer button:hover{text-decoration:underline;color:#fff}
 </footer>
 
 <button type="button" id="to-top" aria-label="Back to top">&uarr;</button>
-
-<!-- Admin login: ONLY a login box -->
-<div class="modal" id="admin-modal" role="dialog" aria-label="Admin login">
-  <div class="login-box">
-    <h2>Admin Panel</h2>
-    <p>Sign in to open the admin panel. Login: username <b>admin</b>, password <b>admin@123</b>. After signing in you go to the homepage, where the Admin Panel opens.</p>
-    <div class="field"><label for="admin-user">Username</label><input type="text" id="admin-user" placeholder="Username" autocomplete="username"></div>
-    <div class="field"><label for="admin-pass">Password</label><input type="password" id="admin-pass" placeholder="Password" autocomplete="current-password"></div>
-    <p class="login-msg" id="login-msg">Enter a username and a password.</p>
-    <div class="row">
-      <button type="button" class="btn-primary" id="admin-login-btn" style="flex:1">Log in</button>
-      <button type="button" class="btn-ghost" id="admin-cancel-btn">Cancel</button>
-    </div>
-  </div>
-</div>
 
 <script>
 (function(){
@@ -666,15 +609,6 @@ footer button:hover{text-decoration:underline;color:#fff}
         "Proof of where you will stay is part of many applications. Have the address and written confirmation ready before you submit.",
         "Do the steps in order, keep copies of everything, and do not pay anyone who promises a faster result for an extra fee. A short delay to check a document is better than a refusal for a missing paper."
       ]},
-    "about": {cat:"About", date:"11 December 2026", photo:"ph-featured", label:"ROME \u2022 ITALY",
-      title:"About Us",
-      body:[
-        "Italian Job Visa is a private visa consultancy. Work in Italy \u2014 visa information and support.",
-        "Italian Job Visa is a private visa consultancy. It is not affiliated with the Government of Italy.",
-        "This site brings together information about four visa types: the Seasonal Work Visa, the Work Visa, the Study Visa and the Family Visa.",
-        "The information on this site is general guidance about work visas for Italy. It is not legal advice, and a visa is granted only by the Italian authorities.",
-        "The contact phone, email and address on this site are left for the site administrator to fill in."
-      ]},
     "regions": {cat:"Regions", date:"2 December 2026", photo:"ph-regions2", label:"REGIONS \u2022 ITALY",
       title:"Regions of Italy: where the work is",
       body:[
@@ -735,118 +669,6 @@ footer button:hover{text-decoration:underline;color:#fff}
   /* galleries page: each item opens its own article page */
   document.querySelectorAll(".art-gal-item").forEach(function(b){ b.addEventListener("click", function(){ var id=b.getAttribute("data-article"); if (id){ window.location.href="article.html?id="+id; } }); });
 
-  /* ---- Top Bar Options: if the client changed the five top-bar
-     options in the Admin Panel on the home page ("Top Bar
-     Options"), the same labels, links and hidden options show
-     here — kept in this browser only (localStorage). A blank link
-     keeps the default destination; a blank label hides the option
-     (hiding About Us also hides its dropdown). ---- */
-  var TOPBAR_DEFAULTS = {
-    home:   { label:"Home", url:"" },
-    submit: { label:"Submit CV For All Job", url:"" },
-    cv:     { label:"CV History", url:"" },
-    check:  { label:"your information check", url:"" },
-    about:  { label:"About Us", url:"" },
-    admin:  { label:"Admin Panel", url:"" }
-  };
-  var TOPBAR_KEYS = ["home","submit","cv","check","about","admin"];
-  function loadTopbar(){
-    var out = {};
-    TOPBAR_KEYS.forEach(function(k){ out[k] = { label:TOPBAR_DEFAULTS[k].label, url:"" }; });
-    try {
-      var raw = window.localStorage.getItem("ijv-topbar");
-      if (raw){
-        var b = JSON.parse(raw);
-        if (b && typeof b === "object"){
-          TOPBAR_KEYS.forEach(function(k){
-            if (b[k] && typeof b[k] === "object"){
-              if (typeof b[k].label === "string"){ out[k].label = b[k].label; }
-              if (typeof b[k].url === "string"){ var u=b[k].url.trim(); out[k].url = /^(https?:|mailto:|tel:)/i.test(u) || !/^[a-z][a-z0-9+.-]*:/i.test(u) ? u : ""; }
-            }
-          });
-        }
-      }
-    } catch(e){}
-    return out;
-  }
-  var topbar = loadTopbar();
-  (function applyTopbar(){
-    var links = [
-      ["nav-home", "home", "index.html"],
-      ["nav-submit-cv", "submit", "index.html#submit-cv"],
-      ["nav-cv-history", "cv", "index.html#cv-history"],
-      ["nav-check", "check", "index.html#check"]
-    ];
-    links.forEach(function(row){
-      var el = $(row[0]);
-      el.textContent = topbar[row[1]].label;
-      el.href = topbar[row[1]].url || row[2];
-      el.style.display = topbar[row[1]].label ? "" : "none";
-    });
-    $("nav-about-item").style.display = topbar.about.label ? "" : "none";
-    $("nav-about-label").textContent = topbar.about.label;
-    $("nav-about").href = topbar.about.url || "article.html?id=about";
-    var adminBtn = $("about-admin-btn");
-    adminBtn.textContent = topbar.admin.label;
-    adminBtn.style.display = topbar.admin.label ? "" : "none";
-    $("nav-about-toggle").style.display = topbar.admin.label ? "" : "none";
-    var topWrap = document.querySelector(".topnav .wrap");
-    if (topWrap){
-      var marked = false;
-      Array.prototype.forEach.call(topWrap.children, function(child){
-        var vis = child.style.display !== "none";
-        if (vis && !marked){ child.classList.add("topnav-first"); marked = true; }
-        else { child.classList.remove("topnav-first"); }
-      });
-    }
-  })();
-
-  /* Admin Panel lives inside the About Us dropdown now */
-  $("about-admin-btn").addEventListener("click", function(){
-    closeTopDrops();
-    if (topbar.admin.url){ window.location.href = topbar.admin.url; return; }
-    openLogin();
-  });
-  /* top navigation strip: dropdowns (one open at a time; click elsewhere closes) */
-  function closeTopDrops(){
-    document.querySelectorAll(".topnav-item.open").forEach(function(it){
-      it.classList.remove("open");
-      it.querySelector("button.topnav-link").setAttribute("aria-expanded","false");
-    });
-  }
-  function positionDrop(item){
-    var btn = item.querySelector(".topnav-link");
-    var drop = item.querySelector(".topnav-drop");
-    var r = btn.getBoundingClientRect();
-    var w = drop.offsetWidth || 250;
-    var left = Math.min(r.left, window.innerWidth - w - 4);
-    if (left < 4){ left = 4; }
-    drop.style.left = left + "px";
-    drop.style.top = (r.bottom + 1) + "px";
-  }
-  document.querySelectorAll(".topnav-item > button.topnav-link").forEach(function(btn){
-    btn.addEventListener("click", function(ev){
-      ev.stopPropagation();
-      var item = this.parentElement;
-      var wasOpen = item.classList.contains("open");
-      closeTopDrops();
-      if (!wasOpen){
-        item.classList.add("open");
-        this.setAttribute("aria-expanded","true");
-        positionDrop(item);
-      }
-    });
-  });
-  document.addEventListener("click", function(ev){
-    if (!ev.target.closest || !ev.target.closest(".topnav-item")){ closeTopDrops(); }
-  });
-  document.addEventListener("keydown", function(ev){ if (ev.key === "Escape"){ closeTopDrops(); } });
-  window.addEventListener("resize", closeTopDrops);
-  var topnavWrap = document.querySelector(".topnav .wrap");
-  if (topnavWrap){ topnavWrap.addEventListener("scroll", closeTopDrops, {passive:true}); }
-
-
-  /* header language switcher (visual only — content is in English) */
   $("head-lang-it").addEventListener("click", function(){
     $("head-lang-it").classList.add("active"); $("head-lang-en").classList.remove("active");
   });
@@ -863,14 +685,9 @@ footer button:hover{text-decoration:underline;color:#fff}
   }
 
   var ARTICLE_ENTRIES = Object.keys(ARTICLES).map(function(id){ var a = ARTICLES[id]; return {id:id, title:a.title, tag:a.cat, text:(a.title + " " + a.cat + " " + (a.label || "") + " " + a.body.join(" ")).replace(/\s+/g, " ").trim()}; });
-  /* ---- site search: every public page + home-page section item.
-     Client records are NOT in this search — they are found only
-     through Check Your Information (4-field exact match) and
-     inside the logged-in Admin Panel. ---- */
+  /* ---- site search: every public page + home-page section item. ---- */
   function searchNorm(s){ return (s||"").trim().toLowerCase(); }
   var SECTION_ENTRIES = [
-    {id:"submit-cv", title:"Submit CV For All Job", tag:"CV", text:"Submit CV For All Job send your CV apply for a job work in Italy", view:"submit"},
-    {id:"check", title:"your information check", tag:"Check", text:"your information check check your information application status reference number", view:"check"},
     {id:"seasonal", title:"Seasonal Work Visa", tag:"Visa Services", text:"Seasonal Work Visa fixed-season work with a contract"},
     {id:"featured", title:"Work Visa", tag:"Visa Services", text:"Work Visa longer-term employment in Italy"},
     {id:"study", title:"Study Visa", tag:"Visa Services", text:"Study Visa study in Italy with limited work"},
@@ -882,7 +699,6 @@ footer button:hover{text-decoration:underline;color:#fff}
     {id:"news", title:"Updates", tag:"News", text:"Updates latest updates"},
     {id:"visa-types", title:"Visa Services", tag:"Services", text:"Visa Services seasonal work study family visa types"},
     {id:"work-in-italy", title:"Work in Italy", tag:"Work in Italy", text:"Work in Italy how to find a job and apply"},
-    {id:"about", title:"About Us", tag:"About", text:"About Us Italian Job Visa private visa consultancy"},
     {id:"regions-hiring", title:"Rome and Italian regions", tag:"Galleries", text:"Rome and Italian regions photo"}
   ];
   var SEARCH_INDEX = ARTICLE_ENTRIES.concat(SECTION_ENTRIES);
@@ -929,8 +745,6 @@ footer button:hover{text-decoration:underline;color:#fff}
           var g = document.createElement("span"); g.className="search-res-g"; g.textContent = e.tag;
           b.appendChild(t); b.appendChild(g);
           b.addEventListener("click", function(){
-            if (e.view === "submit"){ window.location.href = "index.html#submit-cv"; return; }
-            if (e.view === "check"){ window.location.href = "index.html#check"; return; }
             window.location.href = "article.html?id=" + e.id;
           });
           drop.appendChild(b);
@@ -995,64 +809,6 @@ footer button:hover{text-decoration:underline;color:#fff}
     if (window.scrollY > 300){ toTop.classList.add("show"); } else { toTop.classList.remove("show"); }
   });
   toTop.addEventListener("click", function(){ window.scrollTo({top:0, behavior:"smooth"}); });
-
-  /* Admin Panel: login box ONLY; sign-in takes you to the homepage panel */
-  function openLogin(){
-    $("admin-user").value=""; $("admin-pass").value="";
-    $("login-msg").style.display="none";
-    $("admin-modal").classList.add("open");
-    $("admin-user").focus();
-  }
-  function closeLogin(){ $("admin-modal").classList.remove("open"); }
-  $("admin-cancel-btn").addEventListener("click", closeLogin);
-  $("admin-modal").addEventListener("click", function(ev){ if (ev.target === $("admin-modal")){ closeLogin(); } });
-  $("admin-login-btn").addEventListener("click", function(){
-    var u = $("admin-user").value.trim(), p = $("admin-pass").value;
-    if (u !== "admin" || p !== "admin@123"){ $("login-msg").textContent = "Wrong username or password."; $("login-msg").style.display="block"; return; }
-    window.location.href = "index.html";
-  });
-  /* Header brand (logo + title + tagline): if the client changed it
-     in the Admin Panel on the home page ("Logo & Site Text"), the
-     same logo and text show here — kept in this browser only
-     (localStorage). Empty title/tagline hides that line. */
-  (function(){
-    try {
-      var raw = window.localStorage.getItem("ijv-brand");
-      if (!raw){ return; }
-      var b = JSON.parse(raw);
-      if (!b || typeof b !== "object"){ return; }
-      if (typeof b.logo === "string" && b.logo.indexOf("data:image/") === 0){
-        document.getElementById("brand-logo").src = b.logo;
-      }
-      if (typeof b.title === "string"){
-        var t = document.getElementById("brand-title");
-        t.textContent = b.title; t.style.display = b.title ? "" : "none";
-        document.getElementById("brand-logo").alt = b.title || "Logo";
-      }
-      if (typeof b.tagline === "string"){
-        var g = document.getElementById("brand-tagline");
-        g.textContent = b.tagline; g.style.display = b.tagline ? "" : "none";
-      }
-      var lh = parseInt(b.height, 10);
-      if (!isNaN(lh)){
-        lh = Math.max(40, Math.min(180, lh));
-        document.documentElement.style.setProperty("--ijv-logo-h", lh + "px");
-      }
-      if (typeof b.colour === "string" && /^#[0-9a-fA-F]{6}$/.test(b.colour.trim())){
-        var colour = b.colour.trim().toLowerCase();
-        /* Light background -> dark header/strip text (never vanishes). */
-        function ch(x){ var v = parseInt(x,16)/255; return v <= 0.03928 ? v/12.92 : Math.pow((v+0.055)/1.055,2.4); }
-        var h = colour.replace("#","");
-        var light = (0.2126*ch(h.substr(0,2)) + 0.7152*ch(h.substr(2,2)) + 0.0722*ch(h.substr(4,2))) > 0.30;
-        var root = document.documentElement.style;
-        root.setProperty("--ijv-header-bg", colour);
-        root.setProperty("--ijv-header-text", light ? "#1a1a1a" : "#ffffff");
-        root.setProperty("--ijv-header-subtext", light ? "#333333" : "#dbe9f5");
-        root.setProperty("--ijv-lang-bg", light ? "#1a1a1a" : "#ffffff");
-        root.setProperty("--ijv-lang-text", light ? "#ffffff" : colour);
-      }
-    } catch(e){}
-  })();
 
 })();
 </script>
